@@ -19,6 +19,7 @@
                 <input type="text" class="combo-input" placeholder="Search device type (e.g. La)" autocomplete="off"
                        value="{{ old('device_type') }}">
                 <input type="hidden" name="device_type" id="device_type" value="{{ old('device_type') }}">
+                <button type="button" class="combo-arrow" tabindex="-1" aria-label="Show options">&#9662;</button>
                 <ul class="combo-list" hidden></ul>
             </div>
             @error('device_type') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
@@ -36,6 +37,7 @@
                 <input type="text" class="combo-input" placeholder="Search brand (e.g. La)" autocomplete="off"
                        value="{{ old('brand') }}">
                 <input type="hidden" name="brand" id="brand" value="{{ old('brand') }}">
+                <button type="button" class="combo-arrow" tabindex="-1" aria-label="Show options">&#9662;</button>
                 <ul class="combo-list" hidden></ul>
             </div>
             @error('brand') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
@@ -71,7 +73,8 @@
 @push('styles')
 <style>
     .combo { position: relative; }
-    .combo-input { width: 100%; }
+    .combo-input { width: 100%; padding-right: 38px !important; cursor: pointer; }
+    .combo-arrow { position: absolute; top: 0; right: 0; width: 40px; height: 100%; padding: 0; border: none; background: transparent; color: #64748b; font-size: 16px; cursor: pointer; }
     .combo-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 240px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12); }
     .combo-list li { padding: 9px 12px; border-radius: 6px; font-size: 13px; color: #1e293b; cursor: pointer; }
     .combo-list li.active, .combo-list li:hover { background: #eff6ff; color: #1d4ed8; }
@@ -112,8 +115,9 @@
             return result;
         }
 
-        function render() {
-            const q = input.value.trim();
+        function render(showAll) {
+            // when something is already chosen, show the whole list again
+            const q = showAll ? '' : input.value.trim();
             shown = matches(q);
             active = shown.length ? 0 : -1;
             list.innerHTML = '';
@@ -152,7 +156,13 @@
             items[active].scrollIntoView({block: 'nearest'});
         }
 
-        input.addEventListener('focus', render);
+        input.addEventListener('focus', function () { render(!!hidden.value); });
+        input.addEventListener('click', function () { if (list.hidden) render(!!hidden.value); });
+        box.querySelector('.combo-arrow').addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            if (list.hidden) { input.focus(); render(!!hidden.value); }
+            else { list.hidden = true; }
+        });
         input.addEventListener('input', function () {
             hidden.value = '';
             hidden.dispatchEvent(new Event('change', {bubbles: true}));
@@ -160,7 +170,7 @@
         });
 
         input.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); else highlight(active + 1); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(!!hidden.value); else highlight(active + 1); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
             else if (e.key === 'Enter' && !list.hidden && shown.length) { e.preventDefault(); choose(shown[active]); }
             else if (e.key === 'Escape') { list.hidden = true; }

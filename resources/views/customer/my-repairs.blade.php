@@ -68,15 +68,6 @@
     <div class="error-message">{{ session('error') }}</div>
 @endif
 
-<a href="{{ route('my-repairs.profile') }}" class="quick-action">
-    <span class="action-icon">+</span>
-    <span>
-        <strong>{{ $customer ? 'Update My Details' : 'Register Customer' }}</strong>
-        <small>{{ $customer ? 'Change your name, phone or address' : 'Add your customer details' }}</small>
-    </span>
-    <span class="action-arrow">›</span>
-</a>
-
 <a href="{{ route('my-repairs.request') }}" class="quick-action" style="margin-bottom: 24px;">
     <span class="action-icon">+</span>
     <span>

@@ -19,7 +19,14 @@ class RepairRequestController extends Controller
             ->oldest()
             ->get();
 
-        $reviewed = RepairRequest::with(['customer', 'reviewer'])
+        // Approved requests whose repair still has no repairman
+        $needsAssignment = RepairRequest::with(['customer', 'repair'])
+            ->where('status', 'Approved')
+            ->whereHas('repair', fn ($q) => $q->whereNull('repairman_id'))
+            ->oldest('reviewed_at')
+            ->get();
+
+        $reviewed = RepairRequest::with(['customer', 'reviewer', 'repair.repairman'])
             ->where('status', '!=', 'Pending')
             ->latest('reviewed_at')
             ->limit(50)
@@ -38,7 +45,7 @@ class RepairRequestController extends Controller
 
         $repairmen = \App\Models\User::repairmen();
 
-        return view('requests.index', compact('repairmen', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
+        return view('requests.index', compact('repairmen', 'needsAssignment', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
     }
 
     // Approve: creates the repair job and its first history entry
@@ -50,16 +57,9 @@ class RepairRequestController extends Controller
             return back()->with('error', 'This request was already reviewed.');
         }
 
-        $data = $request->validate([
-            'repairman_id' => ['required', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')->where('is_active', true)],
-        ], [
-            'repairman_id.required' => 'Please choose a repairman to assign before approving.',
-        ]);
-
-        DB::transaction(function () use ($repairRequest, $request, $data) {
+        DB::transaction(function () use ($repairRequest, $request) {
             $repair = Repair::create([
                 'customer_id' => $repairRequest->customer_id,
-                'repairman_id' => $data['repairman_id'],
                 'device_type' => $repairRequest->device_type,
                 'brand' => $repairRequest->brand,
                 'model' => $repairRequest->model,
@@ -71,7 +71,7 @@ class RepairRequestController extends Controller
                 'user_id' => $request->user()->id,
                 'from_status' => null,
                 'to_status' => 'Pending',
-                'note' => 'Repair request approved and assigned to a repairman',
+                'note' => 'Repair request approved',
             ]);
 
             $repairRequest->update([
@@ -84,7 +84,7 @@ class RepairRequestController extends Controller
 
         \App\Models\ActivityLog::record('request_approved', "Approved repair request #{$repairRequest->id}");
 
-        return back()->with('success', 'Request approved and repair job created.');
+        return back()->with('success', 'Request approved. Now assign a repairman to the device.');
     }
 
     public function reject(Request $request, $id)
@@ -109,5 +109,37 @@ class RepairRequestController extends Controller
         \App\Models\ActivityLog::record('request_rejected', "Rejected repair request #{$repairRequest->id}");
 
         return back()->with('success', 'Request rejected.');
+    }
+
+    // Step 2: after approving, assign a repairman to the device
+    public function assign(Request $request, $id)
+    {
+        $repairRequest = RepairRequest::with('repair')->findOrFail($id);
+
+        if ($repairRequest->status !== 'Approved' || ! $repairRequest->repair) {
+            return back()->with('error', 'Approve the request first.');
+        }
+
+        $data = $request->validate([
+            'repairman_id' => ['required', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')->where('is_active', true)],
+        ], [
+            'repairman_id.required' => 'Please choose a repairman.',
+        ]);
+
+        $repair = $repairRequest->repair;
+        $repairman = \App\Models\User::findOrFail($data['repairman_id']);
+
+        $repair->update(['repairman_id' => $repairman->id]);
+
+        $repair->histories()->create([
+            'user_id' => $request->user()->id,
+            'from_status' => $repair->status,
+            'to_status' => $repair->status,
+            'note' => "Assigned to repairman {$repairman->name}",
+        ]);
+
+        \App\Models\ActivityLog::record('repairman_assigned', "Assigned repair #{$repair->id} to {$repairman->name}");
+
+        return back()->with('success', "Repair #{$repair->id} assigned to {$repairman->name}.");
     }
 }

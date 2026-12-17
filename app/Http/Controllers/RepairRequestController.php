@@ -1,0 +1,87 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Repair;
+use App\Models\RepairRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+// Staff side: review repair requests sent by customers
+class RepairRequestController extends Controller
+{
+    public function index()
+    {
+        $pending = RepairRequest::with('customer')
+            ->where('status', 'Pending')
+            ->oldest()
+            ->get();
+
+        $reviewed = RepairRequest::with(['customer', 'reviewer'])
+            ->where('status', '!=', 'Pending')
+            ->latest('reviewed_at')
+            ->limit(50)
+            ->get();
+
+        return view('requests.index', compact('pending', 'reviewed'));
+    }
+
+    // Approve: creates the repair job and its first history entry
+    public function approve(Request $request, $id)
+    {
+        $repairRequest = RepairRequest::findOrFail($id);
+
+        if ($repairRequest->status !== 'Pending') {
+            return back()->with('error', 'This request was already reviewed.');
+        }
+
+        DB::transaction(function () use ($repairRequest, $request) {
+            $repair = Repair::create([
+                'customer_id' => $repairRequest->customer_id,
+                'device_type' => $repairRequest->device_type,
+                'brand' => $repairRequest->brand,
+                'model' => $repairRequest->model,
+                'problem_description' => $repairRequest->problem_description,
+                'date_received' => now()->toDateString(),
+            ]);
+
+            $repair->histories()->create([
+                'user_id' => $request->user()->id,
+                'from_status' => null,
+                'to_status' => 'Pending',
+                'note' => 'Repair request approved',
+            ]);
+
+            $repairRequest->update([
+                'status' => 'Approved',
+                'reviewed_by' => $request->user()->id,
+                'reviewed_at' => now(),
+                'repair_id' => $repair->id,
+            ]);
+        });
+
+        return back()->with('success', 'Request approved and repair job created.');
+    }
+
+    public function reject(Request $request, $id)
+    {
+        $repairRequest = RepairRequest::findOrFail($id);
+
+        if ($repairRequest->status !== 'Pending') {
+            return back()->with('error', 'This request was already reviewed.');
+        }
+
+        $data = $request->validate([
+            'reject_reason' => 'nullable|string|max:500',
+        ]);
+
+        $repairRequest->update([
+            'status' => 'Rejected',
+            'reject_reason' => $data['reject_reason'] ?? null,
+            'reviewed_by' => $request->user()->id,
+            'reviewed_at' => now(),
+        ]);
+
+        return back()->with('success', 'Request rejected.');
+    }
+}

@@ -459,6 +459,12 @@
                class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}">
                 Repair History
             </a>
+
+            @php $pendingRequests = \App\Models\RepairRequest::where('status', 'Pending')->count(); @endphp
+            <a href="{{ route('requests.index') }}"
+               class="nav-link {{ request()->routeIs('requests.*') ? 'active' : '' }}">
+                Requests @if ($pendingRequests > 0)<span style="margin-left:4px;padding:2px 7px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;">{{ $pendingRequests }}</span>@endif
+            </a>
             @endif
 
         </nav>

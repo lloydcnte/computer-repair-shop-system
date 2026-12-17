@@ -7,6 +7,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerPortalController;
 use App\Http\Controllers\RepairmanController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\RepairRequestController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\PartController;
@@ -40,12 +41,21 @@ Route::middleware(['auth', 'role:repairman'])->group(function () {
 // Customer portal (customers only)
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/my-repairs', [CustomerPortalController::class, 'index'])->name('my-repairs');
+    Route::get('/my-repairs/details', [CustomerPortalController::class, 'profile'])->name('my-repairs.profile');
+    Route::post('/my-repairs/details', [CustomerPortalController::class, 'saveProfile'])->name('my-repairs.profile.save');
+    Route::get('/my-repairs/request', [CustomerPortalController::class, 'requestForm'])->name('my-repairs.request');
+    Route::post('/my-repairs/request', [CustomerPortalController::class, 'submitRequest'])->name('my-repairs.request.submit');
 });
 
     // Admin, staff and repairman pages
     Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 
     Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
+
+    // Customer repair requests
+    Route::get('/requests', [RepairRequestController::class, 'index'])->name('requests.index');
+    Route::post('/requests/{id}/approve', [RepairRequestController::class, 'approve'])->name('requests.approve');
+    Route::post('/requests/{id}/reject', [RepairRequestController::class, 'reject'])->name('requests.reject');
 
 
 

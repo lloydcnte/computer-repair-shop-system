@@ -36,6 +36,18 @@
     .tl-item .when { flex: 0 0 140px; color: #94a3b8; font-size: 12px; }
     .tl-item .note { color: #64748b; }
 
+    .quick-action { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; color: #1e293b; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+    .quick-action:hover { background: #eff6ff; border-color: #bfdbfe; transform: translateX(3px); }
+    .action-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; background: #eff6ff; color: #2563eb; font-size: 20px; font-weight: bold; }
+    .quick-action strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .quick-action small { color: #94a3b8; font-size: 12px; }
+    .action-arrow { margin-left: auto; color: #94a3b8; font-size: 22px; }
+    .section-title { margin: 28px 0 12px; font-size: 15px; color: #0f172a; }
+    .req-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+    .req-card .why { margin-top: 6px; color: #b91c1c; font-size: 12px; }
+    .badge.approved { background: #dcfce7; color: #15803d; }
+    .badge.rejected { background: #fee2e2; color: #b91c1c; }
+
     .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
 
     @media (max-width: 600px) { .track-summary { grid-template-columns: 1fr; } }
@@ -48,6 +60,31 @@
     <h1>My Repairs</h1>
     <p>Track the status of your devices: Pending, In Progress or Completed.</p>
 </div>
+
+@if (session('success'))
+    <div class="success-message">{{ session('success') }}</div>
+@endif
+@if (session('error'))
+    <div class="error-message">{{ session('error') }}</div>
+@endif
+
+<a href="{{ route('my-repairs.profile') }}" class="quick-action">
+    <span class="action-icon">+</span>
+    <span>
+        <strong>{{ $customer ? 'Update My Details' : 'Register Customer' }}</strong>
+        <small>{{ $customer ? 'Change your name, phone or address' : 'Add your customer details' }}</small>
+    </span>
+    <span class="action-arrow">›</span>
+</a>
+
+<a href="{{ route('my-repairs.request') }}" class="quick-action" style="margin-bottom: 24px;">
+    <span class="action-icon">+</span>
+    <span>
+        <strong>Create Repair</strong>
+        <small>Request a new repair job (the shop will approve it)</small>
+    </span>
+    <span class="action-arrow">›</span>
+</a>
 
 <div class="track-summary">
     <div class="box"><div class="num">{{ $counts['Pending'] }}</div><div class="lbl">Pending</div></div>
@@ -101,5 +138,25 @@
         Make sure the shop has this same email on file for your repair.
     </div>
 @endforelse
+
+@if ($requests->isNotEmpty())
+    <h3 class="section-title">My Repair Requests</h3>
+
+    @foreach ($requests as $req)
+        <div class="req-card">
+            <div>
+                <strong>{{ $req->brand }} {{ $req->model }}</strong> ({{ $req->device_type }})
+                <div style="color:#64748b;margin-top:4px;">{{ $req->problem_description }}</div>
+                @if ($req->status === 'Rejected' && $req->reject_reason)
+                    <div class="why">Reason: {{ $req->reject_reason }}</div>
+                @endif
+                <div style="color:#94a3b8;font-size:12px;margin-top:6px;">Sent {{ $req->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</div>
+            </div>
+            <span class="badge {{ ['Pending' => 'pending', 'Approved' => 'approved', 'Rejected' => 'rejected'][$req->status] ?? 'pending' }}" style="height:fit-content;">
+                {{ $req->status === 'Pending' ? 'Waiting for approval' : $req->status }}
+            </span>
+        </div>
+    @endforeach
+@endif
 
 @endsection

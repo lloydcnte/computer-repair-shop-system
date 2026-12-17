@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\Repair;
+use App\Models\RepairRequest;
 use Illuminate\Http\Request;
 
 class CustomerPortalController extends Controller
@@ -19,7 +21,15 @@ class CustomerPortalController extends Controller
             ->latest('id')
             ->get();
 
+        $customer = $this->customerFor($request);
+
+        $requests = $customer
+            ? RepairRequest::where('customer_id', $customer->id)->latest()->get()
+            : collect();
+
         return view('customer.my-repairs', [
+            'customer' => $customer,
+            'requests' => $requests,
             'repairs' => $repairs,
             'counts' => [
                 'Pending' => $repairs->where('status', 'Pending')->count(),
@@ -27,5 +37,70 @@ class CustomerPortalController extends Controller
                 'Completed' => $repairs->where('status', 'Completed')->count(),
             ],
         ]);
+    }
+
+    // The customer record that matches the logged-in account (by email)
+    private function customerFor(Request $request): ?Customer
+    {
+        return Customer::whereRaw('LOWER(email) = ?', [strtolower($request->user()->email)])->first();
+    }
+
+    // Register / update my details
+    public function profile(Request $request)
+    {
+        return view('customer.profile', ['customer' => $this->customerFor($request)]);
+    }
+
+    public function saveProfile(Request $request)
+    {
+        $data = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'address' => 'nullable|string|max:1000',
+        ]);
+
+        $customer = $this->customerFor($request);
+
+        if ($customer) {
+            $customer->update($data);
+        } else {
+            Customer::create($data + ['email' => $request->user()->email]);
+        }
+
+        return redirect()->route('my-repairs')->with('success', 'Your details have been saved.');
+    }
+
+    // Request a repair (staff must approve it)
+    public function requestForm(Request $request)
+    {
+        if (! $this->customerFor($request)) {
+            return redirect()->route('my-repairs.profile')
+                ->with('error', 'Please register your details first before requesting a repair.');
+        }
+
+        return view('customer.request');
+    }
+
+    public function submitRequest(Request $request)
+    {
+        $customer = $this->customerFor($request);
+
+        if (! $customer) {
+            return redirect()->route('my-repairs.profile')
+                ->with('error', 'Please register your details first before requesting a repair.');
+        }
+
+        $data = $request->validate([
+            'device_type' => 'required|string|max:255',
+            'brand' => 'required|string|max:255',
+            'model' => 'nullable|string|max:255',
+            'problem_description' => 'required|string|max:2000',
+        ]);
+
+        RepairRequest::create($data + ['customer_id' => $customer->id]);
+
+        return redirect()->route('my-repairs')
+            ->with('success', 'Repair request sent! The shop will review it soon.');
     }
 }

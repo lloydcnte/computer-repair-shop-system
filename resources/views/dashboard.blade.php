@@ -114,24 +114,6 @@
                 </div>
             </div>
 
-            <a href="{{ route('customers.create') }}" class="quick-action">
-                <span class="action-icon">+</span>
-                <span>
-                    <strong>Register Customer</strong>
-                    <small>Add a new customer record</small>
-                </span>
-                <span class="action-arrow">›</span>
-            </a>
-
-            <a href="{{ route('repairs.create') }}" class="quick-action">
-                <span class="action-icon">+</span>
-                <span>
-                    <strong>Create Repair</strong>
-                    <small>Register a new repair job</small>
-                </span>
-                <span class="action-arrow">›</span>
-            </a>
-
             <a href="{{ route('billings.index') }}" class="quick-action">
                 <span class="action-icon">₱</span>
                 <span>

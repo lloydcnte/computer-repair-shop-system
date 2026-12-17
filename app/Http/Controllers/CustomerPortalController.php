@@ -9,6 +9,27 @@ use Illuminate\Http\Request;
 
 class CustomerPortalController extends Controller
 {
+    // Devices the shop can repair (the last one lets the customer type their own)
+    public const DEVICE_TYPES = [
+        'Laptop',
+        'Desktop PC',
+        'CPU / System Unit',
+        'Monitor',
+        'All-in-One PC',
+        'Tablet',
+        'Keyboard',
+        'Mouse',
+        'Printer',
+        'Scanner',
+        'Router / Modem',
+        'Webcam',
+        'Speaker / Headset',
+        'External Hard Drive',
+        'UPS / AVR',
+        'Power Supply',
+        'Other',
+    ];
+
     // Customer view: only their own repairs, matched by account email
     public function index(Request $request)
     {
@@ -79,7 +100,7 @@ class CustomerPortalController extends Controller
                 ->with('error', 'Please register your details first before requesting a repair.');
         }
 
-        return view('customer.request');
+        return view('customer.request', ['deviceTypes' => self::DEVICE_TYPES]);
     }
 
     public function submitRequest(Request $request)
@@ -92,11 +113,18 @@ class CustomerPortalController extends Controller
         }
 
         $data = $request->validate([
-            'device_type' => 'required|string|max:255',
+            'device_type' => ['required', \Illuminate\Validation\Rule::in(self::DEVICE_TYPES)],
+            'other_device' => 'required_if:device_type,Other|nullable|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'nullable|string|max:255',
             'problem_description' => 'required|string|max:2000',
         ]);
+
+        // "Other": save what the customer typed
+        if ($data['device_type'] === 'Other') {
+            $data['device_type'] = $data['other_device'];
+        }
+        unset($data['other_device']);
 
         RepairRequest::create($data + ['customer_id' => $customer->id]);
 

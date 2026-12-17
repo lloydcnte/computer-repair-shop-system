@@ -15,8 +15,19 @@
 
         <div class="form-group">
             <label>Device Type</label>
-            <input type="text" name="device_type" value="{{ old('device_type') }}" placeholder="Example: Laptop, Desktop" required>
+            <select name="device_type" id="device_type" required>
+                <option value="" disabled {{ old('device_type') ? '' : 'selected' }}>Select device type</option>
+                @foreach ($deviceTypes as $type)
+                    <option value="{{ $type }}" {{ old('device_type') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                @endforeach
+            </select>
             @error('device_type') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="form-group" id="other-device-group" style="{{ old('device_type') == 'Other' ? '' : 'display: none;' }}">
+            <label>Specify Device</label>
+            <input type="text" name="other_device" id="other_device" value="{{ old('other_device') }}" placeholder="Type your device">
+            @error('other_device') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 
         <div class="form-group">
@@ -45,3 +56,20 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    const deviceSelect = document.getElementById('device_type');
+    const otherGroup = document.getElementById('other-device-group');
+    const otherInput = document.getElementById('other_device');
+
+    function toggleOtherDevice() {
+        const isOther = deviceSelect.value === 'Other';
+        otherGroup.style.display = isOther ? '' : 'none';
+        otherInput.required = isOther;
+    }
+
+    deviceSelect.addEventListener('change', toggleOtherDevice);
+    toggleOtherDevice();
+</script>
+@endpush

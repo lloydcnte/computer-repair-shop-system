@@ -17,7 +17,59 @@
 @endif
 
 <div class="card" style="margin-bottom: 24px;">
-    <h3 style="margin-top: 0;">Waiting for approval ({{ $pending->count() }})</h3>
+    <h3 style="margin-top: 0;">Customer account verification ({{ $accountPending->count() }})</h3>
+    <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">The account is only created after you verify the customer.</p>
+
+    @forelse ($accountPending as $acc)
+        @php $match = $matches[strtolower($acc->email)] ?? null; @endphp
+        <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
+            <strong>{{ $acc->name }}</strong>
+            <span style="color:#94a3b8;">&middot; {{ $acc->email }}</span>
+
+            <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#b45309' }};">
+                @if ($match)
+                    Matches an existing customer record: {{ $match->first_name }} {{ $match->last_name }} ({{ $match->phone }})
+                @else
+                    No customer record with this email yet.
+                @endif
+            </div>
+            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+                Registered {{ $acc->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+                <form method="POST" action="{{ route('requests.accounts.approve', $acc->id) }}">
+                    @csrf
+                    <button type="submit" class="primary-button pc-button" style="height: 38px; padding: 0 16px;">Verify &amp; Create Account</button>
+                </form>
+
+                <form method="POST" action="{{ route('requests.accounts.reject', $acc->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    @csrf
+                    <input type="text" name="reject_reason" maxlength="500" placeholder="Reason (optional)"
+                           style="height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
+                    <button type="submit" class="logout-button" style="height: 38px;">Reject</button>
+                </form>
+            </div>
+        </div>
+    @empty
+        <p style="color: #64748b; font-size: 14px;">No customers waiting for verification.</p>
+    @endforelse
+
+    @if ($accountReviewed->isNotEmpty())
+        <h4 style="margin: 22px 0 8px; font-size: 13px; color: #64748b;">Recently verified / rejected</h4>
+        @foreach ($accountReviewed as $acc)
+            <div style="padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 13px;">
+                {{ $acc->name }} <span style="color:#94a3b8;">({{ $acc->email }})</span>
+                &middot;
+                <span style="font-weight:700; color: {{ $acc->status === 'Approved' ? '#15803d' : '#b91c1c' }};">{{ $acc->status === 'Approved' ? 'Verified' : 'Rejected' }}</span>
+                <span style="color:#94a3b8;">by {{ $acc->reviewer?->name ?? 'Unknown' }}</span>
+            </div>
+        @endforeach
+    @endif
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+    <h3 style="margin-top: 0;">Repair requests waiting for approval ({{ $pending->count() }})</h3>
 
     @forelse ($pending as $req)
         <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">

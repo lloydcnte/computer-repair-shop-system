@@ -8,6 +8,7 @@ use App\Http\Controllers\CustomerPortalController;
 use App\Http\Controllers\RepairmanController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\RepairRequestController;
 use App\Http\Controllers\RepairController;
@@ -68,6 +69,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     // Customer repair requests
     Route::get('/requests', [RepairRequestController::class, 'index'])->name('requests.index');
+    Route::post('/requests/accounts/{id}/approve', [AccountRequestController::class, 'approve'])->name('requests.accounts.approve');
+    Route::post('/requests/accounts/{id}/reject', [AccountRequestController::class, 'reject'])->name('requests.accounts.reject');
     Route::post('/requests/{id}/approve', [RepairRequestController::class, 'approve'])->name('requests.approve');
     Route::post('/requests/{id}/reject', [RepairRequestController::class, 'reject'])->name('requests.reject');
 

@@ -229,7 +229,7 @@
 
         <div class="welcome">
             <h2>Create Account</h2>
-            <p>Register a staff account to get started.</p>
+            <p>Create a customer account. The shop staff will verify it before you can log in.</p>
         </div>
 
         @if ($errors->any())
@@ -274,7 +274,7 @@
                 </label>
             </div>
 
-            <button type="submit">Create Account</button>
+            <button type="submit">Send Registration</button>
         </form>
 
         <p class="switch-link">Already have an account? <a href="{{ url('/login') }}">Sign in</a></p>

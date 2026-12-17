@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AccountRequest;
+use App\Models\ActivityLog;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+// Staff: verify customer sign-ups. The account is created only when approved.
+class AccountRequestController extends Controller
+{
+    public function approve(Request $request, $id)
+    {
+        $accountRequest = AccountRequest::findOrFail($id);
+
+        if ($accountRequest->status !== 'Pending') {
+            return back()->with('error', 'This registration was already reviewed.');
+        }
+
+        if (User::where('email', $accountRequest->email)->exists()) {
+            return back()->with('error', 'An account with this email already exists.');
+        }
+
+        DB::transaction(function () use ($accountRequest, $request) {
+            $user = new User([
+                'name' => $accountRequest->name,
+                'email' => $accountRequest->email,
+            ]);
+            // password was hashed at sign-up; keep it as is
+            $user->forceFill([
+                'password' => $accountRequest->password,
+                'role' => 'customer',
+            ])->save();
+
+            $accountRequest->update([
+                'status' => 'Approved',
+                'reviewed_by' => $request->user()->id,
+                'reviewed_at' => now(),
+                'user_id' => $user->id,
+            ]);
+        });
+
+        ActivityLog::record('account_approved', "Verified customer account of {$accountRequest->name} ({$accountRequest->email})");
+
+        return back()->with('success', 'Customer verified. Their account has been created.');
+    }
+
+    public function reject(Request $request, $id)
+    {
+        $accountRequest = AccountRequest::findOrFail($id);
+
+        if ($accountRequest->status !== 'Pending') {
+            return back()->with('error', 'This registration was already reviewed.');
+        }
+
+        $data = $request->validate([
+            'reject_reason' => 'nullable|string|max:500',
+        ]);
+
+        $accountRequest->update([
+            'status' => 'Rejected',
+            'reject_reason' => $data['reject_reason'] ?? null,
+            'reviewed_by' => $request->user()->id,
+            'reviewed_at' => now(),
+        ]);
+
+        ActivityLog::record('account_rejected', "Rejected registration of {$accountRequest->name} ({$accountRequest->email})");
+
+        return back()->with('success', 'Registration rejected.');
+    }
+}

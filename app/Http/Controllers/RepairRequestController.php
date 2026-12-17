@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AccountRequest;
+use App\Models\Customer;
 use App\Models\Repair;
 use App\Models\RepairRequest;
 use Illuminate\Http\Request;
@@ -23,7 +25,18 @@ class RepairRequestController extends Controller
             ->limit(50)
             ->get();
 
-        return view('requests.index', compact('pending', 'reviewed'));
+        $accountPending = AccountRequest::where('status', 'Pending')->oldest()->get();
+
+        // Existing customer records with the same email help staff verify the person
+        $matches = Customer::whereIn('email', $accountPending->pluck('email'))->get()->keyBy(fn ($c) => strtolower($c->email));
+
+        $accountReviewed = AccountRequest::with('reviewer')
+            ->where('status', '!=', 'Pending')
+            ->latest('reviewed_at')
+            ->limit(30)
+            ->get();
+
+        return view('requests.index', compact('pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
     }
 
     // Approve: creates the repair job and its first history entry

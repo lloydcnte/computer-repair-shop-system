@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\AccountRequest;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
@@ -48,6 +50,21 @@ class AuthController extends Controller
                 ->withInput($request->only('email'));
         }
 
+        // Registered but not verified by the staff yet (or rejected)
+        $pending = AccountRequest::where('email', $credentials['email'])->latest('id')->first();
+
+        if ($pending && ! $user && Hash::check($credentials['password'], $pending->password)) {
+            $message = match ($pending->status) {
+                'Pending' => 'Your account is still waiting for verification by the staff.',
+                'Rejected' => 'Your registration was rejected.' . ($pending->reject_reason ? " Reason: {$pending->reject_reason}" : ''),
+                default => null,
+            };
+
+            if ($message) {
+                return back()->withErrors(['email' => $message])->withInput($request->only('email'));
+            }
+        }
+
         return back()
             ->withErrors([
                 'email' => 'The email address or password you entered is incorrect.',
@@ -61,28 +78,29 @@ class AuthController extends Controller
         return view('register');
     }
 
-    // Process registration
+    // Process registration: only sends a request. Staff verify it before the account exists.
     public function register(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
+            'email' => [
+                'required', 'email', 'max:255',
+                'unique:users,email',
+                Rule::unique('account_requests', 'email')->where('status', 'Pending'),
+            ],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        // Public sign-up always creates a customer account.
-        // Admin, staff and repairman accounts are created by the shop.
-        $user = new User($data);
-        $user->forceFill(['role' => 'customer'])->save();
+        AccountRequest::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+        ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
+        ActivityLog::record('account_requested', "Registration request from {$data['name']} ({$data['email']})", null);
 
-        $user->forceFill(['last_login_at' => now()])->save();
-
-        ActivityLog::record('register', 'New customer account created', $user);
-
-        return redirect($user->homePath());
+        return redirect()->route('login')
+            ->with('status', 'Registration sent! The shop staff will verify you first. You can log in once you are approved.');
     }
 
     // Logout staff

@@ -246,6 +246,12 @@
             <p>Sign in to access your staff dashboard.</p>
         </div>
 
+        @if (session('status'))
+            <div class="alert-error" role="status" style="background:#f0fdf4;border-color:#bbf7d0;color:#15803d;">
+                {{ session('status') }}
+            </div>
+        @endif
+
         @if ($errors->any())
             <div class="alert-error" role="alert">
                 <strong>Login failed!</strong><br>

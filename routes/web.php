@@ -16,6 +16,10 @@ Route::get('/', [AuthController::class, 'showLogin'])->name('login');
 // Process login form
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
+// Registration
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+
 // Logout staff
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 

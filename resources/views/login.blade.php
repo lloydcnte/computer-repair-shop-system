@@ -175,6 +175,19 @@
             transform: translateY(0);
         }
 
+        .switch-link {
+            margin: 20px 0 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .switch-link a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
         .footer {
             margin-top: 28px;
             padding-top: 18px;
@@ -269,6 +282,8 @@
 
             <button type="submit">Sign In</button>
         </form>
+
+        <p class="switch-link">Don't have an account? <a href="{{ url('/register') }}">Create account</a></p>
 
         <div class="footer">
             PCService &copy; {{ date('Y') }} | Authorized Staff Only

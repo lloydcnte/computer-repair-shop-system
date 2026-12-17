@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -32,6 +33,29 @@ class AuthController extends Controller
                 'email' => 'The email address or password you entered is incorrect.',
             ])
             ->withInput($request->only('email'));
+    }
+
+    // Display registration page
+    public function showRegister()
+    {
+        return view('register');
+    }
+
+    // Process registration
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = User::create($data);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/dashboard');
     }
 
     // Logout staff

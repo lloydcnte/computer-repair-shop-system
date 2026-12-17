@@ -24,13 +24,13 @@
         @php $match = $matches[strtolower($acc->email)] ?? null; @endphp
         <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
             <strong>{{ $acc->name }}</strong>
-            <span style="color:#94a3b8;">&middot; {{ $acc->email }}</span>
+            <span style="color:#94a3b8;">&middot; {{ $acc->email }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
 
             <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#b45309' }};">
                 @if ($match)
                     Matches an existing customer record: {{ $match->first_name }} {{ $match->last_name }} ({{ $match->phone }})
                 @else
-                    No customer record with this email yet.
+                    No customer record with this email yet. One will be created when you verify.
                 @endif
             </div>
             <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">

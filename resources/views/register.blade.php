@@ -243,10 +243,24 @@
             @csrf
 
             <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" placeholder="Enter your full name"
-                    value="{{ old('name') }}" class="{{ $errors->has('name') ? 'is-invalid' : '' }}"
-                    autocomplete="name" required autofocus>
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" name="first_name" placeholder="Enter your first name"
+                    value="{{ old('first_name') }}" class="{{ $errors->has('first_name') ? 'is-invalid' : '' }}"
+                    autocomplete="given-name" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" name="last_name" placeholder="Enter your last name"
+                    value="{{ old('last_name') }}" class="{{ $errors->has('last_name') ? 'is-invalid' : '' }}"
+                    autocomplete="family-name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" placeholder="Enter your phone number"
+                    value="{{ old('phone') }}" class="{{ $errors->has('phone') ? 'is-invalid' : '' }}"
+                    autocomplete="tel" required>
             </div>
 
             <div class="form-group">

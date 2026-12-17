@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AccountRequest;
 use App\Models\ActivityLog;
+use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,20 @@ class AccountRequestController extends Controller
                 'password' => $accountRequest->password,
                 'role' => 'customer',
             ])->save();
+
+            // Show the verified customer in the staff Customers section
+            $hasRecord = Customer::whereRaw('LOWER(email) = ?', [strtolower($accountRequest->email)])->exists();
+
+            if (! $hasRecord) {
+                $parts = explode(' ', trim($accountRequest->name), 2);
+
+                Customer::create([
+                    'first_name' => $accountRequest->first_name ?: $parts[0],
+                    'last_name' => $accountRequest->last_name ?: ($parts[1] ?? '-'),
+                    'phone' => $accountRequest->phone ?: '',
+                    'email' => $accountRequest->email,
+                ]);
+            }
 
             $accountRequest->update([
                 'status' => 'Approved',

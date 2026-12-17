@@ -82,7 +82,9 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:255',
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
             'email' => [
                 'required', 'email', 'max:255',
                 'unique:users,email',
@@ -91,13 +93,18 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
+        $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
+
         AccountRequest::create([
-            'name' => $data['name'],
+            'name' => $fullName,
+            'first_name' => $data['first_name'],
+            'last_name' => $data['last_name'],
+            'phone' => $data['phone'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
 
-        ActivityLog::record('account_requested', "Registration request from {$data['name']} ({$data['email']})", null);
+        ActivityLog::record('account_requested', "Registration request from {$fullName} ({$data['email']})", null);
 
         return redirect()->route('login')
             ->with('status', 'Registration sent! The shop staff will verify you first. You can log in once you are approved.');

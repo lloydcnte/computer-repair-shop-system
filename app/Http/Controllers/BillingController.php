@@ -106,6 +106,8 @@ class BillingController extends Controller
 
         $billing->update($validated);
 
+        \App\Models\ActivityLog::record('payment_recorded', "Recorded payment of ₱{$validated['amount_paid']} for repair #{$billing->repair_id}");
+
         return redirect()->route('billings.index')
             ->with('success', 'Payment recorded successfully!');
     }

@@ -60,6 +60,8 @@ class RepairRequestController extends Controller
             ]);
         });
 
+        \App\Models\ActivityLog::record('request_approved', "Approved repair request #{$repairRequest->id}");
+
         return back()->with('success', 'Request approved and repair job created.');
     }
 
@@ -81,6 +83,8 @@ class RepairRequestController extends Controller
             'reviewed_by' => $request->user()->id,
             'reviewed_at' => now(),
         ]);
+
+        \App\Models\ActivityLog::record('request_rejected', "Rejected repair request #{$repairRequest->id}");
 
         return back()->with('success', 'Request rejected.');
     }

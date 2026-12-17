@@ -83,6 +83,7 @@ class PartController extends Controller
     public function destroy($id)
     {
         $part = Part::findOrFail($id);
+        \App\Models\ActivityLog::record('part_deleted', "Deleted part record #{$part->id}");
         $part->delete();
 
         return redirect()->route('parts.index')

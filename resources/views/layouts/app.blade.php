@@ -418,6 +418,10 @@
                class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 User Management
             </a>
+            <a href="{{ route('admin.activity') }}"
+               class="nav-link {{ request()->routeIs('admin.activity') ? 'active' : '' }}">
+                Activity Log
+            </a>
             @elseif (Auth::user()->role === 'repairman')
             <a href="{{ route('repairman.jobs') }}"
                class="nav-link {{ request()->routeIs('repairman.*') ? 'active' : '' }}">

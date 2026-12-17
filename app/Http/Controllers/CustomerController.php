@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\ActivityLog;
 use App\Models\Customer;
 
 class CustomerController extends Controller
@@ -45,7 +46,9 @@ class CustomerController extends Controller
             'address' => 'nullable|string',
         ]);
 
-        Customer::create($validated);
+        $customer = Customer::create($validated);
+
+        ActivityLog::record('customer_created', "Added customer {$customer->first_name} {$customer->last_name}");
 
         return redirect()->route('customers.index')
             ->with('success', 'Customer added successfully!');
@@ -74,6 +77,8 @@ class CustomerController extends Controller
 
         $customer->update($validated);
 
+        ActivityLog::record('customer_updated', "Updated customer {$customer->first_name} {$customer->last_name}");
+
         return redirect()->route('customers.index')
             ->with('success', 'Customer updated successfully!');
     }
@@ -82,6 +87,8 @@ class CustomerController extends Controller
     public function destroy($id)
     {
         $customer = Customer::findOrFail($id);
+
+        ActivityLog::record('customer_deleted', "Deleted customer {$customer->first_name} {$customer->last_name}");
 
         $customer->delete();
 

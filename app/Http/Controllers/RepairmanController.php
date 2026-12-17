@@ -35,6 +35,8 @@ class RepairmanController extends Controller
 
         $repair->recordStatus($data['status'], $request->user(), $data['note'] ?? null);
 
+        \App\Models\ActivityLog::record('repair_status', "Repair #{$repair->id} set to {$data['status']}");
+
         return back()->with('success', "Repair #{$repair->id} marked as {$data['status']}.");
     }
 }

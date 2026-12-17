@@ -46,6 +46,15 @@
     @if (session('success'))
         <div class="success-message">{{ session('success') }}</div>
     @endif
+    @if (session('temp_password'))
+        @php $tp = session('temp_password'); @endphp
+        <div style="padding: 16px; margin-bottom: 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #78350f;">
+            Temporary password for <strong>{{ $tp['name'] }}</strong> ({{ $tp['email'] }}):<br>
+            <code style="display: inline-block; margin: 8px 0; padding: 6px 12px; background: #fff; border: 1px solid #fde68a; border-radius: 6px; font-size: 16px; letter-spacing: 1px; user-select: all;">{{ $tp['password'] }}</code><br>
+            Copy it now and give it to the user. It will not be shown again.
+        </div>
+    @endif
+
     @if (session('error'))
         <div class="error-message">{{ session('error') }}</div>
     @endif
@@ -124,6 +133,16 @@
                                         <button type="submit"
                                                 style="display:inline-flex;align-items:center;justify-content:center;min-width:95px;height:34px;padding:0 10px;background:{{ $u->is_active ? '#f59e0b' : '#16a34a' }};color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
                                             {{ $u->is_active ? 'Deactivate' : 'Activate' }}
+                                        </button>
+                                    </form>
+
+                                    <form method="POST" action="{{ route('admin.users.reset', $u->id) }}" style="margin:0;"
+                                          onsubmit="return confirm('Reset the password of this user? A temporary password will be generated.');">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:34px;padding:0 10px;background:#64748b;color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
+                                            Reset Password
                                         </button>
                                     </form>
 

@@ -87,6 +87,7 @@ class ServiceController extends Controller
     public function destroy($id)
     {
         $service = Service::findOrFail($id);
+        \App\Models\ActivityLog::record('service_deleted', "Deleted service record #{$service->id}");
         $service->delete();
 
         return redirect()->route('services.index')

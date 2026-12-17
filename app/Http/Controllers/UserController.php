@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -55,6 +57,8 @@ class UserController extends Controller
         $user = new User(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
         $user->forceFill(['role' => $data['role']])->save();
 
+        ActivityLog::record('user_created', "Created {$user->role} account for {$user->name} ({$user->email})");
+
         return redirect()->route('admin.users.index')->with('success', 'User created successfully!');
     }
 
@@ -86,6 +90,8 @@ class UserController extends Controller
 
         $user->forceFill(['role' => $data['role']])->save();
 
+        ActivityLog::record('user_updated', "Updated account of {$user->name} ({$user->email})");
+
         return redirect()->route('admin.users.index')->with('success', 'User updated successfully!');
     }
 
@@ -94,6 +100,8 @@ class UserController extends Controller
         if ($user->id === $request->user()->id) {
             return back()->with('error', 'You cannot delete your own account.');
         }
+
+        ActivityLog::record('user_deleted', "Deleted account of {$user->name} ({$user->email})");
 
         $user->delete();
 
@@ -109,6 +117,28 @@ class UserController extends Controller
 
         $user->forceFill(['is_active' => ! $user->is_active])->save();
 
+        ActivityLog::record(
+            $user->is_active ? 'user_activated' : 'user_deactivated',
+            ($user->is_active ? 'Activated' : 'Deactivated') . " account of {$user->name} ({$user->email})"
+        );
+
         return back()->with('success', $user->is_active ? 'Account activated.' : 'Account deactivated.');
+    }
+
+    // Generate a temporary password. It is shown once to the admin.
+    public function resetPassword(Request $request, User $user)
+    {
+        if ($user->id === $request->user()->id) {
+            return back()->with('error', 'Use Edit to change your own password.');
+        }
+
+        $temporary = Str::password(10, true, true, false);
+
+        $user->password = $temporary;
+        $user->save();
+
+        ActivityLog::record('password_reset', "Reset password of {$user->name} ({$user->email})");
+
+        return back()->with('temp_password', ['name' => $user->name, 'email' => $user->email, 'password' => $temporary]);
     }
 }

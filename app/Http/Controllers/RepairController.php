@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Repair;
 use App\Models\Customer;
 use Illuminate\Http\Request;
@@ -82,6 +83,8 @@ class RepairController extends Controller
             $repair->recordStatus($newStatus, $request->user());
         }
 
+        ActivityLog::record('repair_updated', "Updated repair #{$repair->id}" . ($newStatus !== $oldStatus ? " (status: {$oldStatus} → {$newStatus})" : ''));
+
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record updated successfully!');
     }
@@ -107,6 +110,8 @@ class RepairController extends Controller
             'note' => 'Repair received',
         ]);
 
+        ActivityLog::record('repair_created', "Created repair #{$repair->id} ({$repair->brand} {$repair->model})");
+
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record added successfully!');
     }
@@ -114,6 +119,8 @@ class RepairController extends Controller
     public function destroy($id)
     {
         $repair = Repair::findOrFail($id);
+        ActivityLog::record('repair_deleted', "Deleted repair #{$repair->id} ({$repair->brand} {$repair->model})");
+
         $repair->delete();
 
         return redirect()->route('repairs.index')

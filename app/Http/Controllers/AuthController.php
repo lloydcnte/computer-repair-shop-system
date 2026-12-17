@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -31,8 +32,12 @@ class AuthController extends Controller
 
             $request->user()->forceFill(['last_login_at' => now()])->save();
 
+            ActivityLog::record('login', 'Logged in');
+
             return redirect($request->user()->homePath());
         }
+
+        ActivityLog::record('login_failed', 'Failed login attempt for ' . $credentials['email'], null);
 
         // Correct password but the account was deactivated by the admin
         $user = User::where('email', $credentials['email'])->first();
@@ -75,12 +80,16 @@ class AuthController extends Controller
 
         $user->forceFill(['last_login_at' => now()])->save();
 
+        ActivityLog::record('register', 'New customer account created', $user);
+
         return redirect($user->homePath());
     }
 
     // Logout staff
     public function logout(Request $request)
     {
+        ActivityLog::record('logout', 'Logged out');
+
         Auth::logout();
 
         $request->session()->invalidate();

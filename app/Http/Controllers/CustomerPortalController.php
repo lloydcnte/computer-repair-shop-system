@@ -182,7 +182,6 @@ class CustomerPortalController extends Controller
             'other_device' => 'required_if:device_type,Other|nullable|string|max:255',
             'brand' => ['required', \Illuminate\Validation\Rule::in(self::BRANDS)],
             'other_brand' => 'required_if:brand,Other|nullable|string|max:255',
-            'model' => 'nullable|string|max:255',
             'problem_description' => 'required|string|max:2000',
         ]);
 

@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+// Admin: user management
+class UserController extends Controller
+{
+    private const ROLES = ['admin', 'staff', 'repairman', 'customer'];
+
+    public function index(Request $request)
+    {
+        $query = User::query()->orderBy('name');
+
+        if ($request->filled('role')) {
+            $query->where('role', $request->role);
+        }
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        return view('admin.users.index', [
+            'users' => $query->get(),
+            'roles' => self::ROLES,
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.users.form', ['user' => null, 'roles' => self::ROLES]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'role' => ['required', Rule::in(self::ROLES)],
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = new User(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
+        $user->forceFill(['role' => $data['role']])->save();
+
+        return redirect()->route('admin.users.index')->with('success', 'User created successfully!');
+    }
+
+    public function edit(User $user)
+    {
+        return view('admin.users.form', ['user' => $user, 'roles' => self::ROLES]);
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'role' => ['required', Rule::in(self::ROLES)],
+            'password' => 'nullable|string|min:8|confirmed',
+        ]);
+
+        // Admins can't change their own role (so the last admin can't lock everyone out)
+        if ($user->id === $request->user()->id && $data['role'] !== $user->role) {
+            return back()->withInput()->withErrors(['role' => 'You cannot change your own role.']);
+        }
+
+        $user->name = $data['name'];
+        $user->email = $data['email'];
+
+        if (! empty($data['password'])) {
+            $user->password = $data['password'];
+        }
+
+        $user->forceFill(['role' => $data['role']])->save();
+
+        return redirect()->route('admin.users.index')->with('success', 'User updated successfully!');
+    }
+
+    public function destroy(Request $request, User $user)
+    {
+        if ($user->id === $request->user()->id) {
+            return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        $user->delete();
+
+        return redirect()->route('admin.users.index')->with('success', 'User deleted successfully!');
+    }
+}

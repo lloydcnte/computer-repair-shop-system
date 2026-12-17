@@ -7,6 +7,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerPortalController;
 use App\Http\Controllers\RepairmanController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\RepairRequestController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ServiceController;
@@ -32,6 +33,13 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.su
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Dashboard (temporary placeholder)
+// Admin portal (admin only): user management
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::resource('users', UserController::class)
+        ->except('show')
+        ->names('admin.users');
+});
+
 // Repairman portal (repairman only)
 Route::middleware(['auth', 'role:repairman'])->group(function () {
     Route::get('/repairman', [RepairmanController::class, 'index'])->name('repairman.jobs');
@@ -48,7 +56,7 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 });
 
     // Admin, staff and repairman pages
-    Route::middleware(['auth', 'role:admin,staff'])->group(function () {
+    Route::middleware(['auth', 'role:staff'])->group(function () {
 
     Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
 

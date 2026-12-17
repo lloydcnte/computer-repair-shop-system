@@ -28,6 +28,7 @@ class User extends Authenticatable
         return match ($this->role) {
             'customer' => '/my-repairs',
             'repairman' => '/repairman',
+            'admin' => '/admin/users',
             default => '/dashboard',
         };
     }

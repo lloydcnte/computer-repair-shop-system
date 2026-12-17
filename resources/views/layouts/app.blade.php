@@ -408,6 +408,13 @@
     <div class="navigation-wrapper">
         <nav class="navigation">
 
+            @if (Auth::user()->isCustomer())
+            <a href="{{ route('my-repairs') }}"
+               class="nav-link {{ request()->routeIs('my-repairs') ? 'active' : '' }}">
+                My Repairs
+            </a>
+            @else
+
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 Overview
@@ -442,6 +449,7 @@
                class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                 Reports
             </a>
+            @endif
 
         </nav>
     </div>

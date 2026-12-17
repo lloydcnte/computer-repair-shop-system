@@ -3,23 +3,30 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed one sample account per role. Password for all: "password".
+     * Safe to run more than once.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $accounts = [
+            ['Admin User', 'admin@example.com', 'admin'],
+            ['Staff User', 'staff@example.com', 'staff'],
+            ['Repairman User', 'repairman@example.com', 'repairman'],
+            ['Customer User', 'customer@example.com', 'customer'],
+            // kept from the original seeder
+            ['Test User', 'test@example.com', 'admin'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($accounts as [$name, $email, $role]) {
+            $user = User::firstOrNew(['email' => $email]);
+            $user->name = $name;
+            $user->password = 'password';
+            $user->forceFill(['role' => $role])->save();
+        }
     }
 }

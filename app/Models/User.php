@@ -17,6 +17,17 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function isCustomer(): bool
+    {
+        return $this->role === 'customer';
+    }
+
+    // Page this user lands on after logging in
+    public function homePath(): string
+    {
+        return $this->isCustomer() ? '/my-repairs' : '/dashboard';
+    }
+
     /**
      * Get the attributes that should be cast.
      *

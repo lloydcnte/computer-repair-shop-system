@@ -1,0 +1,84 @@
+@extends('layouts.app')
+
+@section('title', 'My Repairs')
+
+@push('styles')
+<style>
+    .track-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .track-summary .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; }
+    .track-summary .num { font-size: 28px; font-weight: 700; color: #0f172a; }
+    .track-summary .lbl { margin-top: 4px; font-size: 12px; color: #64748b; font-weight: 600; }
+
+    .repair-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+    .repair-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .repair-title { margin: 0; font-size: 16px; color: #0f172a; }
+    .repair-meta { margin: 6px 0 0; font-size: 12px; color: #64748b; }
+    .repair-problem { margin: 14px 0 0; font-size: 13px; color: #475569; }
+
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge.pending { background: #fef3c7; color: #b45309; }
+    .badge.progress { background: #dbeafe; color: #1d4ed8; }
+    .badge.completed { background: #dcfce7; color: #15803d; }
+    .badge.cancelled { background: #fee2e2; color: #b91c1c; }
+
+    .steps { display: flex; margin-top: 20px; }
+    .step { flex: 1; text-align: center; position: relative; font-size: 12px; color: #94a3b8; font-weight: 600; }
+    .step .dot { width: 18px; height: 18px; margin: 0 auto 6px; border-radius: 50%; background: #e2e8f0; position: relative; z-index: 1; }
+    .step::before { content: ''; position: absolute; top: 8px; left: -50%; width: 100%; height: 2px; background: #e2e8f0; }
+    .step:first-child::before { display: none; }
+    .step.done { color: #2563eb; }
+    .step.done .dot { background: #2563eb; }
+    .step.done::before { background: #2563eb; }
+
+    .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
+
+    @media (max-width: 600px) { .track-summary { grid-template-columns: 1fr; } }
+</style>
+@endpush
+
+@section('content')
+
+<div class="page-heading">
+    <h1>My Repairs</h1>
+    <p>Track the status of your devices: Pending, In Progress or Completed.</p>
+</div>
+
+<div class="track-summary">
+    <div class="box"><div class="num">{{ $counts['Pending'] }}</div><div class="lbl">Pending</div></div>
+    <div class="box"><div class="num">{{ $counts['In Progress'] }}</div><div class="lbl">In Progress</div></div>
+    <div class="box"><div class="num">{{ $counts['Completed'] }}</div><div class="lbl">Completed</div></div>
+</div>
+
+@forelse ($repairs as $repair)
+    @php
+        $stage = ['Pending' => 1, 'In Progress' => 2, 'Completed' => 3][$repair->status] ?? 0;
+        $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
+    @endphp
+
+    <div class="repair-card">
+        <div class="repair-top">
+            <div>
+                <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
+                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}</p>
+            </div>
+            <span class="badge {{ $badge }}">{{ $repair->status }}</span>
+        </div>
+
+        <p class="repair-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
+
+        @if ($stage > 0)
+            <div class="steps">
+                <div class="step {{ $stage >= 1 ? 'done' : '' }}"><div class="dot"></div>Pending</div>
+                <div class="step {{ $stage >= 2 ? 'done' : '' }}"><div class="dot"></div>In Progress</div>
+                <div class="step {{ $stage >= 3 ? 'done' : '' }}"><div class="dot"></div>Completed</div>
+            </div>
+        @endif
+    </div>
+@empty
+    <div class="empty">
+        No repairs found for <strong>{{ Auth::user()->email }}</strong>.<br>
+        Make sure the shop has this same email on file for your repair.
+    </div>
+@endforelse
+
+@endsection

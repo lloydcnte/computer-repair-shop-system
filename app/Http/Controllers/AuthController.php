@@ -28,7 +28,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect('/dashboard');
+            return redirect($request->user()->homePath());
         }
 
         return back()
@@ -53,12 +53,15 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $user = User::create($data);
+        // Public sign-up always creates a customer account.
+        // Admin, staff and repairman accounts are created by the shop.
+        $user = new User($data);
+        $user->forceFill(['role' => 'customer'])->save();
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/dashboard');
+        return redirect($user->homePath());
     }
 
     // Logout staff

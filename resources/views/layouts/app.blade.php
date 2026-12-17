@@ -413,6 +413,11 @@
                class="nav-link {{ request()->routeIs('my-repairs') ? 'active' : '' }}">
                 My Repairs
             </a>
+            @elseif (Auth::user()->role === 'repairman')
+            <a href="{{ route('repairman.jobs') }}"
+               class="nav-link {{ request()->routeIs('repairman.*') ? 'active' : '' }}">
+                Repair Jobs
+            </a>
             @else
 
             <a href="{{ route('dashboard') }}"

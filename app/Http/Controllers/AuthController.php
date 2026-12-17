@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -25,10 +26,19 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials + ['is_active' => true])) {
             $request->session()->regenerate();
 
             return redirect($request->user()->homePath());
+        }
+
+        // Correct password but the account was deactivated by the admin
+        $user = User::where('email', $credentials['email'])->first();
+
+        if ($user && ! $user->is_active && Hash::check($credentials['password'], $user->password)) {
+            return back()
+                ->withErrors(['email' => 'Your account has been deactivated. Please contact the admin.'])
+                ->withInput($request->only('email'));
         }
 
         return back()

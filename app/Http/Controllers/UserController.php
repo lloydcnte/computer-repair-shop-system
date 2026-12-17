@@ -94,4 +94,16 @@ class UserController extends Controller
 
         return redirect()->route('admin.users.index')->with('success', 'User deleted successfully!');
     }
+
+    // Deactivate or re-activate an account
+    public function toggle(Request $request, User $user)
+    {
+        if ($user->id === $request->user()->id) {
+            return back()->with('error', 'You cannot deactivate your own account.');
+        }
+
+        $user->forceFill(['is_active' => ! $user->is_active])->save();
+
+        return back()->with('success', $user->is_active ? 'Account activated.' : 'Account deactivated.');
+    }
 }

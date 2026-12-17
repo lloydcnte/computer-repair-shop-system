@@ -20,6 +20,16 @@ class EnsureRole
             return redirect()->route('login');
         }
 
+        // Deactivated while logged in: sign them out right away
+        if (! $user->is_active) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Your account has been deactivated. Please contact the admin.']);
+        }
+
         if (! in_array($user->role, $roles, true)) {
             return redirect($user->homePath());
         }

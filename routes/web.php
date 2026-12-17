@@ -35,6 +35,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     // Dashboard (temporary placeholder)
 // Admin portal (admin only): user management
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::patch('users/{user}/toggle', [UserController::class, 'toggle'])->name('admin.users.toggle');
+
     Route::resource('users', UserController::class)
         ->except('show')
         ->names('admin.users');

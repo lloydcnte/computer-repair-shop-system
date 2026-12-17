@@ -42,6 +42,7 @@
                     <th style="padding: 10px;">Name</th>
                     <th style="padding: 10px;">Email</th>
                     <th style="padding: 10px;">Role</th>
+                    <th style="padding: 10px;">Status</th>
                     <th style="padding: 10px;">Created</th>
                     <th style="padding: 10px; text-align: center;">Actions</th>
                 </tr>
@@ -62,6 +63,11 @@
                                 {{ ucfirst($u->role) }}
                             </span>
                         </td>
+                        <td style="padding: 10px;">
+                            <span style="padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; background: {{ $u->is_active ? '#dcfce7' : '#fee2e2' }}; color: {{ $u->is_active ? '#15803d' : '#b91c1c' }};">
+                                {{ $u->is_active ? 'Active' : 'Deactivated' }}
+                            </span>
+                        </td>
                         <td style="padding: 10px; color: #64748b;">{{ $u->created_at?->format('M d, Y') }}</td>
                         <td style="padding: 10px; text-align: center; white-space: nowrap;">
                             <div style="display: inline-flex; gap: 8px; align-items: center;">
@@ -71,6 +77,16 @@
                                 </a>
 
                                 @if ($u->id !== Auth::id())
+                                    <form method="POST" action="{{ route('admin.users.toggle', $u->id) }}" style="margin:0;"
+                                          onsubmit="return confirm('{{ $u->is_active ? 'Deactivate this account? The user will no longer be able to log in.' : 'Activate this account?' }}');">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:95px;height:34px;padding:0 10px;background:{{ $u->is_active ? '#f59e0b' : '#16a34a' }};color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
+                                            {{ $u->is_active ? 'Deactivate' : 'Activate' }}
+                                        </button>
+                                    </form>
+
                                     <form method="POST" action="{{ route('admin.users.destroy', $u->id) }}" style="margin:0;"
                                           onsubmit="return confirm('Delete this user? This cannot be undone.');">
                                         @csrf
@@ -86,7 +102,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" style="padding: 20px; text-align: center; color: #64748b;">No users found.</td>
+                        <td colspan="6" style="padding: 20px; text-align: center; color: #64748b;">No users found.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -29,6 +29,8 @@ class AuthController extends Controller
         if (Auth::attempt($credentials + ['is_active' => true])) {
             $request->session()->regenerate();
 
+            $request->user()->forceFill(['last_login_at' => now()])->save();
+
             return redirect($request->user()->homePath());
         }
 
@@ -70,6 +72,8 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        $user->forceFill(['last_login_at' => now()])->save();
 
         return redirect($user->homePath());
     }

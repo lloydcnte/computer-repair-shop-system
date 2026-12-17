@@ -73,6 +73,7 @@
                     <th style="padding: 10px;">Email</th>
                     <th style="padding: 10px;">Role</th>
                     <th style="padding: 10px;">Status</th>
+                    <th style="padding: 10px;">Last Login</th>
                     <th style="padding: 10px;">Created</th>
                     <th style="padding: 10px; text-align: center;">Actions</th>
                 </tr>
@@ -97,6 +98,15 @@
                             <span style="padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; background: {{ $u->is_active ? '#dcfce7' : '#fee2e2' }}; color: {{ $u->is_active ? '#15803d' : '#b91c1c' }};">
                                 {{ $u->is_active ? 'Active' : 'Deactivated' }}
                             </span>
+                        </td>
+                        <td style="padding: 10px; color: #64748b; white-space: nowrap;">
+                            @if ($u->last_login_at)
+                                <span title="{{ $u->last_login_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}">
+                                    {{ $u->last_login_at->diffForHumans() }}
+                                </span>
+                            @else
+                                <span style="color: #94a3b8;">Never</span>
+                            @endif
                         </td>
                         <td style="padding: 10px; color: #64748b;">{{ $u->created_at?->format('M d, Y') }}</td>
                         <td style="padding: 10px; text-align: center; white-space: nowrap;">
@@ -132,7 +142,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="padding: 20px; text-align: center; color: #64748b;">No users found.</td>
+                        <td colspan="7" style="padding: 20px; text-align: center; color: #64748b;">No users found.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -19,15 +19,18 @@ class RepairRequestController extends Controller
             ->oldest()
             ->get();
 
-        // Approved requests whose repair still has no repairman
-        $needsAssignment = RepairRequest::with(['customer', 'repair'])
+        // Approved requests: this is where the repairman gets assigned.
+        // Ones without a repairman come first.
+        $approved = RepairRequest::with(['customer', 'reviewer', 'repair.repairman'])
             ->where('status', 'Approved')
-            ->whereHas('repair', fn ($q) => $q->whereNull('repairman_id'))
-            ->oldest('reviewed_at')
-            ->get();
+            ->latest('reviewed_at')
+            ->limit(100)
+            ->get()
+            ->sortBy(fn ($r) => $r->repair?->repairman_id ? 1 : 0)
+            ->values();
 
-        $reviewed = RepairRequest::with(['customer', 'reviewer', 'repair.repairman'])
-            ->where('status', '!=', 'Pending')
+        $reviewed = RepairRequest::with(['customer', 'reviewer'])
+            ->where('status', 'Rejected')
             ->latest('reviewed_at')
             ->limit(50)
             ->get();
@@ -45,7 +48,7 @@ class RepairRequestController extends Controller
 
         $repairmen = \App\Models\User::repairmen();
 
-        return view('requests.index', compact('repairmen', 'needsAssignment', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
+        return view('requests.index', compact('repairmen', 'approved', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
     }
 
     // Approve: creates the repair job and its first history entry
@@ -129,13 +132,15 @@ class RepairRequestController extends Controller
         $repair = $repairRequest->repair;
         $repairman = \App\Models\User::findOrFail($data['repairman_id']);
 
+        $previous = $repair->repairman_id;
+
         $repair->update(['repairman_id' => $repairman->id]);
 
         $repair->histories()->create([
             'user_id' => $request->user()->id,
             'from_status' => $repair->status,
             'to_status' => $repair->status,
-            'note' => "Assigned to repairman {$repairman->name}",
+            'note' => ($previous ? 'Reassigned' : 'Assigned') . " to repairman {$repairman->name}",
         ]);
 
         \App\Models\ActivityLog::record('repairman_assigned', "Assigned repair #{$repair->id} to {$repairman->name}");

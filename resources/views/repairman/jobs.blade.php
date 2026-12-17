@@ -33,7 +33,7 @@
 
 <div class="page-heading">
     <h1>Repair Jobs</h1>
-    <p>Update the status of the devices you are repairing. Every update is recorded automatically.</p>
+    <p>These are the devices assigned to you. Update their status here. Every update is recorded automatically.</p>
 </div>
 
 @if (session('success'))
@@ -86,7 +86,7 @@
         </form>
     </div>
 @empty
-    <div class="empty">No repair jobs found.</div>
+    <div class="empty">No repair jobs assigned to you yet.</div>
 @endforelse
 
 @endsection

@@ -97,6 +97,24 @@
         </div>
 
         <div class="form-group">
+            <label>Assigned Repairman</label>
+
+            <select name="repairman_id">
+                <option value="">Not assigned yet</option>
+                @foreach ($repairmen as $man)
+                    <option value="{{ $man->id }}"
+                        {{ old('repairman_id', $repair->repairman_id ?? null) == $man->id ? 'selected' : '' }}>
+                        {{ $man->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            @error('repairman_id')
+                <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
             <label>Date Received</label>
 
             <input type="date" name="date_received"

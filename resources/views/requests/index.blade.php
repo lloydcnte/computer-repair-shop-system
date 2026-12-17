@@ -83,9 +83,16 @@
             </div>
 
             <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
-                <form method="POST" action="{{ route('requests.approve', $req->id) }}">
+                <form method="POST" action="{{ route('requests.approve', $req->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
                     @csrf
-                    <button type="submit" class="primary-button pc-button" style="height: 38px; padding: 0 16px;">Approve</button>
+                    <select name="repairman_id" required {{ $repairmen->isEmpty() ? 'disabled' : '' }}
+                            style="height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff;">
+                        <option value="">{{ $repairmen->isEmpty() ? 'No repairman available' : 'Assign repairman...' }}</option>
+                        @foreach ($repairmen as $man)
+                            <option value="{{ $man->id }}">{{ $man->name }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="primary-button pc-button" style="height: 38px; padding: 0 16px;" {{ $repairmen->isEmpty() ? 'disabled' : '' }}>Approve &amp; Assign</button>
                 </form>
 
                 <form method="POST" action="{{ route('requests.reject', $req->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">

@@ -9,6 +9,7 @@ class Repair extends Model
 {
     protected $fillable = [
         'customer_id',
+        'repairman_id',
         'device_type',
         'brand',
         'model',
@@ -20,6 +21,11 @@ class Repair extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function repairman(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'repairman_id');
     }
 
     public function services()

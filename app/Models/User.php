@@ -17,6 +17,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    // Active repairmen, for assigning repairs
+    public static function repairmen()
+    {
+        return static::where('role', 'repairman')->where('is_active', true)->orderBy('name')->get();
+    }
+
     public function isCustomer(): bool
     {
         return $this->role === 'customer';

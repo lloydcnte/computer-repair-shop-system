@@ -93,7 +93,7 @@
         <div class="repair-top">
             <div>
                 <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
-                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}</p>
+                <p class="repair-meta">Repair #{{ $repair->id }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}</p>
             </div>
             <span class="badge {{ $badge }}">{{ $repair->status }}</span>
         </div>

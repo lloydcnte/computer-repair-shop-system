@@ -36,7 +36,9 @@ class RepairRequestController extends Controller
             ->limit(30)
             ->get();
 
-        return view('requests.index', compact('pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
+        $repairmen = \App\Models\User::repairmen();
+
+        return view('requests.index', compact('repairmen', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
     }
 
     // Approve: creates the repair job and its first history entry
@@ -48,9 +50,16 @@ class RepairRequestController extends Controller
             return back()->with('error', 'This request was already reviewed.');
         }
 
-        DB::transaction(function () use ($repairRequest, $request) {
+        $data = $request->validate([
+            'repairman_id' => ['required', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')->where('is_active', true)],
+        ], [
+            'repairman_id.required' => 'Please choose a repairman to assign before approving.',
+        ]);
+
+        DB::transaction(function () use ($repairRequest, $request, $data) {
             $repair = Repair::create([
                 'customer_id' => $repairRequest->customer_id,
+                'repairman_id' => $data['repairman_id'],
                 'device_type' => $repairRequest->device_type,
                 'brand' => $repairRequest->brand,
                 'model' => $repairRequest->model,
@@ -62,7 +71,7 @@ class RepairRequestController extends Controller
                 'user_id' => $request->user()->id,
                 'from_status' => null,
                 'to_status' => 'Pending',
-                'note' => 'Repair request approved',
+                'note' => 'Repair request approved and assigned to a repairman',
             ]);
 
             $repairRequest->update([

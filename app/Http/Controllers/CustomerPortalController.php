@@ -100,7 +100,7 @@ class CustomerPortalController extends Controller
     {
         $email = strtolower($request->user()->email);
 
-        $repairs = Repair::with('histories')->whereHas('customer', function ($query) use ($email) {
+        $repairs = Repair::with(['histories', 'repairman'])->whereHas('customer', function ($query) use ($email) {
                 $query->whereRaw('LOWER(email) = ?', [$email]);
             })
             ->latest('date_received')

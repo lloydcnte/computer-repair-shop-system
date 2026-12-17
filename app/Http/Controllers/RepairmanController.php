@@ -10,7 +10,9 @@ class RepairmanController extends Controller
     // List of repair jobs the repairman can update
     public function index(Request $request)
     {
-        $query = Repair::with('customer')->latest('id');
+        $query = Repair::with('customer')
+            ->where('repairman_id', $request->user()->id)
+            ->latest('id');
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -23,6 +25,9 @@ class RepairmanController extends Controller
     public function updateStatus(Request $request, $id)
     {
         $repair = Repair::findOrFail($id);
+
+        // A repairman can only update repairs assigned to him
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
 
         $data = $request->validate([
             'status' => 'required|in:Pending,In Progress,Completed,Cancelled',

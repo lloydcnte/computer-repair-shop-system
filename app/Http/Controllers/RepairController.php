@@ -47,7 +47,9 @@ class RepairController extends Controller
     {
         $customers = Customer::all();
 
-        return view('repairs.create', compact('customers'));
+        $repairmen = \App\Models\User::repairmen();
+
+        return view('repairs.create', compact('customers', 'repairmen'));
     }
 
     public function edit($id)
@@ -55,7 +57,9 @@ class RepairController extends Controller
         $repair = Repair::findOrFail($id);
         $customers = Customer::all();
 
-        return view('repairs.edit', compact('repair', 'customers'));
+        $repairmen = \App\Models\User::repairmen();
+
+        return view('repairs.edit', compact('repair', 'customers', 'repairmen'));
     }
 
     public function update(Request $request, $id)
@@ -64,6 +68,7 @@ class RepairController extends Controller
 
         $validated = $request->validate([
             'customer_id' => 'required|exists:customers,id',
+            'repairman_id' => ['nullable', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')],
             'device_type' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'nullable|string|max:255',
@@ -93,6 +98,7 @@ class RepairController extends Controller
     {
         $validated = $request->validate([
             'customer_id' => 'required|exists:customers,id',
+            'repairman_id' => ['nullable', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')],
             'device_type' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'nullable|string|max:255',

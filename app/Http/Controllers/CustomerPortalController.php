@@ -9,6 +9,71 @@ use Illuminate\Http\Request;
 
 class CustomerPortalController extends Controller
 {
+    // Brands (the last one lets the customer type their own)
+    public const BRANDS = [
+        'A4Tech',
+        'Acer',
+        'ADATA',
+        'Alienware',
+        'AMD',
+        'AOC',
+        'Apple',
+        'ASRock',
+        'ASUS',
+        'Avita',
+        'Axioo',
+        'BenQ',
+        'Brother',
+        'Canon',
+        'Cisco',
+        'Cooler Master',
+        'Corsair',
+        'Creative',
+        'D-Link',
+        'Dahua',
+        'Dell',
+        'Epson',
+        'Fujitsu',
+        'Gigabyte',
+        'Hikvision',
+        'HP',
+        'Huawei',
+        'Intel',
+        'Kingston',
+        'Lenovo',
+        'LG',
+        'Logitech',
+        'Microsoft',
+        'MSI',
+        'Nvidia',
+        'NZXT',
+        'Panasonic',
+        'Philips',
+        'Prolink',
+        'Razer',
+        'Realme',
+        'Redragon',
+        'Samsung',
+        'Sandisk',
+        'Seagate',
+        'Seasonic',
+        'Sony',
+        'Tenda',
+        'Thermaltake',
+        'Toshiba',
+        'TP-Link',
+        'Transcend',
+        'Ubiquiti',
+        'UGREEN',
+        'Valve',
+        'ViewSonic',
+        'Western Digital',
+        'Xiaomi',
+        'Zebra',
+        'Zotac',
+        'Other',
+    ];
+
     // Devices the shop can repair (the last one lets the customer type their own)
     public const DEVICE_TYPES = [
         'Laptop',
@@ -100,7 +165,7 @@ class CustomerPortalController extends Controller
                 ->with('error', 'Please register your details first before requesting a repair.');
         }
 
-        return view('customer.request', ['deviceTypes' => self::DEVICE_TYPES]);
+        return view('customer.request', ['deviceTypes' => self::DEVICE_TYPES, 'brands' => self::BRANDS]);
     }
 
     public function submitRequest(Request $request)
@@ -115,7 +180,8 @@ class CustomerPortalController extends Controller
         $data = $request->validate([
             'device_type' => ['required', \Illuminate\Validation\Rule::in(self::DEVICE_TYPES)],
             'other_device' => 'required_if:device_type,Other|nullable|string|max:255',
-            'brand' => 'required|string|max:255',
+            'brand' => ['required', \Illuminate\Validation\Rule::in(self::BRANDS)],
+            'other_brand' => 'required_if:brand,Other|nullable|string|max:255',
             'model' => 'nullable|string|max:255',
             'problem_description' => 'required|string|max:2000',
         ]);
@@ -125,6 +191,11 @@ class CustomerPortalController extends Controller
             $data['device_type'] = $data['other_device'];
         }
         unset($data['other_device']);
+
+        if ($data['brand'] === 'Other') {
+            $data['brand'] = $data['other_brand'];
+        }
+        unset($data['other_brand']);
 
         RepairRequest::create($data + ['customer_id' => $customer->id]);
 

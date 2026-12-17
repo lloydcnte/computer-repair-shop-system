@@ -32,8 +32,19 @@
 
         <div class="form-group">
             <label>Brand</label>
-            <input type="text" name="brand" value="{{ old('brand') }}" placeholder="Example: ASUS, Acer, HP" required>
+            <select name="brand" id="brand" required>
+                <option value="" disabled {{ old('brand') ? '' : 'selected' }}>Select brand</option>
+                @foreach ($brands as $b)
+                    <option value="{{ $b }}" {{ old('brand') == $b ? 'selected' : '' }}>{{ $b }}</option>
+                @endforeach
+            </select>
             @error('brand') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="form-group" id="other-brand-group" style="{{ old('brand') == 'Other' ? '' : 'display: none;' }}">
+            <label>Specify Brand</label>
+            <input type="text" name="other_brand" id="other_brand" value="{{ old('other_brand') }}" placeholder="Type the brand">
+            @error('other_brand') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 
         <div class="form-group">
@@ -71,5 +82,18 @@
 
     deviceSelect.addEventListener('change', toggleOtherDevice);
     toggleOtherDevice();
+
+    const brandSelect = document.getElementById('brand');
+    const otherBrandGroup = document.getElementById('other-brand-group');
+    const otherBrandInput = document.getElementById('other_brand');
+
+    function toggleOtherBrand() {
+        const isOther = brandSelect.value === 'Other';
+        otherBrandGroup.style.display = isOther ? '' : 'none';
+        otherBrandInput.required = isOther;
+    }
+
+    brandSelect.addEventListener('change', toggleOtherBrand);
+    toggleOtherBrand();
 </script>
 @endpush

@@ -9,9 +9,12 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
     // Display login page
-    public function showLogin()
+    public function showLogin(Request $request)
     {
-        return view('login');
+        $roles = ['admin' => 'Admin', 'staff' => 'Staff', 'repairman' => 'Repairman', 'customer' => 'Customer'];
+        $role = $roles[$request->query('role')] ?? null;
+
+        return view('login', compact('role'));
     }
 
     // Process login

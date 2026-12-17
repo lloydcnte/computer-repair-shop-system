@@ -277,7 +277,7 @@
             <button type="submit">Create Account</button>
         </form>
 
-        <p class="switch-link">Already have an account? <a href="{{ url('/') }}">Sign in</a></p>
+        <p class="switch-link">Already have an account? <a href="{{ url('/login') }}">Sign in</a></p>
 
         <div class="footer">
             PCService &copy; {{ date('Y') }} | Authorized Staff Only

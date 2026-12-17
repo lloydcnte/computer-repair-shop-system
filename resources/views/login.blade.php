@@ -70,6 +70,17 @@
             margin-bottom: 25px;
         }
 
+        .role-chip {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 4px 10px;
+            background: #eff6ff;
+            border-radius: 999px;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
         .welcome h2 {
             margin: 0 0 7px;
             color: #1e293b;
@@ -228,6 +239,9 @@
         </div>
 
         <div class="welcome">
+            @if (!empty($role))
+                <span class="role-chip">Signing in as {{ $role }}</span>
+            @endif
             <h2>Welcome Back</h2>
             <p>Sign in to access your staff dashboard.</p>
         </div>
@@ -286,6 +300,7 @@
         <p class="switch-link">Don't have an account? <a href="{{ url('/register') }}">Create account</a></p>
 
         <div class="footer">
+            <a href="{{ url('/') }}" style="color:#64748b;text-decoration:none;">&larr; Back to home</a><br><br>
             PCService &copy; {{ date('Y') }} | Authorized Staff Only
         </div>
 

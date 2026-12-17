@@ -11,7 +11,11 @@ use App\Http\Controllers\BillingController;
 use App\Http\Controllers\ReportController;
 
 // Display login page
-Route::get('/', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 
 // Process login form
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');

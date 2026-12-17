@@ -27,7 +27,12 @@ class UserController extends Controller
             });
         }
 
+        // Totals per role (not affected by the search/filter)
+        $counts = User::selectRaw('role, COUNT(*) as total')->groupBy('role')->pluck('total', 'role');
+
         return view('admin.users.index', [
+            'counts' => $counts,
+            'inactive' => User::where('is_active', false)->count(),
             'users' => $query->get(),
             'roles' => self::ROLES,
         ]);

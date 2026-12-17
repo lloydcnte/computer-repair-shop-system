@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerPortalController;
+use App\Http\Controllers\RepairmanController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\PartController;
@@ -29,13 +31,22 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.su
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Dashboard (temporary placeholder)
+// Repairman portal (repairman only)
+Route::middleware(['auth', 'role:repairman'])->group(function () {
+    Route::get('/repairman', [RepairmanController::class, 'index'])->name('repairman.jobs');
+    Route::put('/repairman/repairs/{id}/status', [RepairmanController::class, 'updateStatus'])->name('repairman.status');
+});
+
 // Customer portal (customers only)
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/my-repairs', [CustomerPortalController::class, 'index'])->name('my-repairs');
 });
 
     // Admin, staff and repairman pages
-    Route::middleware(['auth', 'role:admin,staff,repairman'])->group(function () {
+    Route::middleware(['auth', 'role:admin,staff'])->group(function () {
+
+    Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
+
 
 
     Route::get('/dashboard', function () {

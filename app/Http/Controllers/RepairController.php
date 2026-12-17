@@ -71,7 +71,16 @@ class RepairController extends Controller
             'date_received' => 'required|date',
         ]);
 
+        $newStatus = $validated['status'];
+        $oldStatus = $repair->status;
+        unset($validated['status']);
+
         $repair->update($validated);
+
+        // Record the change in the repair history
+        if ($newStatus !== $oldStatus) {
+            $repair->recordStatus($newStatus, $request->user());
+        }
 
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record updated successfully!');
@@ -88,7 +97,15 @@ class RepairController extends Controller
             'date_received' => 'required|date',
         ]);
 
-        Repair::create($validated);
+        $repair = Repair::create($validated);
+
+        // First entry in the repair history
+        $repair->histories()->create([
+            'user_id' => $request->user()->id,
+            'from_status' => null,
+            'to_status' => $repair->status ?? 'Pending',
+            'note' => 'Repair received',
+        ]);
 
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record added successfully!');

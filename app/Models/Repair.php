@@ -32,6 +32,30 @@ class Repair extends Model
         return $this->hasMany(Part::class);
     }
 
+    public function histories()
+    {
+        return $this->hasMany(RepairHistory::class)->latest()->latest('id');
+    }
+
+    /**
+     * Change the status and record it in the repair history.
+     */
+    public function recordStatus(string $status, ?User $by = null, ?string $note = null): void
+    {
+        $from = $this->status;
+
+        if ($status !== $from) {
+            $this->update(['status' => $status]);
+        }
+
+        $this->histories()->create([
+            'user_id' => $by?->id,
+            'from_status' => $from,
+            'to_status' => $status,
+            'note' => $note,
+        ]);
+    }
+
     public function billing()
     {
         return $this->hasOne(Billing::class);

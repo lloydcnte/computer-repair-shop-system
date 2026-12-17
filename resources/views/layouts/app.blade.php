@@ -449,6 +449,11 @@
                class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                 Reports
             </a>
+
+            <a href="{{ route('history.index') }}"
+               class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}">
+                Repair History
+            </a>
             @endif
 
         </nav>

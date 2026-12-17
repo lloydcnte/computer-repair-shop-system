@@ -1,0 +1,92 @@
+@extends('layouts.app')
+
+@section('title', 'Repair Jobs')
+
+@push('styles')
+<style>
+    .job-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .job-filters a { padding: 8px 14px; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #475569; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .job-filters a.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+    .job-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+    .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job-title { margin: 0; font-size: 16px; color: #0f172a; }
+    .job-meta { margin: 6px 0 0; font-size: 12px; color: #64748b; }
+    .job-problem { margin: 12px 0 0; font-size: 13px; color: #475569; }
+
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; height: fit-content; }
+    .badge.pending { background: #fef3c7; color: #b45309; }
+    .badge.progress { background: #dbeafe; color: #1d4ed8; }
+    .badge.completed { background: #dcfce7; color: #15803d; }
+    .badge.cancelled { background: #fee2e2; color: #b91c1c; }
+
+    .status-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px; border-top: 1px solid #f1f5f9; }
+    .status-form select, .status-form input[type=text] { height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff; }
+    .status-form input[type=text] { flex: 1; min-width: 180px; }
+    .status-form button { height: 40px; padding: 0 18px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .status-form button:hover { background: #1d4ed8; }
+    .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
+</style>
+@endpush
+
+@section('content')
+
+<div class="page-heading">
+    <h1>Repair Jobs</h1>
+    <p>Update the status of the devices you are repairing. Every update is recorded automatically.</p>
+</div>
+
+@if (session('success'))
+    <div class="success-message">{{ session('success') }}</div>
+@endif
+
+@error('status')
+    <div class="error-message">{{ $message }}</div>
+@enderror
+
+<div class="job-filters">
+    <a href="{{ route('repairman.jobs') }}" class="{{ !request('status') ? 'active' : '' }}">All</a>
+    @foreach (['Pending', 'In Progress', 'Completed', 'Cancelled'] as $s)
+        <a href="{{ route('repairman.jobs', ['status' => $s]) }}" class="{{ request('status') == $s ? 'active' : '' }}">{{ $s }}</a>
+    @endforeach
+</div>
+
+@forelse ($repairs as $repair)
+    @php
+        $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
+    @endphp
+
+    <div class="job-card">
+        <div class="job-top">
+            <div>
+                <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
+                <p class="job-meta">
+                    Customer: {{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}
+                    &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}
+                </p>
+            </div>
+            <span class="badge {{ $badge }}">{{ $repair->status }}</span>
+        </div>
+
+        <p class="job-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
+
+        <form class="status-form" method="POST" action="{{ route('repairman.status', $repair->id) }}">
+            @csrf
+            @method('PUT')
+
+            <select name="status" required>
+                @foreach (['Pending', 'In Progress', 'Completed', 'Cancelled'] as $s)
+                    <option value="{{ $s }}" {{ $repair->status == $s ? 'selected' : '' }}>{{ $s }}</option>
+                @endforeach
+            </select>
+
+            <input type="text" name="note" maxlength="500" placeholder="Note (optional), e.g. waiting for replacement part">
+
+            <button type="submit">Update Status</button>
+        </form>
+    </div>
+@empty
+    <div class="empty">No repair jobs found.</div>
+@endforelse
+
+@endsection

@@ -25,7 +25,11 @@ class User extends Authenticatable
     // Page this user lands on after logging in
     public function homePath(): string
     {
-        return $this->isCustomer() ? '/my-repairs' : '/dashboard';
+        return match ($this->role) {
+            'customer' => '/my-repairs',
+            'repairman' => '/repairman',
+            default => '/dashboard',
+        };
     }
 
     /**

@@ -30,6 +30,12 @@
     .step.done .dot { background: #2563eb; }
     .step.done::before { background: #2563eb; }
 
+    .timeline { margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; }
+    .timeline h4 { margin: 0 0 10px; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .5px; }
+    .tl-item { display: flex; gap: 10px; padding: 6px 0; font-size: 13px; color: #334155; }
+    .tl-item .when { flex: 0 0 140px; color: #94a3b8; font-size: 12px; }
+    .tl-item .note { color: #64748b; }
+
     .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
 
     @media (max-width: 600px) { .track-summary { grid-template-columns: 1fr; } }
@@ -71,6 +77,21 @@
                 <div class="step {{ $stage >= 1 ? 'done' : '' }}"><div class="dot"></div>Pending</div>
                 <div class="step {{ $stage >= 2 ? 'done' : '' }}"><div class="dot"></div>In Progress</div>
                 <div class="step {{ $stage >= 3 ? 'done' : '' }}"><div class="dot"></div>Completed</div>
+            </div>
+        @endif
+
+        @if ($repair->histories->isNotEmpty())
+            <div class="timeline">
+                <h4>Status updates</h4>
+                @foreach ($repair->histories as $h)
+                    <div class="tl-item">
+                        <span class="when">{{ $h->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</span>
+                        <span>
+                            <strong>{{ $h->to_status }}</strong>
+                            @if ($h->note)<span class="note"> &mdash; {{ $h->note }}</span>@endif
+                        </span>
+                    </div>
+                @endforeach
             </div>
         @endif
     </div>

@@ -9,13 +9,6 @@
         <h1>User Management</h1>
         <p>Create and manage accounts for admins, staff, repairmen and customers.</p>
     </div>
-
-    <a href="{{ route('admin.users.create') }}"
-       class="primary-button pc-button"
-       style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 145px; height: 42px; padding: 0 18px;">
-        <span style="font-size: 18px;">+</span>
-        <span>Add User</span>
-    </a>
 </div>
 
 <div class="card">

@@ -1,6 +1,6 @@
 <div class="card" style="margin-bottom: 24px;">
     <h3 style="margin-top: 0;">Approved requests ({{ $approved->count() }})</h3>
-    <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Assign a repairman to each approved device. You can also change the repairman here.</p>
+    <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Assign a repairman to each approved device. Once assigned, the request leaves this list.</p>
 
     @forelse ($approved as $req)
         @php $assigned = $req->repair?->repairman; @endphp
@@ -48,7 +48,7 @@
             @endif
         </div>
     @empty
-        <p style="color: #64748b; font-size: 14px;">No approved requests yet.</p>
+        <p style="color: #64748b; font-size: 14px;">No approved requests waiting for a repairman.</p>
     @endforelse
 </div>
 

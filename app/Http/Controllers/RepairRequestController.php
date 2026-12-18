@@ -37,14 +37,12 @@ class RepairRequestController extends Controller
             ->get();
 
         // Approved requests: this is where the repairman gets assigned.
-        // Ones without a repairman come first.
-        $approved = RepairRequest::with(['customer', 'reviewer', 'repair.repairman'])
+        // Once a repairman is assigned, the request leaves this list.
+        $approved = RepairRequest::with(['customer', 'reviewer', 'repair'])
             ->where('status', 'Approved')
-            ->latest('reviewed_at')
-            ->limit(100)
-            ->get()
-            ->sortBy(fn ($r) => $r->repair?->repairman_id ? 1 : 0)
-            ->values();
+            ->whereHas('repair', fn ($q) => $q->whereNull('repairman_id'))
+            ->oldest('reviewed_at')
+            ->get();
 
         $repairmen = \App\Models\User::repairmen();
 

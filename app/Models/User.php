@@ -20,7 +20,18 @@ class User extends Authenticatable
     // Active repairmen, for assigning repairs
     public static function repairmen()
     {
-        return static::where('role', 'repairman')->where('is_active', true)->orderBy('name')->get();
+        return static::where('role', 'repairman')
+            ->where('is_active', true)
+            ->withCount(['repairs as active_jobs' => fn ($q) => $q->whereIn('status', ['Pending', 'In Progress'])])
+            ->orderBy('active_jobs')
+            ->orderBy('name')
+            ->get();
+    }
+
+    // Repairs assigned to this user (when they are a repairman)
+    public function repairs()
+    {
+        return $this->hasMany(Repair::class, 'repairman_id');
     }
 
     public function isCustomer(): bool

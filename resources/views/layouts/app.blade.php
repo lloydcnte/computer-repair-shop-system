@@ -74,6 +74,23 @@
             color: #475569;
         }
 
+        .user-menu { position: relative; }
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: #2563eb; color: #fff; font-weight: 700; font-size: 16px;
+            cursor: pointer; list-style: none; user-select: none;
+        }
+        .user-avatar::-webkit-details-marker { display: none; }
+        .user-dropdown {
+            position: absolute; right: 0; top: 48px; z-index: 50; min-width: 180px;
+            padding: 14px; background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+        .user-dropdown-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .user-dropdown-role { margin-bottom: 12px; font-size: 12px; color: #64748b; }
+        .user-dropdown .logout-button { width: 100%; }
+
         .logout-button {
             padding: 9px 16px;
             border: 1px solid #fecaca;
@@ -393,14 +410,19 @@
         </div>
 
         <div class="header-right">
-            <span class="staff-name">
-                {{ Auth::user()->name }}
-            </span>
-
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="logout-button">Logout</button>
-            </form>
+            <details class="user-menu">
+                <summary class="user-avatar" title="{{ Auth::user()->name }}">
+                    {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
+                </summary>
+                <div class="user-dropdown">
+                    <div class="user-dropdown-name">{{ Auth::user()->name }}</div>
+                    <div class="user-dropdown-role">{{ ucfirst(Auth::user()->role) }}</div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="logout-button">Logout</button>
+                    </form>
+                </div>
+            </details>
         </div>
 
     </header>

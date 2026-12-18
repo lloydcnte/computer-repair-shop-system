@@ -6,12 +6,15 @@
 
 <div class="page-heading">
     <h1>Repair Requests</h1>
-    <p>Requests sent by customers. Approved repair requests move to the Approved Requests tab.</p>
+    <p>Requests sent by customers. Approve a repair request, then assign a repairman in the Approved requests section.</p>
 </div>
 
 @if (session('success'))
     <div class="success-message">{{ session('success') }}</div>
 @endif
+@error('repairman_id')
+    <div class="error-message">{{ $message }}</div>
+@enderror
 @if (session('error'))
     <div class="error-message">{{ session('error') }}</div>
 @endif
@@ -100,6 +103,8 @@
         <p style="color: #64748b; font-size: 14px;">No pending requests.</p>
     @endforelse
 </div>
+
+@include('requests._approved')
 
 <div class="card">
     <h3 style="margin-top: 0;">Rejected requests</h3>

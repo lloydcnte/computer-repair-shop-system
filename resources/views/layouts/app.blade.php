@@ -470,17 +470,13 @@
             </a>
 
             @php
-                $pendingRequests = \App\Models\RepairRequest::where('status', 'Pending')->count() + \App\Models\AccountRequest::where('status', 'Pending')->count();
-                $needsRepairman = \App\Models\RepairRequest::where('status', 'Approved')->whereHas('repair', fn ($q) => $q->whereNull('repairman_id'))->count();
+                $pendingRequests = \App\Models\RepairRequest::where('status', 'Pending')->count()
+                    + \App\Models\AccountRequest::where('status', 'Pending')->count()
+                    + \App\Models\RepairRequest::where('status', 'Approved')->whereHas('repair', fn ($q) => $q->whereNull('repairman_id'))->count();
             @endphp
             <a href="{{ route('requests.index') }}"
-               class="nav-link {{ request()->routeIs('requests.index') ? 'active' : '' }}">
+               class="nav-link {{ request()->routeIs('requests.*') ? 'active' : '' }}">
                 Requests @if ($pendingRequests > 0)<span style="margin-left:4px;padding:2px 7px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;">{{ $pendingRequests }}</span>@endif
-            </a>
-
-            <a href="{{ route('requests.approved') }}"
-               class="nav-link {{ request()->routeIs('requests.approved') ? 'active' : '' }}">
-                Approved Requests @if ($needsRepairman > 0)<span style="margin-left:4px;padding:2px 7px;border-radius:999px;background:#d97706;color:#fff;font-size:11px;">{{ $needsRepairman }}</span>@endif
             </a>
             @endif
 

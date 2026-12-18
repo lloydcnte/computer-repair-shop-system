@@ -1,24 +1,3 @@
-@extends('layouts.app')
-
-@section('title', 'Approved Requests')
-
-@section('content')
-
-<div class="page-heading">
-    <h1>Approved Requests</h1>
-    <p>Repair requests that were approved. Assign a repairman to each device.</p>
-</div>
-
-@if (session('success'))
-    <div class="success-message">{{ session('success') }}</div>
-@endif
-@if (session('error'))
-    <div class="error-message">{{ session('error') }}</div>
-@endif
-@error('repairman_id')
-    <div class="error-message">{{ $message }}</div>
-@enderror
-
 <div class="card" style="margin-bottom: 24px;">
     <h3 style="margin-top: 0;">Approved requests ({{ $approved->count() }})</h3>
     <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Assign a repairman to each approved device. You can also change the repairman here.</p>
@@ -73,7 +52,6 @@
     @endforelse
 </div>
 
-@endsection
 
 @push('styles')
 <style>

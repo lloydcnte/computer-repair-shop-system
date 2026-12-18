@@ -36,12 +36,7 @@ class RepairRequestController extends Controller
             ->limit(30)
             ->get();
 
-        return view('requests.index', compact('pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
-    }
-
-    // Approved requests: this is where the repairman gets assigned
-    public function approved()
-    {
+        // Approved requests: this is where the repairman gets assigned.
         // Ones without a repairman come first.
         $approved = RepairRequest::with(['customer', 'reviewer', 'repair.repairman'])
             ->where('status', 'Approved')
@@ -53,7 +48,7 @@ class RepairRequestController extends Controller
 
         $repairmen = \App\Models\User::repairmen();
 
-        return view('requests.approved', compact('approved', 'repairmen'));
+        return view('requests.index', compact('approved', 'repairmen', 'pending', 'reviewed', 'accountPending', 'accountReviewed', 'matches'));
     }
 
     // Approve: creates the repair job and its first history entry
@@ -92,7 +87,7 @@ class RepairRequestController extends Controller
 
         \App\Models\ActivityLog::record('request_approved', "Approved repair request #{$repairRequest->id}");
 
-        return back()->with('success', 'Request approved. Go to Approved Requests to assign a repairman.');
+        return back()->with('success', 'Request approved. Now assign a repairman in the Approved requests section.');
     }
 
     public function reject(Request $request, $id)

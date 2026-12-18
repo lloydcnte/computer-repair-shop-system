@@ -303,7 +303,9 @@
             <button type="submit">Sign In</button>
         </form>
 
-        <p class="switch-link">Don't have an account? <a href="{{ url('/register') }}">Create account</a></p>
+        @if (! $role || $role === 'Customer')
+            <p class="switch-link">Don't have an account? <a href="{{ url('/register') }}">Create account</a></p>
+        @endif
 
         <div class="footer">
             <a href="{{ url('/') }}" style="color:#64748b;text-decoration:none;">&larr; Back to home</a><br><br>

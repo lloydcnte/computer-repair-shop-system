@@ -60,18 +60,25 @@
         <div class="error-message">{{ session('error') }}</div>
     @endif
 
+    @php
+        $tabs = ['' => 'All', 'admin' => 'Admins', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
+        $current = request('role', '');
+    @endphp
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+        @foreach ($tabs as $key => $label)
+            <a href="{{ route('admin.users.index', array_filter(['role' => $key, 'search' => request('search')])) }}"
+               style="padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
+                      {{ $current === $key ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
+                {{ $label }}
+            </a>
+        @endforeach
+    </div>
+
     <form method="GET" action="{{ route('admin.users.index') }}" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+        @if (request('role')) <input type="hidden" name="role" value="{{ request('role') }}"> @endif
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email"
                style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
-
-        <select name="role" style="height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff;">
-            <option value="">All roles</option>
-            @foreach ($roles as $r)
-                <option value="{{ $r }}" {{ request('role') == $r ? 'selected' : '' }}>{{ ucfirst($r) }}</option>
-            @endforeach
-        </select>
-
-        <button type="submit" class="primary-button pc-button" style="height: 40px; padding: 0 18px;">Filter</button>
+        <button type="submit" class="primary-button pc-button" style="height: 40px; padding: 0 18px;">Search</button>
         <a href="{{ route('admin.users.index') }}" class="secondary-button pc-button" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px;">Reset</a>
     </form>
 

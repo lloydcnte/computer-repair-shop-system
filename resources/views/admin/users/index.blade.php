@@ -9,6 +9,7 @@
         <h1>User Management</h1>
         <p>Create and manage accounts for admins, staff, repairmen and customers.</p>
     </div>
+    <a href="{{ route('admin.users.create') }}" class="primary-button pc-button">+ Add Staff / Repairman</a>
 </div>
 
 <style>

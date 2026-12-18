@@ -13,6 +13,9 @@ class UserController extends Controller
 {
     private const ROLES = ['admin', 'staff', 'repairman', 'customer'];
 
+    // Roles an admin can create from the Add User page
+    private const CREATABLE = ['staff', 'repairman'];
+
     public function index(Request $request)
     {
         $query = User::query()->orderBy('name');
@@ -42,7 +45,7 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('admin.users.form', ['user' => null, 'roles' => self::ROLES]);
+        return view('admin.users.form', ['user' => null, 'roles' => self::CREATABLE]);
     }
 
     public function store(Request $request)
@@ -50,7 +53,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
-            'role' => ['required', Rule::in(self::ROLES)],
+            'role' => ['required', Rule::in(self::CREATABLE)],
             'password' => 'required|string|min:8|confirmed',
         ]);
 

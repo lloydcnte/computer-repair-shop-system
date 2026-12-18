@@ -69,6 +69,7 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     // Customer repair requests
     Route::get('/requests', [RepairRequestController::class, 'index'])->name('requests.index');
+    Route::get('/requests/approved', [RepairRequestController::class, 'approved'])->name('requests.approved');
     Route::post('/requests/accounts/{id}/approve', [AccountRequestController::class, 'approve'])->name('requests.accounts.approve');
     Route::post('/requests/accounts/{id}/reject', [AccountRequestController::class, 'reject'])->name('requests.accounts.reject');
     Route::post('/requests/{id}/assign', [RepairRequestController::class, 'assign'])->name('requests.assign');

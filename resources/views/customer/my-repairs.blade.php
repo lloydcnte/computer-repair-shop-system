@@ -37,7 +37,7 @@
     .tl-item .note { color: #64748b; }
 
     .quick-action { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; color: #1e293b; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
-    .quick-action:hover { background: #eff6ff; border-color: #bfdbfe; transform: translateX(3px); }
+    .quick-action:hover { background: #f8fafc; border-color: #cbd5e1; transform: none; }
     .action-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; background: #eff6ff; color: #2563eb; font-size: 20px; font-weight: bold; }
     .quick-action strong { display: block; font-size: 14px; margin-bottom: 4px; }
     .quick-action small { color: #94a3b8; font-size: 12px; }
@@ -58,14 +58,14 @@
 
     /* ---- UI refresh ---- */
     .track-summary .box { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px; overflow: hidden; }
-    .track-summary .box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+    .track-summary .box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
     .track-summary .box .num { color: var(--c); line-height: 1; }
     .track-summary .box .lbl { margin: 0; font-size: 13px; }
     .track-summary .box.pending { --c: #d97706; }
     .track-summary .box.progress { --c: #2563eb; }
     .track-summary .box.completed { --c: #16a34a; }
 
-    .repair-card { position: relative; padding: 24px; border-top: 4px solid var(--c, #94a3b8); box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
+    .repair-card { position: relative; padding: 24px; border-top: 3px solid var(--c, #94a3b8); box-shadow: none; }
     .repair-card.s-pending { --c: #d97706; }
     .repair-card.s-progress { --c: #2563eb; }
     .repair-card.s-completed { --c: #16a34a; }

@@ -116,6 +116,9 @@
 
                         <td style="overflow-wrap:anywhere;">
                             {{ $service->service_name }}
+                            @if ($service->addedBy)
+                                <div style="font-size:11px;color:#64748b;">by {{ $service->addedBy->name }}</div>
+                            @endif
                         </td>
 
                         <td style="overflow-wrap:anywhere;">

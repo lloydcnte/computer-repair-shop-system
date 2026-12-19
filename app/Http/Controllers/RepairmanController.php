@@ -10,7 +10,7 @@ class RepairmanController extends Controller
     // List of repair jobs the repairman can update
     public function index(Request $request)
     {
-        $query = Repair::with(['customer', 'parts.addedBy'])
+        $query = Repair::with(['customer', 'parts.addedBy', 'services'])
             ->where('repairman_id', $request->user()->id)
             ->latest('id');
 
@@ -82,5 +82,42 @@ class RepairmanController extends Controller
         \App\Models\ActivityLog::record('material_removed', "Repair #{$repair->id}: removed {$part->part_name}");
 
         return back()->with('success', 'Material removed.');
+    }
+
+    // The repairman writes down his labor / service fee.
+    public function addLabor(Request $request, $id)
+    {
+        $repair = Repair::findOrFail($id);
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        $data = $request->validate([
+            'service_name' => 'required|string|max:255',
+            'cost' => 'required|numeric|min:0|max:1000000',
+        ]);
+
+        $repair->services()->create($data + ['added_by' => $request->user()->id]);
+
+        \App\Models\ActivityLog::record('labor_added', "Repair #{$repair->id}: added labor {$data['service_name']} at ₱{$data['cost']}");
+
+        return back()->with('success', "Labor added to repair #{$repair->id}.");
+    }
+
+    public function removeLabor(Request $request, $id, $serviceId)
+    {
+        $repair = Repair::with('billing')->findOrFail($id);
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        $service = $repair->services()->findOrFail($serviceId);
+        abort_unless($service->added_by === $request->user()->id, 403);
+
+        if (($repair->billing->amount_paid ?? 0) > 0) {
+            return back()->with('error', 'This repair already has a payment, so labor can no longer be removed.');
+        }
+
+        $service->delete();
+
+        \App\Models\ActivityLog::record('labor_removed', "Repair #{$repair->id}: removed labor {$service->service_name}");
+
+        return back()->with('success', 'Labor removed.');
     }
 }

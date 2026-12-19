@@ -11,7 +11,7 @@ class ServiceController extends Controller
     // Display and filter service records
     public function index(Request $request)
     {
-        $query = Service::with('repair.customer');
+        $query = Service::with(['repair.customer', 'addedBy']);
 
         // Search by service name
         if ($request->filled('search')) {

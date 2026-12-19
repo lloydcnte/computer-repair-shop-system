@@ -141,6 +141,46 @@
                 <button type="submit">+ Add Material</button>
             </form>
         </div>
+
+        <div class="mat">
+            <h4>Labor / service fee</h4>
+
+            @if ($repair->services->isNotEmpty())
+                <table>
+                    <thead>
+                        <tr><th>Service</th><th class="r">Fee</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($repair->services as $service)
+                            <tr>
+                                <td>{{ $service->service_name }}</td>
+                                <td class="r">₱{{ number_format($service->cost, 2) }}</td>
+                                <td class="r">
+                                    @if ($service->added_by === Auth::id())
+                                        <form method="POST" action="{{ route('repairman.labor.remove', [$repair->id, $service->id]) }}" onsubmit="return confirm('Remove this labor fee?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="mat-del">Remove</button>
+                                        </form>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                        <tr>
+                            <td class="r"><strong>Labor total</strong></td>
+                            <td class="r"><strong>₱{{ number_format($repair->services->sum('cost'), 2) }}</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            @endif
+
+            <form class="mat-form" method="POST" action="{{ route('repairman.labor.add', $repair->id) }}">
+                @csrf
+                <input type="text" name="service_name" placeholder="Labor, e.g. Reformat / Repair labor" required maxlength="255" style="flex:1;min-width:160px;">
+                <input type="number" name="cost" step="0.01" min="0" placeholder="Fee (₱)" required style="width:120px;">
+                <button type="submit">+ Add Labor</button>
+            </form>
+        </div>
     </div>
 @empty
     <div class="empty">No repair jobs assigned to you yet.</div>

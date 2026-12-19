@@ -53,6 +53,8 @@ Route::middleware(['auth', 'role:repairman'])->group(function () {
     Route::put('/repairman/repairs/{id}/status', [RepairmanController::class, 'updateStatus'])->name('repairman.status');
     Route::post('/repairman/repairs/{id}/materials', [RepairmanController::class, 'addMaterial'])->name('repairman.materials.add');
     Route::delete('/repairman/repairs/{id}/materials/{partId}', [RepairmanController::class, 'removeMaterial'])->name('repairman.materials.remove');
+    Route::post('/repairman/repairs/{id}/labor', [RepairmanController::class, 'addLabor'])->name('repairman.labor.add');
+    Route::delete('/repairman/repairs/{id}/labor/{serviceId}', [RepairmanController::class, 'removeLabor'])->name('repairman.labor.remove');
 });
 
 // Customer portal (customers only)

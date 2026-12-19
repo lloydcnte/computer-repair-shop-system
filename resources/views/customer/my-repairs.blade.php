@@ -56,39 +56,29 @@
 
     @media (max-width: 600px) { .track-summary { grid-template-columns: 1fr; } }
 
-    /* ---- UI refresh ---- */
-    .track-summary .box { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px; overflow: hidden; }
-    .track-summary .box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
-    .track-summary .box .num { color: var(--c); line-height: 1; }
-    .track-summary .box .lbl { margin: 0; font-size: 13px; }
-    .track-summary .box.pending { --c: #d97706; }
-    .track-summary .box.progress { --c: #2563eb; }
-    .track-summary .box.completed { --c: #16a34a; }
+    /* ---- Minimal UI ---- */
+    .track-summary { gap: 12px; }
+    .track-summary .box { padding: 14px 18px; display: flex; align-items: baseline; gap: 10px; border-radius: 10px; }
+    .track-summary .num { font-size: 24px; }
+    .track-summary .lbl { margin: 0; font-size: 13px; font-weight: 500; }
 
-    .repair-card { position: relative; padding: 24px; border-top: 3px solid var(--c, #94a3b8); box-shadow: none; }
-    .repair-card.s-pending { --c: #d97706; }
-    .repair-card.s-progress { --c: #2563eb; }
-    .repair-card.s-completed { --c: #16a34a; }
-    .repair-card.s-cancelled { --c: #dc2626; }
-    .repair-title { font-size: 19px; font-weight: 700; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 600; }
-    .chip.tech { background: #eff6ff; color: #1d4ed8; }
-    .chip .av { width: 16px; height: 16px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; }
-    .repair-problem { padding: 12px 14px; background: #f8fafc; border-radius: 8px; border-left: 3px solid #cbd5e1; }
+    .repair-card { padding: 22px; border-radius: 10px; box-shadow: none; }
+    .repair-title { font-size: 17px; font-weight: 600; }
+    .repair-meta { margin-top: 4px; font-size: 13px; color: #64748b; }
+    .repair-problem { margin-top: 12px; padding: 0; background: none; border: 0; }
+    .badge { font-weight: 600; }
 
-    .cost { margin-top: 20px; padding: 16px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-    .cost .row.total { align-items: center; font-size: 16px; }
-    .cost .pay-line { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .steps { margin-top: 18px; }
 
-    .timeline { position: relative; }
-    .tl-item { position: relative; padding: 8px 0 8px 22px; }
-    .tl-item::before { content: ''; position: absolute; left: 4px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #2563eb; }
-    .tl-item::after { content: ''; position: absolute; left: 8px; top: 24px; bottom: -8px; width: 1px; background: #e2e8f0; }
-    .tl-item:last-child::after { display: none; }
-    .tl-item:not(:first-of-type)::before { background: #cbd5e1; }
+    .cost { margin-top: 18px; padding: 14px 0 0; background: none; border: 0; border-top: 1px solid #f1f5f9; border-radius: 0; }
+    .cost h4 { font-weight: 600; }
+    .cost .row.total { font-size: 15px; }
+    .cost .pay-line { margin-top: 8px; }
 
-    .req-card { border-radius: 12px; padding: 18px 20px; }
+    .timeline { margin-top: 18px; padding-top: 14px; }
+    .tl-item { padding: 5px 0; }
+
+    .req-card { border-radius: 10px; padding: 16px 18px; }
     @media (max-width: 600px) {
         .tl-item { flex-direction: column; gap: 2px; }
         .tl-item .when { flex: none; }
@@ -121,9 +111,9 @@
 </a>
 
 <div class="track-summary">
-    <div class="box pending"><div class="num">{{ $counts['Pending'] }}</div><div class="lbl">Pending</div></div>
-    <div class="box progress"><div class="num">{{ $counts['In Progress'] }}</div><div class="lbl">In Progress</div></div>
-    <div class="box completed"><div class="num">{{ $counts['Completed'] }}</div><div class="lbl">Completed</div></div>
+    <div class="box"><div class="num">{{ $counts['Pending'] }}</div><div class="lbl">Pending</div></div>
+    <div class="box"><div class="num">{{ $counts['In Progress'] }}</div><div class="lbl">In Progress</div></div>
+    <div class="box"><div class="num">{{ $counts['Completed'] }}</div><div class="lbl">Completed</div></div>
 </div>
 
 @forelse ($repairs as $repair)
@@ -132,18 +122,11 @@
         $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
     @endphp
 
-    <div class="repair-card s-{{ $badge }}">
+    <div class="repair-card">
         <div class="repair-top">
             <div>
-                <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }}</h3>
-                <div class="chips">
-                    <span class="chip">{{ $repair->device_type }}</span>
-                    <span class="chip">Repair #{{ $repair->id }}</span>
-                    <span class="chip">Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}</span>
-                    @if ($repair->repairman)
-                        <span class="chip tech"><span class="av">{{ strtoupper(mb_substr($repair->repairman->name, 0, 1)) }}</span>{{ $repair->repairman->name }}</span>
-                    @endif
-                </div>
+                <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
+                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif</p>
             </div>
             <span class="badge {{ $badge }}">{{ $repair->status }}</span>
         </div>

@@ -9,6 +9,12 @@
     .job-filters a.active { background: #2563eb; border-color: #2563eb; color: #fff; }
 
     .job-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+    .job-summary { display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; }
+    .job-summary::-webkit-details-marker { display: none; }
+    .job-summary::after { content: '▾'; margin-left: auto; color: #64748b; }
+    details.job-card[open] > .job-summary::after { transform: rotate(180deg); }
+    .job-rank { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #2563eb; color: #fff; font-size: 15px; font-weight: 700; }
+    .job-customer { font-size: 16px; font-weight: 600; color: #0f172a; }
     .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .job-title { margin: 0; font-size: 16px; color: #0f172a; }
     .job-meta { margin: 6px 0 0; font-size: 12px; color: #64748b; }
@@ -70,8 +76,13 @@
         $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
     @endphp
 
-    <div class="job-card">
-        <div class="job-top">
+    <details class="job-card" {{ session('open_repair') == $repair->id ? 'open' : '' }}>
+        <summary class="job-summary">
+            <span class="job-rank">{{ $loop->iteration }}</span>
+            <span class="job-customer">{{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}</span>
+        </summary>
+
+        <div class="job-top" style="margin-top:16px;">
             <div>
                 <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
                 <p class="job-meta">
@@ -192,7 +203,7 @@
                 <p style="margin:0;font-size:12px;color:#94a3b8;">You can add the service fee once this repair is marked Completed.</p>
             @endif
         </div>
-    </div>
+    </details>
 @empty
     <div class="empty">No repair jobs assigned to you yet.</div>
 @endforelse

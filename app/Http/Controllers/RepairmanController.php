@@ -12,7 +12,9 @@ class RepairmanController extends Controller
     {
         $query = Repair::with(['customer', 'parts.addedBy', 'services'])
             ->where('repairman_id', $request->user()->id)
-            ->latest('id');
+            // First come, first served: unfinished jobs first, oldest first
+            ->orderByRaw("CASE WHEN status IN ('Completed', 'Cancelled') THEN 1 ELSE 0 END")
+            ->oldest('id');
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -35,14 +37,14 @@ class RepairmanController extends Controller
         ]);
 
         if ($data['status'] === $repair->status && empty($data['note'])) {
-            return back()->with('success', 'No changes made.');
+            return back()->with('open_repair', $repair->id)->with('success', 'No changes made.');
         }
 
         $repair->recordStatus($data['status'], $request->user(), $data['note'] ?? null);
 
         \App\Models\ActivityLog::record('repair_status', "Repair #{$repair->id} set to {$data['status']}");
 
-        return back()->with('success', "Repair #{$repair->id} marked as {$data['status']}.");
+        return back()->with('open_repair', $repair->id)->with('success', "Repair #{$repair->id} marked as {$data['status']}.");
     }
 
     // The repairman writes down a material he used and its price. Staff and the customer see it automatically.
@@ -52,7 +54,7 @@ class RepairmanController extends Controller
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
         if ($repair->status === 'Completed') {
-            return back()->with('error', 'This repair is already Completed, so materials can no longer be added.');
+            return back()->with('open_repair', $repair->id)->with('error', 'This repair is already Completed, so materials can no longer be added.');
         }
 
         $data = $request->validate([
@@ -66,7 +68,7 @@ class RepairmanController extends Controller
 
         \App\Models\ActivityLog::record('material_added', "Repair #{$repair->id}: added {$data['quantity']} x {$data['part_name']} ({$data['brand']}) at ₱{$data['unit_price']}");
 
-        return back()->with('success', "Material added to repair #{$repair->id}.");
+        return back()->with('open_repair', $repair->id)->with('success', "Material added to repair #{$repair->id}.");
     }
 
     // A repairman can remove only the materials he added himself, and not after payment started.
@@ -76,21 +78,21 @@ class RepairmanController extends Controller
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
         if ($repair->status === 'Completed') {
-            return back()->with('error', 'This repair is already Completed, so materials can no longer be removed.');
+            return back()->with('open_repair', $repair->id)->with('error', 'This repair is already Completed, so materials can no longer be removed.');
         }
 
         $part = $repair->parts()->findOrFail($partId);
         abort_unless($part->added_by === $request->user()->id, 403);
 
         if (($repair->billing->amount_paid ?? 0) > 0) {
-            return back()->with('error', 'This repair already has a payment, so materials can no longer be removed.');
+            return back()->with('open_repair', $repair->id)->with('error', 'This repair already has a payment, so materials can no longer be removed.');
         }
 
         $part->delete();
 
         \App\Models\ActivityLog::record('material_removed', "Repair #{$repair->id}: removed {$part->part_name}");
 
-        return back()->with('success', 'Material removed.');
+        return back()->with('open_repair', $repair->id)->with('success', 'Material removed.');
     }
 
     // The repairman writes down his service fee.
@@ -100,11 +102,11 @@ class RepairmanController extends Controller
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
         if ($repair->status !== 'Completed') {
-            return back()->with('error', 'You can add the service fee only after the repair is marked Completed.');
+            return back()->with('open_repair', $repair->id)->with('error', 'You can add the service fee only after the repair is marked Completed.');
         }
 
         if ($repair->services()->exists()) {
-            return back()->with('error', 'The service fee was already added. Remove it first if you need to change it.');
+            return back()->with('open_repair', $repair->id)->with('error', 'The service fee was already added. Remove it first if you need to change it.');
         }
 
         $data = $request->validate([
@@ -117,7 +119,7 @@ class RepairmanController extends Controller
 
         \App\Models\ActivityLog::record('labor_added', "Repair #{$repair->id}: added service fee {$data['service_name']} at ₱{$data['cost']}");
 
-        return back()->with('success', "Service fee added to repair #{$repair->id}.");
+        return back()->with('open_repair', $repair->id)->with('success', "Service fee added to repair #{$repair->id}.");
     }
 
     public function removeLabor(Request $request, $id, $serviceId)
@@ -129,13 +131,13 @@ class RepairmanController extends Controller
         abort_unless($service->added_by === $request->user()->id, 403);
 
         if (($repair->billing->amount_paid ?? 0) > 0) {
-            return back()->with('error', 'This repair already has a payment, so the service fee can no longer be removed.');
+            return back()->with('open_repair', $repair->id)->with('error', 'This repair already has a payment, so the service fee can no longer be removed.');
         }
 
         $service->delete();
 
         \App\Models\ActivityLog::record('labor_removed', "Repair #{$repair->id}: removed service fee {$service->service_name}");
 
-        return back()->with('success', 'Service fee removed.');
+        return back()->with('open_repair', $repair->id)->with('success', 'Service fee removed.');
     }
 }

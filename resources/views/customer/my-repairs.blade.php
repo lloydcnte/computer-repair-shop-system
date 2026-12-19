@@ -123,7 +123,7 @@
                 <h4>Materials &amp; cost</h4>
                 @foreach ($repair->parts as $part)
                     <div class="row">
-                        <span>{{ $part->part_name }} &times; {{ $part->quantity }}</span>
+                        <span>{{ $part->part_name }}@if ($part->brand) ({{ $part->brand }})@endif &times; {{ $part->quantity }}</span>
                         <span>₱{{ number_format($part->quantity * $part->unit_price, 2) }}</span>
                     </div>
                 @endforeach

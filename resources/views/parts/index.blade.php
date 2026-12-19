@@ -97,7 +97,7 @@
                         </td>
 
                         <td style="padding:12px;overflow-wrap:anywhere;">
-                            {{ $part->part_name }}
+                            {{ $part->part_name }}@if ($part->brand) <span style="color:#64748b;">({{ $part->brand }})</span>@endif
                             @if ($part->addedBy)
                                 <div style="font-size:11px;color:#64748b;">by {{ $part->addedBy->name }}</div>
                             @endif

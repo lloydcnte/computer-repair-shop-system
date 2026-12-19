@@ -53,13 +53,14 @@ class RepairmanController extends Controller
 
         $data = $request->validate([
             'part_name' => 'required|string|max:255',
+            'brand' => 'required|string|max:255',
             'quantity' => 'required|integer|min:1|max:1000',
             'unit_price' => 'required|numeric|min:0|max:1000000',
         ]);
 
         $repair->parts()->create($data + ['added_by' => $request->user()->id]);
 
-        \App\Models\ActivityLog::record('material_added', "Repair #{$repair->id}: added {$data['quantity']} x {$data['part_name']} at ₱{$data['unit_price']}");
+        \App\Models\ActivityLog::record('material_added', "Repair #{$repair->id}: added {$data['quantity']} x {$data['part_name']} ({$data['brand']}) at ₱{$data['unit_price']}");
 
         return back()->with('success', "Material added to repair #{$repair->id}.");
     }

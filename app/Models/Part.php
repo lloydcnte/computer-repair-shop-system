@@ -11,6 +11,7 @@ class Part extends Model
         'repair_id',
         'added_by',
         'part_name',
+        'brand',
         'description',
         'quantity',
         'unit_price',

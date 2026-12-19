@@ -105,12 +105,13 @@
             @if ($repair->parts->isNotEmpty())
                 <table>
                     <thead>
-                        <tr><th>Material</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Total</th><th></th></tr>
+                        <tr><th>Material</th><th>Brand</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Total</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach ($repair->parts as $part)
                             <tr>
                                 <td>{{ $part->part_name }}</td>
+                                <td>{{ $part->brand ?: '—' }}</td>
                                 <td class="r">{{ $part->quantity }}</td>
                                 <td class="r">₱{{ number_format($part->unit_price, 2) }}</td>
                                 <td class="r">₱{{ number_format($part->quantity * $part->unit_price, 2) }}</td>
@@ -125,7 +126,7 @@
                             </tr>
                         @endforeach
                         <tr>
-                            <td colspan="3" class="r"><strong>Materials total</strong></td>
+                            <td colspan="4" class="r"><strong>Materials total</strong></td>
                             <td class="r"><strong>₱{{ number_format($repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price), 2) }}</strong></td>
                             <td></td>
                         </tr>
@@ -136,6 +137,7 @@
             <form class="mat-form" method="POST" action="{{ route('repairman.materials.add', $repair->id) }}">
                 @csrf
                 <input type="text" name="part_name" placeholder="Material, e.g. 8GB RAM" required maxlength="255" style="flex:1;min-width:160px;">
+                <input type="text" name="brand" placeholder="Brand, e.g. Kingston" required maxlength="255" style="width:150px;">
                 <input type="number" name="quantity" value="1" min="1" required style="width:80px;" title="Quantity">
                 <input type="number" name="unit_price" step="0.01" min="0" placeholder="Price (₱)" required style="width:120px;">
                 <button type="submit">+ Add Material</button>

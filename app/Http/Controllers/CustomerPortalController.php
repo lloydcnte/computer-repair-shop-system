@@ -110,7 +110,7 @@ class CustomerPortalController extends Controller
         $customer = $this->customerFor($request);
 
         $requests = $customer
-            ? RepairRequest::where('customer_id', $customer->id)->latest()->get()
+            ? RepairRequest::with('repair.repairman')->where('customer_id', $customer->id)->latest()->get()
             : collect();
 
         return view('customer.my-repairs', [

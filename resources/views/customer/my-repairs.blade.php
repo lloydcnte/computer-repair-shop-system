@@ -167,18 +167,40 @@
     <h3 class="section-title">My Repair Requests</h3>
 
     @foreach ($requests as $req)
-        <div class="req-card">
-            <div>
-                <strong>{{ $req->brand }} {{ $req->model }}</strong> ({{ $req->device_type }})
-                <div style="color:#64748b;margin-top:4px;">{{ $req->problem_description }}</div>
-                @if ($req->status === 'Rejected' && $req->reject_reason)
+        @php
+            $assigned = $req->repair?->repairman;
+            $reqStage = $req->status === 'Approved' ? ($assigned ? 3 : 2) : 1;
+            $reqBadge = match (true) {
+                $req->status === 'Rejected' => ['rejected', 'Rejected'],
+                $req->status === 'Pending' => ['pending', 'Waiting for approval'],
+                $assigned => ['approved', 'Repairman assigned'],
+                default => ['approved', 'Approved, assigning a repairman'],
+            };
+        @endphp
+        <div class="req-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div>
+                    <strong>{{ $req->brand }} {{ $req->model }}</strong> ({{ $req->device_type }})
+                    <div style="color:#64748b;margin-top:4px;">{{ $req->problem_description }}</div>
+                    <div style="color:#94a3b8;font-size:12px;margin-top:6px;">Sent {{ $req->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</div>
+                </div>
+                <span class="badge {{ $reqBadge[0] }}" style="height:fit-content;">{{ $reqBadge[1] }}</span>
+            </div>
+
+            @if ($req->status === 'Rejected')
+                @if ($req->reject_reason)
                     <div class="why">Reason: {{ $req->reject_reason }}</div>
                 @endif
-                <div style="color:#94a3b8;font-size:12px;margin-top:6px;">Sent {{ $req->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</div>
-            </div>
-            <span class="badge {{ ['Pending' => 'pending', 'Approved' => 'approved', 'Rejected' => 'rejected'][$req->status] ?? 'pending' }}" style="height:fit-content;">
-                {{ $req->status === 'Pending' ? 'Waiting for approval' : $req->status }}
-            </span>
+            @else
+                <div class="steps" style="margin-top:14px;">
+                    <div class="step {{ $reqStage >= 1 ? 'done' : '' }}"><div class="dot"></div>Request sent</div>
+                    <div class="step {{ $reqStage >= 2 ? 'done' : '' }}"><div class="dot"></div>Approved</div>
+                    <div class="step {{ $reqStage >= 3 ? 'done' : '' }}"><div class="dot"></div>Repairman assigned</div>
+                </div>
+                @if ($assigned)
+                    <div style="margin-top:10px;font-size:13px;color:#15803d;text-align:center;">Your repairman: <strong>{{ $assigned->name }}</strong></div>
+                @endif
+            @endif
         </div>
     @endforeach
 @endif

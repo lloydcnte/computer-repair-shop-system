@@ -139,7 +139,7 @@
                         <div class="row"><span>Materials so far</span><span>₱{{ number_format($partsTotal, 2) }}</span></div>
                     @endif
                     <div class="row total"><span>Total</span><span style="color:#b45309;">Waiting for total</span></div>
-                    <div style="margin-top:6px;font-size:12px;color:#94a3b8;">The final total will appear once the repair is completed and the labor fee is added.</div>
+                    <div style="margin-top:6px;font-size:12px;color:#94a3b8;">The final total will appear once the repair is completed and the service fee is added.</div>
                 @else
                 <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
                 @php

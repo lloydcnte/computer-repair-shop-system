@@ -93,14 +93,14 @@ class RepairmanController extends Controller
         return back()->with('success', 'Material removed.');
     }
 
-    // The repairman writes down his labor / service fee.
+    // The repairman writes down his service fee.
     public function addLabor(Request $request, $id)
     {
         $repair = Repair::findOrFail($id);
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
         if ($repair->status !== 'Completed') {
-            return back()->with('error', 'You can add the labor fee only after the repair is marked Completed.');
+            return back()->with('error', 'You can add the service fee only after the repair is marked Completed.');
         }
 
         $data = $request->validate([
@@ -110,9 +110,9 @@ class RepairmanController extends Controller
 
         $repair->services()->create($data + ['added_by' => $request->user()->id]);
 
-        \App\Models\ActivityLog::record('labor_added', "Repair #{$repair->id}: added labor {$data['service_name']} at ₱{$data['cost']}");
+        \App\Models\ActivityLog::record('labor_added', "Repair #{$repair->id}: added service fee {$data['service_name']} at ₱{$data['cost']}");
 
-        return back()->with('success', "Labor added to repair #{$repair->id}.");
+        return back()->with('success', "Service fee added to repair #{$repair->id}.");
     }
 
     public function removeLabor(Request $request, $id, $serviceId)
@@ -124,13 +124,13 @@ class RepairmanController extends Controller
         abort_unless($service->added_by === $request->user()->id, 403);
 
         if (($repair->billing->amount_paid ?? 0) > 0) {
-            return back()->with('error', 'This repair already has a payment, so labor can no longer be removed.');
+            return back()->with('error', 'This repair already has a payment, so the service fee can no longer be removed.');
         }
 
         $service->delete();
 
-        \App\Models\ActivityLog::record('labor_removed', "Repair #{$repair->id}: removed labor {$service->service_name}");
+        \App\Models\ActivityLog::record('labor_removed', "Repair #{$repair->id}: removed service fee {$service->service_name}");
 
-        return back()->with('success', 'Labor removed.');
+        return back()->with('success', 'Service fee removed.');
     }
 }

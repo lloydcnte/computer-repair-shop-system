@@ -118,7 +118,8 @@
             $grandTotal = $partsTotal + $servicesTotal;
             $paid = $repair->billing->amount_paid ?? 0;
         @endphp
-        @if ($grandTotal > 0)
+        @if ($repair->status !== 'Cancelled')
+            @php $waiting = $repair->services->isEmpty(); @endphp
             <div class="cost">
                 <h4>Materials &amp; cost</h4>
                 @foreach ($repair->parts as $part)
@@ -133,6 +134,13 @@
                         <span>₱{{ number_format($service->cost, 2) }}</span>
                     </div>
                 @endforeach
+                @if ($waiting)
+                    @if ($partsTotal > 0)
+                        <div class="row"><span>Materials so far</span><span>₱{{ number_format($partsTotal, 2) }}</span></div>
+                    @endif
+                    <div class="row total"><span>Total</span><span style="color:#b45309;">Waiting for total</span></div>
+                    <div style="margin-top:6px;font-size:12px;color:#94a3b8;">The final total will appear once the repair is completed and the labor fee is added.</div>
+                @else
                 <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
                 @php
                     $payState = $paid <= 0 ? ['Unpaid', '#b45309', '#fef3c7'] : ($paid >= $grandTotal ? ['Paid', '#15803d', '#dcfce7'] : ['Partially paid', '#1d4ed8', '#dbeafe']);
@@ -144,6 +152,7 @@
                 <div style="margin-top:10px;">
                     <span class="badge" style="color:{{ $payState[1] }};background:{{ $payState[2] }};">{{ $payState[0] }}</span>
                 </div>
+                @endif
             </div>
         @endif
 

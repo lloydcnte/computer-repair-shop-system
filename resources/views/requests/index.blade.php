@@ -2,6 +2,16 @@
 
 @section('title', 'Repair Requests')
 
+@push('styles')
+<style>
+    details.collapsible > summary { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.collapsible > summary::-webkit-details-marker { display: none; }
+    details.collapsible > summary::after { content: '▾'; color: #64748b; transition: transform .2s; }
+    details.collapsible[open] > summary { margin-bottom: 14px; }
+    details.collapsible[open] > summary::after { transform: rotate(180deg); }
+</style>
+@endpush
+
 @section('content')
 
 <div class="page-heading">
@@ -19,8 +29,8 @@
     <div class="error-message">{{ session('error') }}</div>
 @endif
 
-<div class="card" style="margin-bottom: 24px;">
-    <h3 style="margin-top: 0;">Customer account verification ({{ $accountPending->count() }})</h3>
+<details class="card collapsible" style="margin-bottom: 24px;">
+    <summary>Customer account verification ({{ $accountPending->count() }})</summary>
     <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">The account is only created after you verify the customer.</p>
 
     @forelse ($accountPending as $acc)
@@ -69,10 +79,10 @@
             </div>
         @endforeach
     @endif
-</div>
+</details>
 
-<div class="card" style="margin-bottom: 24px;">
-    <h3 style="margin-top: 0;">Repair requests waiting for approval ({{ $pending->count() }})</h3>
+<details class="card collapsible" style="margin-bottom: 24px;">
+    <summary>Repair requests waiting for approval ({{ $pending->count() }})</summary>
 
     @forelse ($pending as $req)
         <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
@@ -102,12 +112,12 @@
     @empty
         <p style="color: #64748b; font-size: 14px;">No pending requests.</p>
     @endforelse
-</div>
+</details>
 
 @include('requests._approved')
 
-<div class="card">
-    <h3 style="margin-top: 0;">Rejected requests</h3>
+<details class="card collapsible">
+    <summary>Rejected requests</summary>
 
     @forelse ($reviewed as $req)
         <div style="padding: 12px 0; border-top: 1px solid #f1f5f9; font-size: 13px;">
@@ -128,6 +138,6 @@
     @empty
         <p style="color: #64748b; font-size: 14px;">No rejected requests.</p>
     @endforelse
-</div>
+</details>
 
 @endsection

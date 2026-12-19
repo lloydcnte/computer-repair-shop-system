@@ -9,11 +9,17 @@ class Part extends Model
 {
     protected $fillable = [
         'repair_id',
+        'added_by',
         'part_name',
         'description',
         'quantity',
         'unit_price',
     ];
+
+    public function addedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'added_by');
+    }
 
     public function repair(): BelongsTo
     {

@@ -25,6 +25,16 @@
     .status-form input[type=text] { flex: 1; min-width: 180px; }
     .status-form button { height: 40px; padding: 0 18px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
     .status-form button:hover { background: #1d4ed8; }
+    .mat { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f1f5f9; }
+    .mat h4 { margin: 0 0 10px; font-size: 13px; color: #0f172a; }
+    .mat table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+    .mat th { text-align: left; color: #64748b; font-weight: 600; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+    .mat td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
+    .mat .r { text-align: right; }
+    .mat-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mat-form input { height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; }
+    .mat-form button { height: 38px; padding: 0 16px; border: none; border-radius: 7px; background: #059669; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .mat-del { border: none; background: none; color: #dc2626; cursor: pointer; font-size: 12px; }
     .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
 </style>
 @endpush
@@ -38,6 +48,10 @@
 
 @if (session('success'))
     <div class="success-message">{{ session('success') }}</div>
+@endif
+
+@if (session('error'))
+    <div class="error-message">{{ session('error') }}</div>
 @endif
 
 @error('status')
@@ -84,6 +98,49 @@
 
             <button type="submit">Update Status</button>
         </form>
+
+        <div class="mat">
+            <h4>Materials used</h4>
+
+            @if ($repair->parts->isNotEmpty())
+                <table>
+                    <thead>
+                        <tr><th>Material</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Total</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($repair->parts as $part)
+                            <tr>
+                                <td>{{ $part->part_name }}</td>
+                                <td class="r">{{ $part->quantity }}</td>
+                                <td class="r">₱{{ number_format($part->unit_price, 2) }}</td>
+                                <td class="r">₱{{ number_format($part->quantity * $part->unit_price, 2) }}</td>
+                                <td class="r">
+                                    @if ($part->added_by === Auth::id())
+                                        <form method="POST" action="{{ route('repairman.materials.remove', [$repair->id, $part->id]) }}" onsubmit="return confirm('Remove this material?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="mat-del">Remove</button>
+                                        </form>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                        <tr>
+                            <td colspan="3" class="r"><strong>Materials total</strong></td>
+                            <td class="r"><strong>₱{{ number_format($repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price), 2) }}</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            @endif
+
+            <form class="mat-form" method="POST" action="{{ route('repairman.materials.add', $repair->id) }}">
+                @csrf
+                <input type="text" name="part_name" placeholder="Material, e.g. 8GB RAM" required maxlength="255" style="flex:1;min-width:160px;">
+                <input type="number" name="quantity" value="1" min="1" required style="width:80px;" title="Quantity">
+                <input type="number" name="unit_price" step="0.01" min="0" placeholder="Price (₱)" required style="width:120px;">
+                <button type="submit">+ Add Material</button>
+            </form>
+        </div>
     </div>
 @empty
     <div class="empty">No repair jobs assigned to you yet.</div>

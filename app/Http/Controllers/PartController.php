@@ -10,7 +10,7 @@ class PartController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Part::with('repair.customer');
+        $query = Part::with(['repair.customer', 'addedBy']);
 
         // Search by part name
         if ($request->filled('search')) {

@@ -48,6 +48,10 @@
     .badge.approved { background: #dcfce7; color: #15803d; }
     .badge.rejected { background: #fee2e2; color: #b91c1c; }
 
+    .cost { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; font-size: 13px; }
+    .cost h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #64748b; }
+    .cost .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: #475569; }
+    .cost .row.total { margin-top: 6px; padding-top: 8px; border-top: 1px solid #e2e8f0; color: #0f172a; font-weight: 700; }
     .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14px; }
 
     @media (max-width: 600px) { .track-summary { grid-template-columns: 1fr; } }
@@ -105,6 +109,35 @@
                 <div class="step {{ $stage >= 1 ? 'done' : '' }}"><div class="dot"></div>Pending</div>
                 <div class="step {{ $stage >= 2 ? 'done' : '' }}"><div class="dot"></div>In Progress</div>
                 <div class="step {{ $stage >= 3 ? 'done' : '' }}"><div class="dot"></div>Completed</div>
+            </div>
+        @endif
+
+        @php
+            $partsTotal = $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+            $servicesTotal = $repair->services->sum('cost');
+            $grandTotal = $partsTotal + $servicesTotal;
+            $paid = $repair->billing->amount_paid ?? 0;
+        @endphp
+        @if ($grandTotal > 0)
+            <div class="cost">
+                <h4>Materials &amp; cost</h4>
+                @foreach ($repair->parts as $part)
+                    <div class="row">
+                        <span>{{ $part->part_name }} &times; {{ $part->quantity }}</span>
+                        <span>₱{{ number_format($part->quantity * $part->unit_price, 2) }}</span>
+                    </div>
+                @endforeach
+                @foreach ($repair->services as $service)
+                    <div class="row">
+                        <span>{{ $service->service_name }}</span>
+                        <span>₱{{ number_format($service->cost, 2) }}</span>
+                    </div>
+                @endforeach
+                <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
+                @if ($paid > 0)
+                    <div class="row"><span>Paid</span><span>₱{{ number_format($paid, 2) }}</span></div>
+                    <div class="row"><span>Balance</span><span>₱{{ number_format(max($grandTotal - $paid, 0), 2) }}</span></div>
+                @endif
             </div>
         @endif
 

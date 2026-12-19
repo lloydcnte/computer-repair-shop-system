@@ -10,7 +10,7 @@ class RepairmanController extends Controller
     // List of repair jobs the repairman can update
     public function index(Request $request)
     {
-        $query = Repair::with('customer')
+        $query = Repair::with(['customer', 'parts.addedBy'])
             ->where('repairman_id', $request->user()->id)
             ->latest('id');
 
@@ -43,5 +43,44 @@ class RepairmanController extends Controller
         \App\Models\ActivityLog::record('repair_status', "Repair #{$repair->id} set to {$data['status']}");
 
         return back()->with('success', "Repair #{$repair->id} marked as {$data['status']}.");
+    }
+
+    // The repairman writes down a material he used and its price. Staff and the customer see it automatically.
+    public function addMaterial(Request $request, $id)
+    {
+        $repair = Repair::findOrFail($id);
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        $data = $request->validate([
+            'part_name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:1|max:1000',
+            'unit_price' => 'required|numeric|min:0|max:1000000',
+        ]);
+
+        $repair->parts()->create($data + ['added_by' => $request->user()->id]);
+
+        \App\Models\ActivityLog::record('material_added', "Repair #{$repair->id}: added {$data['quantity']} x {$data['part_name']} at ₱{$data['unit_price']}");
+
+        return back()->with('success', "Material added to repair #{$repair->id}.");
+    }
+
+    // A repairman can remove only the materials he added himself, and not after payment started.
+    public function removeMaterial(Request $request, $id, $partId)
+    {
+        $repair = Repair::with('billing')->findOrFail($id);
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        $part = $repair->parts()->findOrFail($partId);
+        abort_unless($part->added_by === $request->user()->id, 403);
+
+        if (($repair->billing->amount_paid ?? 0) > 0) {
+            return back()->with('error', 'This repair already has a payment, so materials can no longer be removed.');
+        }
+
+        $part->delete();
+
+        \App\Models\ActivityLog::record('material_removed', "Repair #{$repair->id}: removed {$part->part_name}");
+
+        return back()->with('success', 'Material removed.');
     }
 }

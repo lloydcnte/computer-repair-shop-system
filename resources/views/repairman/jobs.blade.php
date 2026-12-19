@@ -176,12 +176,16 @@
                 </table>
             @endif
 
+            @if ($repair->status === 'Completed')
             <form class="mat-form" method="POST" action="{{ route('repairman.labor.add', $repair->id) }}">
                 @csrf
                 <input type="text" name="service_name" placeholder="Labor, e.g. Reformat / Repair labor" required maxlength="255" style="flex:1;min-width:160px;">
                 <input type="number" name="cost" step="0.01" min="0" placeholder="Fee (₱)" required style="width:120px;">
                 <button type="submit">+ Add Labor</button>
             </form>
+            @else
+                <p style="margin:0;font-size:12px;color:#94a3b8;">You can add the labor fee once this repair is marked Completed.</p>
+            @endif
         </div>
     </div>
 @empty

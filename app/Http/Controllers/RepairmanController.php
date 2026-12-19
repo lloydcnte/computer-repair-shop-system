@@ -91,6 +91,10 @@ class RepairmanController extends Controller
         $repair = Repair::findOrFail($id);
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
+        if ($repair->status !== 'Completed') {
+            return back()->with('error', 'You can add the labor fee only after the repair is marked Completed.');
+        }
+
         $data = $request->validate([
             'service_name' => 'required|string|max:255',
             'cost' => 'required|numeric|min:0|max:1000000',

@@ -90,7 +90,7 @@ class CustomerController extends Controller
 
         ActivityLog::record('customer_deleted', "Deleted customer {$customer->first_name} {$customer->last_name}");
 
-        $customer->delete();
+        $customer->purge();
 
         return redirect()->route('customers.index')
             ->with('success', 'Customer deleted successfully!');

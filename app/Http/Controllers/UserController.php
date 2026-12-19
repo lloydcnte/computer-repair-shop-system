@@ -106,7 +106,17 @@ class UserController extends Controller
 
         ActivityLog::record('user_deleted', "Deleted account of {$user->name} ({$user->email})");
 
-        $user->delete();
+        // A customer account takes the customer's records with it
+        $customer = $user->role === 'customer'
+            ? \App\Models\Customer::whereRaw('LOWER(email) = ?', [strtolower($user->email)])->first()
+            : null;
+
+        if ($customer) {
+            $customer->purge();   // also deletes the login account
+        } else {
+            \App\Models\AccountRequest::whereRaw('LOWER(email) = ?', [strtolower($user->email)])->delete();
+            $user->delete();
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'User deleted successfully!');
     }

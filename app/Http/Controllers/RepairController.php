@@ -127,6 +127,7 @@ class RepairController extends Controller
         $repair = Repair::findOrFail($id);
         ActivityLog::record('repair_deleted', "Deleted repair #{$repair->id} ({$repair->brand} {$repair->model})");
 
+        \App\Models\RepairRequest::where('repair_id', $repair->id)->delete();
         $repair->delete();
 
         return redirect()->route('repairs.index')

@@ -104,9 +104,10 @@ class RepairmanController extends Controller
         }
 
         $data = $request->validate([
-            'service_name' => 'required|string|max:255',
             'cost' => 'required|numeric|min:0|max:1000000',
         ]);
+
+        $data['service_name'] = 'Service fee';
 
         $repair->services()->create($data + ['added_by' => $request->user()->id]);
 

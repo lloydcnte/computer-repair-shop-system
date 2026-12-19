@@ -185,8 +185,7 @@
             @if ($repair->status === 'Completed')
             <form class="mat-form" method="POST" action="{{ route('repairman.labor.add', $repair->id) }}">
                 @csrf
-                <input type="text" name="service_name" placeholder="Service, e.g. Reformat / Repair" required maxlength="255" style="flex:1;min-width:160px;">
-                <input type="number" name="cost" step="0.01" min="0" placeholder="Fee (₱)" required style="width:120px;">
+                <input type="number" name="cost" step="0.01" min="0" placeholder="Service fee amount (₱)" required style="width:220px;">
                 <button type="submit">+ Add Service Fee</button>
             </form>
             @else

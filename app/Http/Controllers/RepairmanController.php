@@ -23,6 +23,16 @@ class RepairmanController extends Controller
         return view('repairman.jobs', ['repairs' => $query->get()]);
     }
 
+    // Details of one job
+    public function show(Request $request, $id)
+    {
+        $repair = Repair::with(['customer', 'parts.addedBy', 'services', 'billing'])->findOrFail($id);
+
+        abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        return view('repairman.job', compact('repair'));
+    }
+
     // Update the status of a repair. Recorded in the history automatically.
     public function updateStatus(Request $request, $id)
     {

@@ -9,10 +9,9 @@
     .job-filters a.active { background: #2563eb; border-color: #2563eb; color: #fff; }
 
     .job-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 14px; }
-    .job-summary { display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; }
-    .job-summary::-webkit-details-marker { display: none; }
-    .job-summary::after { content: '▾'; margin-left: auto; color: #64748b; }
-    details.job-card[open] > .job-summary::after { transform: rotate(180deg); }
+    .job-row { display: flex; align-items: center; gap: 14px; padding: 16px 20px; text-decoration: none; transition: transform .15s, border-color .15s; }
+    .job-row:hover { transform: translateX(3px); border-color: #2563eb; }
+    .job-arrow { margin-left: auto; font-size: 22px; color: #94a3b8; }
     .job-rank { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #2563eb; color: #fff; font-size: 15px; font-weight: 700; }
     .job-customer { font-size: 16px; font-weight: 600; color: #0f172a; }
     .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -49,7 +48,7 @@
 
 <div class="page-heading">
     <h1>Repair Jobs</h1>
-    <p>These are the devices assigned to you. Update their status here. Every update is recorded automatically.</p>
+    <p>These are the devices assigned to you. Click a job to see its details and update it. Every update is recorded automatically.</p>
 </div>
 
 @if (session('success'))
@@ -72,138 +71,11 @@
 </div>
 
 @forelse ($repairs as $repair)
-    @php
-        $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
-    @endphp
-
-    <details class="job-card" {{ session('open_repair') == $repair->id ? 'open' : '' }}>
-        <summary class="job-summary">
-            <span class="job-rank">{{ $loop->iteration }}</span>
-            <span class="job-customer">{{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}</span>
-        </summary>
-
-        <div class="job-top" style="margin-top:16px;">
-            <div>
-                <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
-                <p class="job-meta">
-                    Customer: {{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}
-                    &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}
-                </p>
-            </div>
-            <span class="badge {{ $badge }}">{{ $repair->status }}</span>
-        </div>
-
-        <p class="job-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
-
-        <form class="status-form" method="POST" action="{{ route('repairman.status', $repair->id) }}">
-            @csrf
-            @method('PUT')
-
-            <select name="status" required>
-                @foreach (['Pending', 'In Progress', 'Completed', 'Cancelled'] as $s)
-                    <option value="{{ $s }}" {{ $repair->status == $s ? 'selected' : '' }}>{{ $s }}</option>
-                @endforeach
-            </select>
-
-            <input type="text" name="note" maxlength="500" placeholder="Note (optional), e.g. waiting for replacement part">
-
-            <button type="submit">Update Status</button>
-        </form>
-
-        <div class="mat">
-            <h4>Materials used</h4>
-
-            @if ($repair->status === 'Completed' && $repair->parts->isEmpty())
-                <p style="margin:0;font-size:12px;color:#94a3b8;">No materials were used.</p>
-            @endif
-
-            @if ($repair->parts->isNotEmpty())
-                <table>
-                    <thead>
-                        <tr><th>Material</th><th>Brand</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Total</th><th></th></tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($repair->parts as $part)
-                            <tr>
-                                <td>{{ $part->part_name }}</td>
-                                <td>{{ $part->brand ?: '—' }}</td>
-                                <td class="r">{{ $part->quantity }}</td>
-                                <td class="r">₱{{ number_format($part->unit_price, 2) }}</td>
-                                <td class="r">₱{{ number_format($part->quantity * $part->unit_price, 2) }}</td>
-                                <td class="r">
-                                    @if ($part->added_by === Auth::id() && $repair->status !== 'Completed')
-                                        <form method="POST" action="{{ route('repairman.materials.remove', [$repair->id, $part->id]) }}" onsubmit="return confirm('Remove this material?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="mat-del">Remove</button>
-                                        </form>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                        <tr>
-                            <td colspan="4" class="r"><strong>Materials total</strong></td>
-                            <td class="r"><strong>₱{{ number_format($repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price), 2) }}</strong></td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            @endif
-
-            @if ($repair->status !== 'Completed')
-            <form class="mat-form" method="POST" action="{{ route('repairman.materials.add', $repair->id) }}">
-                @csrf
-                <input type="text" name="part_name" placeholder="Material, e.g. 8GB RAM" required maxlength="255" style="flex:1;min-width:160px;">
-                <input type="text" name="brand" placeholder="Brand, e.g. Kingston" required maxlength="255" style="width:150px;">
-                <input type="number" name="quantity" value="1" min="1" required style="width:80px;" title="Quantity">
-                <input type="number" name="unit_price" step="0.01" min="0" placeholder="Price (₱)" required style="width:120px;">
-                <button type="submit">+ Add Material</button>
-            </form>
-            @endif
-        </div>
-
-        <div class="mat">
-            <h4>Service fee</h4>
-
-            @if ($repair->services->isNotEmpty())
-                <table>
-                    <thead>
-                        <tr><th>Service</th><th class="r">Fee</th><th></th></tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($repair->services as $service)
-                            <tr>
-                                <td>{{ $service->service_name }}</td>
-                                <td class="r">₱{{ number_format($service->cost, 2) }}</td>
-                                <td class="r">
-                                    @if ($service->added_by === Auth::id())
-                                        <form method="POST" action="{{ route('repairman.labor.remove', [$repair->id, $service->id]) }}" onsubmit="return confirm('Remove this service fee?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="mat-del">Remove</button>
-                                        </form>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                        <tr>
-                            <td class="r"><strong>Service fee total</strong></td>
-                            <td class="r"><strong>₱{{ number_format($repair->services->sum('cost'), 2) }}</strong></td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            @endif
-
-            @if ($repair->status === 'Completed' && $repair->services->isEmpty())
-            <form class="mat-form" method="POST" action="{{ route('repairman.labor.add', $repair->id) }}">
-                @csrf
-                <input type="number" name="cost" step="0.01" min="0" placeholder="Service fee amount (₱)" required style="width:220px;">
-                <button type="submit">+ Add Service Fee</button>
-            </form>
-            @elseif ($repair->status !== 'Completed')
-                <p style="margin:0;font-size:12px;color:#94a3b8;">You can add the service fee once this repair is marked Completed.</p>
-            @endif
-        </div>
-    </details>
+    <a href="{{ route('repairman.job', $repair->id) }}" class="job-card job-row">
+        <span class="job-rank">{{ $loop->iteration }}</span>
+        <span class="job-customer">{{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}</span>
+        <span class="job-arrow">&rsaquo;</span>
+    </a>
 @empty
     <div class="empty">No repair jobs assigned to you yet.</div>
 @endforelse

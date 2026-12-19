@@ -102,6 +102,10 @@
         <div class="mat">
             <h4>Materials used</h4>
 
+            @if ($repair->status === 'Completed' && $repair->parts->isEmpty())
+                <p style="margin:0;font-size:12px;color:#94a3b8;">No materials were used.</p>
+            @endif
+
             @if ($repair->parts->isNotEmpty())
                 <table>
                     <thead>
@@ -116,7 +120,7 @@
                                 <td class="r">₱{{ number_format($part->unit_price, 2) }}</td>
                                 <td class="r">₱{{ number_format($part->quantity * $part->unit_price, 2) }}</td>
                                 <td class="r">
-                                    @if ($part->added_by === Auth::id())
+                                    @if ($part->added_by === Auth::id() && $repair->status !== 'Completed')
                                         <form method="POST" action="{{ route('repairman.materials.remove', [$repair->id, $part->id]) }}" onsubmit="return confirm('Remove this material?')">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="mat-del">Remove</button>
@@ -134,6 +138,7 @@
                 </table>
             @endif
 
+            @if ($repair->status !== 'Completed')
             <form class="mat-form" method="POST" action="{{ route('repairman.materials.add', $repair->id) }}">
                 @csrf
                 <input type="text" name="part_name" placeholder="Material, e.g. 8GB RAM" required maxlength="255" style="flex:1;min-width:160px;">
@@ -142,6 +147,7 @@
                 <input type="number" name="unit_price" step="0.01" min="0" placeholder="Price (₱)" required style="width:120px;">
                 <button type="submit">+ Add Material</button>
             </form>
+            @endif
         </div>
 
         <div class="mat">

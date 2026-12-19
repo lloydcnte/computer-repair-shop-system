@@ -51,6 +51,10 @@ class RepairmanController extends Controller
         $repair = Repair::findOrFail($id);
         abort_unless($repair->repairman_id === $request->user()->id, 403);
 
+        if ($repair->status === 'Completed') {
+            return back()->with('error', 'This repair is already Completed, so materials can no longer be added.');
+        }
+
         $data = $request->validate([
             'part_name' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
@@ -70,6 +74,10 @@ class RepairmanController extends Controller
     {
         $repair = Repair::with('billing')->findOrFail($id);
         abort_unless($repair->repairman_id === $request->user()->id, 403);
+
+        if ($repair->status === 'Completed') {
+            return back()->with('error', 'This repair is already Completed, so materials can no longer be removed.');
+        }
 
         $part = $repair->parts()->findOrFail($partId);
         abort_unless($part->added_by === $request->user()->id, 403);

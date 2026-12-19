@@ -134,10 +134,16 @@
                     </div>
                 @endforeach
                 <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
+                @php
+                    $payState = $paid <= 0 ? ['Unpaid', '#b45309', '#fef3c7'] : ($paid >= $grandTotal ? ['Paid', '#15803d', '#dcfce7'] : ['Partially paid', '#1d4ed8', '#dbeafe']);
+                @endphp
                 @if ($paid > 0)
-                    <div class="row"><span>Paid</span><span>₱{{ number_format($paid, 2) }}</span></div>
+                    <div class="row"><span>Paid</span><span>₱{{ number_format($paid, 2) }}@if ($repair->billing?->payment_date) <span style="color:#94a3b8;">({{ \Illuminate\Support\Carbon::parse($repair->billing->payment_date)->format('M d, Y') }})</span>@endif</span></div>
                     <div class="row"><span>Balance</span><span>₱{{ number_format(max($grandTotal - $paid, 0), 2) }}</span></div>
                 @endif
+                <div style="margin-top:10px;">
+                    <span class="badge" style="color:{{ $payState[1] }};background:{{ $payState[2] }};">{{ $payState[0] }}</span>
+                </div>
             </div>
         @endif
 

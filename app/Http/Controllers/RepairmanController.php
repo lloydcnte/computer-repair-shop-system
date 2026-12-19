@@ -103,6 +103,10 @@ class RepairmanController extends Controller
             return back()->with('error', 'You can add the service fee only after the repair is marked Completed.');
         }
 
+        if ($repair->services()->exists()) {
+            return back()->with('error', 'The service fee was already added. Remove it first if you need to change it.');
+        }
+
         $data = $request->validate([
             'cost' => 'required|numeric|min:0|max:1000000',
         ]);

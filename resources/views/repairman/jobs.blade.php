@@ -182,13 +182,13 @@
                 </table>
             @endif
 
-            @if ($repair->status === 'Completed')
+            @if ($repair->status === 'Completed' && $repair->services->isEmpty())
             <form class="mat-form" method="POST" action="{{ route('repairman.labor.add', $repair->id) }}">
                 @csrf
                 <input type="number" name="cost" step="0.01" min="0" placeholder="Service fee amount (₱)" required style="width:220px;">
                 <button type="submit">+ Add Service Fee</button>
             </form>
-            @else
+            @elseif ($repair->status !== 'Completed')
                 <p style="margin:0;font-size:12px;color:#94a3b8;">You can add the service fee once this repair is marked Completed.</p>
             @endif
         </div>

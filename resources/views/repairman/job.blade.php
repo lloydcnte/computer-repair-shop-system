@@ -77,6 +77,7 @@
             <span class="badge {{ $badge }}">{{ $repair->status }}</span>
         </div>
 
+        @if ($repair->service_type)<p class="job-problem"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
         <p class="job-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
 
         <form class="status-form" method="POST" action="{{ route('repairman.status', $repair->id) }}">

@@ -15,7 +15,7 @@
                 </span>
             </div>
 
-            <div style="font-size: 13px; color: #475569; margin-top: 6px;">{{ $req->problem_description }}</div>
+            <div style="font-size: 13px; color: #475569; margin-top: 6px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
             <div style="font-size: 12px; color: #94a3b8; margin-top: 6px;">
                 {{ $req->customer?->first_name }} {{ $req->customer?->last_name }} &middot; {{ $req->customer?->phone }}
                 @if ($req->repair) &middot; Status: {{ $req->repair->status }} @endif

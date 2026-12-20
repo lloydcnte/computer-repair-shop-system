@@ -131,6 +131,7 @@
             <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : $repair->status) }}</span>
         </div>
 
+        @if ($repair->service_type)<p class="repair-problem" style="margin-bottom:0;"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
         <p class="repair-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
 
         @if ($stage > 0)
@@ -228,7 +229,7 @@
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                 <div>
                     <strong>{{ $req->brand }} {{ $req->model }}</strong> ({{ $req->device_type }})
-                    <div style="color:#64748b;margin-top:4px;">{{ $req->problem_description }}</div>
+                    <div style="color:#64748b;margin-top:4px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
                     <div style="color:#94a3b8;font-size: 14px;margin-top:6px;">Sent {{ $req->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</div>
                 </div>
                 <span class="badge {{ $reqBadge[0] }}" style="height:fit-content;">{{ $reqBadge[1] }}</span>

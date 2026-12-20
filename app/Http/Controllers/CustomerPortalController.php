@@ -96,6 +96,7 @@ class CustomerPortalController extends Controller
             'device_type' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
+            'service_type' => ['required', \Illuminate\Validation\Rule::in(['Upgrade', 'Repair', 'Cleaning'])],
             'problem_description' => 'required|string|max:2000',
         ]);
 

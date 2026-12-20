@@ -64,6 +64,7 @@ class RepairRequestController extends Controller
                 'device_type' => $repairRequest->device_type,
                 'brand' => $repairRequest->brand,
                 'model' => $repairRequest->model,
+                'service_type' => $repairRequest->service_type,
                 'problem_description' => $repairRequest->problem_description,
                 'date_received' => now()->toDateString(),
             ]);

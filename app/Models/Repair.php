@@ -13,6 +13,7 @@ class Repair extends Model
         'device_type',
         'brand',
         'model',
+        'service_type',
         'problem_description',
         'status',
         'date_received',

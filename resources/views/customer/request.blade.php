@@ -32,6 +32,17 @@
         </div>
 
         <div class="form-group">
+            <label>Type of Service</label>
+            <select name="service_type" required>
+                <option value="" disabled {{ old('service_type') ? '' : 'selected' }}></option>
+                @foreach (['Upgrade', 'Repair', 'Cleaning'] as $type)
+                    <option value="{{ $type }}" {{ old('service_type') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                @endforeach
+            </select>
+            @error('service_type') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="form-group">
             <label>Problem Description</label>
             <textarea name="problem_description" rows="4" required>{{ old('problem_description') }}</textarea>
             @error('problem_description') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror

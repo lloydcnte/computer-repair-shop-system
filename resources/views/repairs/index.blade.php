@@ -115,7 +115,7 @@
                             {{ $repair->model }}
                         </td>
 
-                        <td>{{ $repair->problem_description }}</td>
+                        <td>@if ($repair->service_type)<div style="font-weight: 600;">{{ $repair->service_type }}</div>@endif{{ $repair->problem_description }}</td>
 
                         <td>
                             {{ $repair->status }}

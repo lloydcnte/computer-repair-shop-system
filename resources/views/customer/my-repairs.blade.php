@@ -118,7 +118,7 @@
 
 @forelse ($repairs as $repair)
     @php
-        $stage = ['Pending' => 1, 'In Progress' => 2, 'Completed' => 3][$repair->status] ?? 0;
+        $stage = ['Pending' => 1, 'In Progress' => 2, 'Completed' => $repair->picked_up_at ? 4 : 3][$repair->status] ?? 0;
         $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
     @endphp
 
@@ -126,9 +126,9 @@
         <div class="repair-top">
             <div>
                 <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
-                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif</p>
+                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif @if ($repair->picked_up_at) &middot; Picked up {{ $repair->picked_up_at->format('M d, Y') }}@endif</p>
             </div>
-            <span class="badge {{ $badge }}">{{ $repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : $repair->status }}</span>
+            <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : $repair->status) }}</span>
         </div>
 
         <p class="repair-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
@@ -138,6 +138,7 @@
                 <div class="step {{ $stage >= 1 ? 'done' : '' }}"><div class="dot"></div>Pending</div>
                 <div class="step {{ $stage >= 2 ? 'done' : '' }}"><div class="dot"></div>In Progress</div>
                 <div class="step {{ $stage >= 3 ? 'done' : '' }}"><div class="dot"></div>Repair complete</div>
+                <div class="step {{ $stage >= 4 ? 'done' : '' }}"><div class="dot"></div>Picked up</div>
             </div>
         @endif
 

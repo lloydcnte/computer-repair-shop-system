@@ -133,4 +133,23 @@ class RepairController extends Controller
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record deleted successfully!');
     }
+
+    // Staff marks that the customer already picked up the device
+    public function pickup(Request $request, $id)
+    {
+        $repair = Repair::findOrFail($id);
+
+        if ($repair->status !== 'Completed') {
+            return back()->with('success', 'Only completed repairs can be marked as picked up.');
+        }
+
+        if (! $repair->picked_up_at) {
+            $repair->update(['picked_up_at' => now()]);
+            $repair->recordStatus('Completed', $request->user(), 'Device picked up by the customer');
+
+            \App\Models\ActivityLog::record('picked_up', "Repair #{$repair->id}: device picked up by the customer");
+        }
+
+        return back()->with('success', "Repair #{$repair->id} marked as picked up.");
+    }
 }

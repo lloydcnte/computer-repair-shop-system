@@ -16,6 +16,11 @@ class Repair extends Model
         'problem_description',
         'status',
         'date_received',
+        'picked_up_at',
+    ];
+
+    protected $casts = [
+        'picked_up_at' => 'datetime',
     ];
 
     public function customer(): BelongsTo

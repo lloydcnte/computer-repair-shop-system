@@ -106,7 +106,17 @@
 
                         <td>{{ $repair->problem_description }}</td>
 
-                        <td>{{ $repair->status }}</td>
+                        <td>
+                            {{ $repair->status }}
+                            @if ($repair->picked_up_at)
+                                <div style="font-size: 12px; color: #15803d; margin-top: 4px;">Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
+                            @elseif ($repair->status === 'Completed')
+                                <form action="{{ route('repairs.pickup', $repair->id) }}" method="POST" style="margin: 6px 0 0;" onsubmit="return confirm('Mark this device as picked up by the customer?');">
+                                    @csrf
+                                    <button type="submit" style="padding: 4px 8px; border: 1px solid #bbf7d0; border-radius: 6px; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 600; cursor: pointer;">Mark picked up</button>
+                                </form>
+                            @endif
+                        </td>
 
                         <td>{{ $repair->date_received }}</td>
 

@@ -144,6 +144,7 @@
                     ['Repairman assigned', (bool) $repair->repairman],
                     ['In Progress', $stage >= 2],
                     ['Repair complete', $stage >= 3],
+                    ['Paid', $repair->services->isNotEmpty() && $dueTotal > 0 && $dueBalance <= 0],
                     ['Picked up', $stage >= 4],
                 ];
             @endphp

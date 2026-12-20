@@ -119,6 +119,9 @@
 
 @forelse ($repairs as $repair)
     @php
+        $dueTotal = $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price) + $repair->services->sum('cost');
+        $dueBalance = max($dueTotal - ($repair->billing->amount_paid ?? 0), 0);
+        $readyToPay = $repair->status === 'Completed' && $repair->services->isNotEmpty() && $dueBalance > 0;
         $stage = ['Pending' => 1, 'In Progress' => 2, 'Completed' => $repair->picked_up_at ? 4 : 3][$repair->status] ?? 0;
         $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
     @endphp
@@ -129,7 +132,7 @@
                 <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
                 <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif @if ($repair->picked_up_at) &middot; Picked up {{ $repair->picked_up_at->format('M d, Y') }}@endif</p>
             </div>
-            <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : ($repair->status === 'Pending' ? ($repair->repairman ? 'Repairman assigned' : 'Approved') : $repair->status)) }}</span>
+            <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : ($readyToPay ? 'Repair complete · Total amount ready' : 'Repair complete')) : ($repair->status === 'Pending' ? ($repair->repairman ? 'Repairman assigned' : 'Approved') : $repair->status)) }}</span>
         </div>
 
         @if ($repair->service_type)<p class="repair-problem" style="margin-bottom:0;"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
@@ -177,6 +180,11 @@
                     <div class="row total"><span>Total</span><span style="color:#b45309;">Waiting for total amount to pay</span></div>
                     <div style="margin-top:6px;font-size: 14px;color:#94a3b8;">The final total will appear once the repair is completed and the service fee is added.</div>
                 @else
+                @if ($readyToPay)
+                    <div style="margin-bottom: 12px; padding: 12px 14px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 15px;">
+                        <strong>Total amount ready.</strong> Please pay <strong>₱{{ number_format($dueBalance, 2) }}</strong> at the shop to pick up your device.
+                    </div>
+                @endif
                 <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
                 @php
                     $payState = $paid <= 0 ? ['Unpaid', '#b45309', '#fef3c7'] : ($paid >= $grandTotal ? ['Paid', '#15803d', '#dcfce7'] : ['Partially paid', '#1d4ed8', '#dbeafe']);

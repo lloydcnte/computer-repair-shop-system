@@ -26,6 +26,12 @@
         </div>
 
         <div class="form-group">
+            <label>Model</label>
+            <input type="text" name="model" value="{{ old('model') }}" maxlength="255" required>
+            @error('model') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="form-group">
             <label>Problem Description</label>
             <textarea name="problem_description" rows="4" required>{{ old('problem_description') }}</textarea>
             @error('problem_description') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror

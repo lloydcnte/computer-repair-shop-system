@@ -95,12 +95,13 @@ class CustomerPortalController extends Controller
         $data = $request->validate([
             'device_type' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
+            'model' => 'required|string|max:255',
             'problem_description' => 'required|string|max:2000',
         ]);
 
         RepairRequest::create($data + ['customer_id' => $customer->id]);
 
-        \App\Models\ActivityLog::record('request_sent', "Applied for repair ({$data['brand']} {$data['device_type']})");
+        \App\Models\ActivityLog::record('request_sent', "Applied for repair ({$data['brand']} {$data['model']} {$data['device_type']})");
 
         return redirect()->route('my-repairs')
             ->with('success', 'Application sent! The shop will review it soon.');

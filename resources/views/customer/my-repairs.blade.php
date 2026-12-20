@@ -105,7 +105,6 @@
     <span class="action-icon">+</span>
     <span>
         <strong>Apply for Repair</strong>
-        <small>Apply for a new repair (the shop will review and approve it)</small>
     </span>
     <span class="action-arrow">›</span>
 </a>

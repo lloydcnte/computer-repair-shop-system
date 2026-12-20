@@ -70,6 +70,7 @@
     .badge { font-weight: 600; }
 
     .steps { margin-top: 18px; }
+    .step { font-size: 13px; }
 
     .cost { margin-top: 18px; padding: 14px 0 0; background: none; border: 0; border-top: 1px solid #f1f5f9; border-radius: 0; }
     .cost h4 { font-weight: 600; }
@@ -128,18 +129,27 @@
                 <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
                 <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif @if ($repair->picked_up_at) &middot; Picked up {{ $repair->picked_up_at->format('M d, Y') }}@endif</p>
             </div>
-            <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : $repair->status) }}</span>
+            <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : 'Repair complete') : ($repair->status === 'Pending' ? ($repair->repairman ? 'Repairman assigned' : 'Approved') : $repair->status)) }}</span>
         </div>
 
         @if ($repair->service_type)<p class="repair-problem" style="margin-bottom:0;"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
         <p class="repair-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
 
         @if ($stage > 0)
+            @php
+                $flow = [
+                    ['Request sent', true],
+                    ['Approved', true],
+                    ['Repairman assigned', (bool) $repair->repairman],
+                    ['In Progress', $stage >= 2],
+                    ['Repair complete', $stage >= 3],
+                    ['Picked up', $stage >= 4],
+                ];
+            @endphp
             <div class="steps">
-                <div class="step {{ $stage >= 1 ? 'done' : '' }}"><div class="dot"></div>Pending</div>
-                <div class="step {{ $stage >= 2 ? 'done' : '' }}"><div class="dot"></div>In Progress</div>
-                <div class="step {{ $stage >= 3 ? 'done' : '' }}"><div class="dot"></div>Repair complete</div>
-                <div class="step {{ $stage >= 4 ? 'done' : '' }}"><div class="dot"></div>Picked up</div>
+                @foreach ($flow as [$label, $done])
+                    <div class="step {{ $done ? 'done' : '' }}"><div class="dot"></div>{{ $label }}</div>
+                @endforeach
             </div>
         @endif
 
@@ -210,7 +220,7 @@
     </div>
 @endforelse
 
-@php $openRequests = $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair && $r->repair->status !== 'Pending')); @endphp
+@php $openRequests = $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair)); @endphp
 @if ($openRequests->isNotEmpty())
     <h3 class="section-title">My Repair Requests</h3>
 

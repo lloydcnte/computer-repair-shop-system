@@ -138,8 +138,6 @@
         @if ($stage > 0)
             @php
                 $flow = [
-                    ['Request sent', true],
-                    ['Approved', true],
                     ['Repairman assigned', (bool) $repair->repairman],
                     ['In Progress', $stage >= 2],
                     ['Repair complete', $stage >= 3],

@@ -40,20 +40,7 @@ class RepairController extends Controller
 
         $repairs = $query->latest()->get();
 
-        // One entry per customer (name only); the details are on the customer's own page
-        $customers = $repairs->pluck('customer')->filter()->unique('id')
-            ->sortBy(fn ($c) => strtolower($c->first_name.' '.$c->last_name))->values();
-
-        return view('repairs.index', compact('customers'));
-    }
-
-    // All repairs of one customer
-    public function customer($id)
-    {
-        $customer = Customer::findOrFail($id);
-        $repairs = $customer->repairs()->latest()->get();
-
-        return view('repairs.customer', compact('customer', 'repairs'));
+        return view('repairs.index', compact('repairs'));
     }
 
     public function create()

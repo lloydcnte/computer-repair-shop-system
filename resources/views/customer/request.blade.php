@@ -15,13 +15,13 @@
 
         <div class="form-group">
             <label>Device</label>
-            <input type="text" name="device_type" value="{{ old('device_type') }}" placeholder="e.g. Laptop, Printer, Monitor" maxlength="255" required>
+            <input type="text" name="device_type" value="{{ old('device_type') }}" maxlength="255" required>
             @error('device_type') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 
         <div class="form-group">
             <label>Brand</label>
-            <input type="text" name="brand" value="{{ old('brand') }}" placeholder="e.g. Acer, HP, Epson" maxlength="255" required>
+            <input type="text" name="brand" value="{{ old('brand') }}" maxlength="255" required>
             @error('brand') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 

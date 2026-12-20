@@ -2,6 +2,17 @@
 
 @section('title', 'Repairs')
 
+@push('styles')
+<style>
+    .repairs-page input, .repairs-page select { font-size: 15px; height: 44px !important; }
+    .repairs-page .pc-button { font-size: 15px; }
+    .repairs-page .showing { font-size: 15px !important; }
+    .repairs-page table th { font-size: 14px; padding: 14px 12px; }
+    .repairs-page table td { font-size: 15px; padding: 16px 12px; }
+    .repairs-page table td .pc-button { height: 38px !important; font-size: 14px; }
+</style>
+@endpush
+
 @section('content')
 
 <div class="page-heading" style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;">
@@ -18,7 +29,7 @@
     </a>
 </div>
 
-<div class="card">
+<div class="card repairs-page">
 
     @if (session('success'))
         <div class="success-message">
@@ -67,7 +78,7 @@
         </a>
     </form>
 
-    <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
+    <p class="showing" style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
         Showing {{ $repairs->count() }} repair record(s).
     </p>
 
@@ -109,11 +120,11 @@
                         <td>
                             {{ $repair->status }}
                             @if ($repair->picked_up_at)
-                                <div style="font-size: 12px; color: #15803d; margin-top: 4px; white-space: nowrap;">&#10003; Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
+                                <div style="font-size: 14px; color: #15803d; margin-top: 4px; white-space: nowrap;">&#10003; Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
                             @elseif ($repair->status === 'Completed')
                                 <form action="{{ route('repairs.pickup', $repair->id) }}" method="POST" style="margin: 6px 0 0;" onsubmit="return confirm('Mark this device as picked up by the customer?');">
                                     @csrf
-                                    <button type="submit" style="padding: 5px 10px; border: 1px solid #bbf7d0; border-radius: 6px; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Mark picked up</button>
+                                    <button type="submit" style="padding: 6px 12px; border: 1px solid #bbf7d0; border-radius: 6px; background: #f0fdf4; color: #15803d; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;">Mark picked up</button>
                                 </form>
                             @endif
                         </td>

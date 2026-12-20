@@ -67,6 +67,10 @@
         </a>
     </form>
 
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
+        {{ $customers->count() }} customer(s) with repairs. Click a name to see their repairs.
+    </p>
+
     @forelse ($customers as $customer)
         <a href="{{ route('repairs.customer', $customer->id) }}"
            style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-radius: 10px; color: #0f172a; font-size: 16px; font-weight: 600; text-decoration: none;">

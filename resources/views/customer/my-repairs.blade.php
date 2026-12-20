@@ -104,8 +104,8 @@
 <a href="{{ route('my-repairs.request') }}" class="quick-action" style="margin-bottom: 24px;">
     <span class="action-icon">+</span>
     <span>
-        <strong>Create Repair</strong>
-        <small>Request a new repair job (the shop will approve it)</small>
+        <strong>Apply for Repair</strong>
+        <small>Apply for a new repair (the shop will review and approve it)</small>
     </span>
     <span class="action-arrow">›</span>
 </a>

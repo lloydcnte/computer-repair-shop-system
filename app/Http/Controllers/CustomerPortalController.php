@@ -198,9 +198,9 @@ class CustomerPortalController extends Controller
 
         RepairRequest::create($data + ['customer_id' => $customer->id]);
 
-        \App\Models\ActivityLog::record('request_sent', "Sent a repair request ({$data['brand']} {$data['device_type']})");
+        \App\Models\ActivityLog::record('request_sent', "Applied for repair ({$data['brand']} {$data['device_type']})");
 
         return redirect()->route('my-repairs')
-            ->with('success', 'Repair request sent! The shop will review it soon.');
+            ->with('success', 'Application sent! The shop will review it soon.');
     }
 }

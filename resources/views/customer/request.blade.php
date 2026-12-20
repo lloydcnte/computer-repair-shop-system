@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Request Repair')
+@section('title', 'Apply for Repair')
 
 @section('content')
 
 <div class="page-heading" style="text-align: center;">
-    <h1>Request a Repair</h1>
-    <p>Tell us about your device. The shop will review and approve your request.</p>
+    <h1>Apply for Repair</h1>
+    <p>Tell us about your device. The shop will review and approve your application.</p>
 </div>
 
 <div class="card form-card">
@@ -56,7 +56,7 @@
         </div>
 
         <div style="display: flex; gap: 10px; margin-top: 25px;">
-            <button type="submit" class="primary-button pc-button">Send Request</button>
+            <button type="submit" class="primary-button pc-button">Submit Application</button>
             <a href="{{ route('my-repairs') }}" class="secondary-button pc-button">Cancel</a>
         </div>
     </form>

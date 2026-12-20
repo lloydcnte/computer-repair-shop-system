@@ -79,10 +79,10 @@
                     <th style="width: 4%;">ID</th>
                     <th style="width: 12%;">Customer</th>
                     <th style="width: 9%;">Device</th>
-                    <th style="width: 13%;">Brand / Model</th>
-                    <th style="width: 18%;">Problem</th>
-                    <th style="width: 9%;">Status</th>
-                    <th style="width: 15%;">Date Received</th>
+                    <th style="width: 12%;">Brand / Model</th>
+                    <th style="width: 14%;">Problem</th>
+                    <th style="width: 13%;">Status</th>
+                    <th style="width: 14%;">Date Received</th>
                     <th style="width: 20%; text-align: center;">Actions</th>
                 </tr>
             </thead>
@@ -109,11 +109,11 @@
                         <td>
                             {{ $repair->status }}
                             @if ($repair->picked_up_at)
-                                <div style="font-size: 12px; color: #15803d; margin-top: 4px;">Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
+                                <div style="font-size: 12px; color: #15803d; margin-top: 4px; white-space: nowrap;">&#10003; Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
                             @elseif ($repair->status === 'Completed')
                                 <form action="{{ route('repairs.pickup', $repair->id) }}" method="POST" style="margin: 6px 0 0;" onsubmit="return confirm('Mark this device as picked up by the customer?');">
                                     @csrf
-                                    <button type="submit" style="padding: 4px 8px; border: 1px solid #bbf7d0; border-radius: 6px; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 600; cursor: pointer;">Mark picked up</button>
+                                    <button type="submit" style="padding: 5px 10px; border: 1px solid #bbf7d0; border-radius: 6px; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Mark picked up</button>
                                 </form>
                             @endif
                         </td>

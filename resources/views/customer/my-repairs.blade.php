@@ -176,9 +176,6 @@
                     </div>
                 @endforeach
                 @if ($waiting)
-                    @if ($partsTotal > 0)
-                        <div class="row"><span>Materials so far</span><span>₱{{ number_format($partsTotal, 2) }}</span></div>
-                    @endif
                     <div class="row total"><span>Total</span><span style="color:#b45309;">Waiting for total amount to pay</span></div>
                     <div style="margin-top:6px;font-size: 14px;color:#94a3b8;">The final total will appear once the repair is completed and the service fee is added.</div>
                 @else

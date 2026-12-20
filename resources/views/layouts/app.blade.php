@@ -37,20 +37,20 @@
         }
 
         .brand-icon {
-            width: 43px;
-            height: 43px;
+            width: 50px;
+            height: 50px;
             background: #2563eb;
             color: white;
             border-radius: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 16px;
+            font-size: 19px;
             font-weight: bold;
         }
 
         .brand-name {
-            font-size: 21px;
+            font-size: 25px;
             font-weight: bold;
             color: #0f172a;
             letter-spacing: -0.5px;
@@ -58,7 +58,7 @@
 
         .brand-subtitle {
             margin-top: 3px;
-            font-size: 10px;
+            font-size: 12px;
             color: #94a3b8;
             letter-spacing: 0.5px;
         }
@@ -76,19 +76,19 @@
 
         .user-menu { position: relative; }
         .user-avatar {
-            width: 40px; height: 40px; border-radius: 50%;
+            width: 46px; height: 46px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            background: #2563eb; color: #fff; font-weight: 700; font-size: 16px;
+            background: #2563eb; color: #fff; font-weight: 700; font-size: 19px;
             cursor: pointer; list-style: none; user-select: none;
         }
         .user-avatar::-webkit-details-marker { display: none; }
         .user-dropdown {
-            position: absolute; right: 0; top: 48px; z-index: 50; min-width: 180px;
+            position: absolute; right: 0; top: 54px; z-index: 50; min-width: 180px;
             padding: 14px; background: #fff; border: 1px solid #e2e8f0;
             border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
         }
-        .user-dropdown-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-        .user-dropdown-role { margin-bottom: 12px; font-size: 12px; color: #64748b; }
+        .user-dropdown-name { font-size: 16px; font-weight: 700; color: #0f172a; }
+        .user-dropdown-role { margin-bottom: 12px; font-size: 14px; color: #64748b; }
         .user-dropdown .logout-button { width: 100%; }
 
         .logout-button {
@@ -124,9 +124,9 @@
 
         .nav-link {
             display: block;
-            padding: 17px 16px;
+            padding: 19px 18px;
             color: #64748b;
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;

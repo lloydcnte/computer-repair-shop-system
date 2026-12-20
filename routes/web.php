@@ -128,6 +128,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/repairs', [RepairController::class, 'index'])
         ->name('repairs.index');
 
+    Route::get('/repairs/customer/{id}', [RepairController::class, 'customer'])->name('repairs.customer');
+
     Route::get('/repairs/create', [RepairController::class, 'create'])
         ->name('repairs.create');
 

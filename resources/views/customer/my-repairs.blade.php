@@ -208,7 +208,7 @@
     </div>
 @endforelse
 
-@php $openRequests = $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair?->repairman)); @endphp
+@php $openRequests = $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair && $r->repair->status !== 'Pending')); @endphp
 @if ($openRequests->isNotEmpty())
     <h3 class="section-title">My Repair Requests</h3>
 

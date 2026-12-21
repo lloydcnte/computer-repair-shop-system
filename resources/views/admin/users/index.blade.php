@@ -79,7 +79,6 @@
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email"
                style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
         <button type="submit" class="primary-button pc-button" style="height: 40px; padding: 0 18px;">Search</button>
-        <a href="{{ route('admin.users.index') }}" class="secondary-button pc-button" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px;">Reset</a>
     </form>
 
     <div style="overflow-x: auto;">

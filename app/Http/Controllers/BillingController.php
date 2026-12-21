@@ -53,23 +53,17 @@ class BillingController extends Controller
         return view('billings.index', compact('repairs'));
     }
 
+    // Opens the payment form of a repair. The bill record is created automatically if it does not exist yet.
     public function create($repairId)
     {
-        $repair = Repair::with(['services', 'parts', 'billing'])
-            ->findOrFail($repairId);
+        $repair = Repair::findOrFail($repairId);
 
-        if ($repair->billing) {
-            return redirect()->route('billings.index')
-                ->with('success', 'A bill already exists for this repair.');
-        }
+        $billing = Billing::firstOrCreate(
+            ['repair_id' => $repair->id],
+            ['amount_paid' => 0]
+        );
 
-        Billing::create([
-            'repair_id' => $repair->id,
-            'amount_paid' => 0,
-        ]);
-
-        return redirect()->route('billings.index')
-            ->with('success', 'Bill created successfully!');
+        return redirect()->route('billings.edit', $billing->id);
     }
 
     public function edit($id)

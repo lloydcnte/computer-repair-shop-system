@@ -44,7 +44,7 @@
                     style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;">
 
                 <option value="">All Payment Statuses</option>
-                <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending payment</option>
                 <option value="Partially Paid" {{ request('status') == 'Partially Paid' ? 'selected' : '' }}>Partially Paid</option>
                 <option value="Paid" {{ request('status') == 'Paid' ? 'selected' : '' }}>Paid</option>
 
@@ -146,7 +146,7 @@
                                 </span>
                             @else
                                 <span style="background:#fee2e2;color:#991b1b;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
-                                    Pending
+                                    Pending payment
                                 </span>
                             @endif
 
@@ -154,22 +154,14 @@
 
                         <td style="padding:12px;">
 
-                            @if($repair->billing)
-
-                                <a href="{{ route('billings.edit', $repair->billing->id) }}"
+                            @if ($total > 0)
+                                <a href="{{ $repair->billing ? route('billings.edit', $repair->billing->id) : route('billings.create', $repair->id) }}"
                                    class="pc-button"
                                    style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;border-radius:5px;text-decoration:none;font-size:13px;">
                                     Record Payment
                                 </a>
-
                             @else
-
-                                <a href="{{ route('billings.create', $repair->id) }}"
-                                   class="primary-button pc-button"
-                                   style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;text-decoration:none;font-size:13px;">
-                                    Create Bill
-                                </a>
-
+                                <span style="color:#94a3b8;font-size:13px;">Waiting for total</span>
                             @endif
 
                         </td>

@@ -97,6 +97,11 @@ class BillingController extends Controller
             return back()->with('error', 'There is no total amount to pay yet.');
         }
 
+        // Already paid: nothing more to record
+        if ($billing->amount_paid >= $total) {
+            return redirect()->route('billings.index');
+        }
+
         // Marking as paid records the full amount and today's date automatically
         $billing->update([
             'amount_paid' => $total,

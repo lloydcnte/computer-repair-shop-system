@@ -154,7 +154,11 @@
 
                         <td style="padding:12px;">
 
-                            @if ($total > 0)
+                            @if ($status == 'Paid')
+                                <span style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;border-radius:5px;background:#f1f5f9;color:#94a3b8;font-size:14px;cursor:not-allowed;">
+                                    Recorded
+                                </span>
+                            @elseif ($total > 0)
                                 <a href="{{ $repair->billing ? route('billings.edit', $repair->billing->id) : route('billings.create', $repair->id) }}"
                                    class="pc-button"
                                    style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;border-radius:5px;text-decoration:none;font-size:13px;">

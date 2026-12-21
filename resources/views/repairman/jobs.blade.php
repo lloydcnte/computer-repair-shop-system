@@ -48,7 +48,7 @@
 
 <div class="page-heading">
     <h1>Repair Jobs</h1>
-    <p>These are the devices assigned to you. Click a job to see its details and update it. Every update is recorded automatically.</p>
+    <p>These are the devices assigned to you. Update the status here. Every update is recorded automatically.</p>
 </div>
 
 @if (session('success'))
@@ -71,11 +71,7 @@
 </div>
 
 @forelse ($repairs as $repair)
-    <a href="{{ route('repairman.job', $repair->id) }}" class="job-card job-row">
-        <span class="job-rank">{{ $loop->iteration }}</span>
-        <span class="job-customer">{{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}</span>
-        <span class="job-arrow">&rsaquo;</span>
-    </a>
+    @include('repairman._job', ['repair' => $repair, 'rank' => $loop->iteration])
 @empty
     <div class="empty">No repair jobs assigned to you yet.</div>
 @endforelse

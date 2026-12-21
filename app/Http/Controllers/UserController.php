@@ -18,10 +18,10 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        // The logged-in admin does not need to see their own row
-        $query = User::query()->where('id', '!=', $request->user()->id)->orderBy('name');
+        // The admin page only manages staff and repairmen
+        $query = User::query()->whereIn('role', self::CREATABLE)->orderBy('name');
 
-        if ($request->filled('role')) {
+        if ($request->filled('role') && in_array($request->role, self::CREATABLE, true)) {
             $query->where('role', $request->role);
         }
 
@@ -38,7 +38,7 @@ class UserController extends Controller
 
         return view('admin.users.index', [
             'counts' => $counts,
-            'inactive' => User::where('is_active', false)->count(),
+            'inactive' => User::whereIn('role', self::CREATABLE)->where('is_active', false)->count(),
             'users' => $query->get(),
             'roles' => self::ROLES,
         ]);

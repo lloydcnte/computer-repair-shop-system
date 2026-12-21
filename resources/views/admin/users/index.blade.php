@@ -12,7 +12,7 @@
 </div>
 
 <style>
-    .user-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .user-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
     .user-stat { display: block; padding: 18px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
     .user-stat:hover, .user-stat.active { transform: translateY(-2px); border-color: #2563eb; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1); }
     .user-stat .num { font-size: 30px; font-weight: 700; color: #0f172a; }
@@ -21,8 +21,8 @@
 </style>
 
 @php
-    $statColors = ['admin' => '#7c3aed', 'staff' => '#2563eb', 'repairman' => '#d97706', 'customer' => '#059669'];
-    $statLabels = ['admin' => 'Admins', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
+    $statColors = ['staff' => '#2563eb', 'repairman' => '#d97706'];
+    $statLabels = ['staff' => 'Staff', 'repairman' => 'Repairmen'];
 @endphp
 
 <div class="user-stats">
@@ -60,7 +60,7 @@
     @endif
 
     @php
-        $tabs = ['' => 'All', 'admin' => 'Admins', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
+        $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen'];
         $current = request('role', '');
     @endphp
     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">

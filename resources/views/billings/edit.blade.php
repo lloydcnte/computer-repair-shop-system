@@ -3,8 +3,8 @@
 @section('content')
 
 <div class="page-heading" style="text-align:center;">
-    <h2 style="margin:0;">Record Payment</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">Review the bill and update the customer's payment.</p>
+    <h2 style="margin:0;">Payment</h2>
+    <p style="margin:6px 0 0;color:#6b7280;">Review the bill, then mark it as paid once the customer has paid.</p>
 </div>
 
 <div class="card form-card">
@@ -28,16 +28,15 @@
             ₱{{ number_format($total, 2) }}
         </p>
 
-        <p>
-            <strong>Amount Already Paid:</strong>
-            ₱{{ number_format($billing->amount_paid, 2) }}
-        </p>
+        @php $isPaid = $total > 0 && $billing->amount_paid >= $total; @endphp
 
         <p style="margin-bottom:0;">
-            <strong>Remaining Balance:</strong>
-            <span style="color:#dc2626;font-weight:bold;">
-                ₱{{ number_format(max(0, $total - $billing->amount_paid), 2) }}
-            </span>
+            <strong>Status:</strong>
+            @if ($isPaid)
+                <span style="color:#166534;font-weight:bold;">Paid{{ $billing->payment_date ? ' on '.\Illuminate\Support\Carbon::parse($billing->payment_date)->format('M d, Y') : '' }}</span>
+            @else
+                <span style="color:#dc2626;font-weight:bold;">Pending payment</span>
+            @endif
         </p>
 
     </div>
@@ -46,34 +45,18 @@
         @csrf
         @method('PUT')
 
-        <div class="form-group">
-            <label>Amount Paid (₱)</label>
-
-            <input
-                type="number"
-                name="amount_paid"
-                value="{{ old('amount_paid', $billing->amount_paid) }}"
-                min="0"
-                max="{{ $total }}"
-                step="0.01"
-                placeholder="Enter amount paid"
-            >
-
-            @error('amount_paid')
-                <p style="color:#dc2626;font-size:13px;margin-top:5px;">{{ $message }}</p>
-            @enderror
-        </div>
-
         <div style="display:flex;gap:10px;margin-top:25px;">
 
-            <button type="submit" class="primary-button pc-button">
-                Save Payment
-            </button>
+            @if (! $isPaid)
+                <button type="submit" class="primary-button pc-button" onclick="return confirm('Mark this repair as fully paid?');">
+                    Mark as Paid
+                </button>
+            @endif
 
             <a href="{{ route('billings.index') }}"
                class="secondary-button pc-button"
                style="text-decoration:none;">
-                Cancel
+                Back
             </a>
 
         </div>

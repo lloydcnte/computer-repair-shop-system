@@ -93,18 +93,19 @@ class BillingController extends Controller
                 return $part->quantity * $part->unit_price;
             });
 
-        $validated = $request->validate([
-            'amount_paid' => 'required|numeric|min:0|max:' . $total,
+        if ($total <= 0) {
+            return back()->with('error', 'There is no total amount to pay yet.');
+        }
+
+        // Marking as paid records the full amount and today's date automatically
+        $billing->update([
+            'amount_paid' => $total,
+            'payment_date' => now()->toDateString(),
         ]);
 
-        // The payment date is always the day the payment is saved (cannot be edited)
-        $validated['payment_date'] = now()->toDateString();
-
-        $billing->update($validated);
-
-        \App\Models\ActivityLog::record('payment_recorded', "Recorded payment of ₱{$validated['amount_paid']} for repair #{$billing->repair_id}");
+        \App\Models\ActivityLog::record('payment_recorded', "Marked repair #{$billing->repair_id} as paid (₱".number_format($total, 2).')');
 
         return redirect()->route('billings.index')
-            ->with('success', 'Payment recorded successfully!');
+            ->with('success', 'Marked as paid.');
     }
 }

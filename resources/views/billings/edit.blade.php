@@ -74,8 +74,7 @@
                 tabindex="-1"
                 style="background:#f1f5f9;color:#475569;cursor:not-allowed;"
             >
-            <p style="font-size:12px;color:#94a3b8;margin-top:5px;">Set automatically to the day you save the payment.</p>payment_date ? \Illuminate\Support\Carbon::parse($billing->payment_date)->toDateString() : now()->toDateString()) }}"
-            >
+            <p style="font-size:12px;color:#94a3b8;margin-top:5px;">Set automatically to the day you save the payment.</p>
         </div>
 
         <div style="display:flex;gap:10px;margin-top:25px;">

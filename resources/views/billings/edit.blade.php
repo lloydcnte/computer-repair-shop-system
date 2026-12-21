@@ -68,14 +68,14 @@
             <label>Payment Date</label>
 
             <input
-                type="date"
-                name="payment_date"
-                value="{{ old('payment_date', $billing->payment_date ? \Illuminate\Support\Carbon::parse($billing->payment_date)->toDateString() : now()->toDateString()) }}"
+                type="text"
+                value="{{ now()->format('M d, Y') }}"
+                readonly
+                tabindex="-1"
+                style="background:#f1f5f9;color:#475569;cursor:not-allowed;"
             >
-
-            @error('payment_date')
-                <p style="color:#dc2626;font-size:13px;margin-top:5px;">{{ $message }}</p>
-            @enderror
+            <p style="font-size:12px;color:#94a3b8;margin-top:5px;">Set automatically to the day you save the payment.</p>payment_date ? \Illuminate\Support\Carbon::parse($billing->payment_date)->toDateString() : now()->toDateString()) }}"
+            >
         </div>
 
         <div style="display:flex;gap:10px;margin-top:25px;">

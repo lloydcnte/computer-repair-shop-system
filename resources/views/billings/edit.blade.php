@@ -64,19 +64,6 @@
             @enderror
         </div>
 
-        <div class="form-group">
-            <label>Payment Date</label>
-
-            <input
-                type="text"
-                value="{{ now()->format('M d, Y') }}"
-                readonly
-                tabindex="-1"
-                style="background:#f1f5f9;color:#475569;cursor:not-allowed;"
-            >
-            <p style="font-size:12px;color:#94a3b8;margin-top:5px;">Set automatically to the day you save the payment.</p>
-        </div>
-
         <div style="display:flex;gap:10px;margin-top:25px;">
 
             <button type="submit" class="primary-button pc-button">

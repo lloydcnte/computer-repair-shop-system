@@ -70,7 +70,7 @@
             <input
                 type="date"
                 name="payment_date"
-                value="{{ old('payment_date', $billing->payment_date) }}"
+                value="{{ old('payment_date', $billing->payment_date ? \Illuminate\Support\Carbon::parse($billing->payment_date)->toDateString() : now()->toDateString()) }}"
             >
 
             @error('payment_date')

@@ -98,6 +98,9 @@ class BillingController extends Controller
             'payment_date' => 'nullable|date',
         ]);
 
+        // If no date was given, use today
+        $validated['payment_date'] = $validated['payment_date'] ?? now()->toDateString();
+
         $billing->update($validated);
 
         \App\Models\ActivityLog::record('payment_recorded', "Recorded payment of ₱{$validated['amount_paid']} for repair #{$billing->repair_id}");

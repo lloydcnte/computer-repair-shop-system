@@ -37,6 +37,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     // Dashboard (temporary placeholder)
 // Admin portal (admin only): user management
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::patch('users/{user}/salary', [UserController::class, 'updateSalary'])->name('admin.users.salary');
     Route::patch('users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('admin.users.reset');
     Route::get('activity', [ActivityLogController::class, 'index'])->name('admin.activity');
 

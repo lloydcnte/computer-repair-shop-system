@@ -35,10 +35,6 @@
     @endforeach
 </div>
 
-<p style="margin: -8px 0 20px; font-size: 15px; color: #0f172a;">
-    Total monthly salary (active): <strong>₱{{ number_format($payroll, 2) }}</strong>
-</p>
-
 @if ($inactive > 0)
     <p style="margin: -8px 0 20px; font-size: 13px; color: #b91c1c;">
         {{ $inactive }} deactivated {{ $inactive == 1 ? 'account' : 'accounts' }}
@@ -65,17 +61,60 @@
 
     @php
         $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen'];
+        $salaryTab = request('tab') === 'salary';
         $current = request('role', '');
     @endphp
     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
         @foreach ($tabs as $key => $label)
             <a href="{{ route('admin.users.index', array_filter(['role' => $key, 'search' => request('search')])) }}"
                style="padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
-                      {{ $current === $key ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
+                      {{ ! $salaryTab && $current === $key ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
                 {{ $label }}
             </a>
         @endforeach
+        <a href="{{ route('admin.users.index', ['tab' => 'salary']) }}"
+           style="padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
+                  {{ $salaryTab ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
+            Salary
+        </a>
     </div>
+
+    @if ($salaryTab)
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                    <tr style="text-align: left; color: #64748b; border-bottom: 1px solid #e2e8f0;">
+                        <th style="padding: 10px;">Name</th>
+                        <th style="padding: 10px;">Role</th>
+                        <th style="padding: 10px;">Monthly Salary (&#8369;)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($salaryUsers as $u)
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px;">{{ $u->name }}</td>
+                            <td style="padding: 10px;">{{ ucfirst($u->role) }}</td>
+                            <td style="padding: 10px;">
+                                <form method="POST" action="{{ route('admin.users.salary', $u->id) }}" style="display: flex; gap: 8px; margin: 0;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="number" name="salary" step="0.01" min="0" value="{{ $u->salary }}" placeholder="0.00"
+                                           style="width: 160px; height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px;">
+                                    <button type="submit" class="primary-button pc-button" style="height: 36px; padding: 0 16px;">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="padding: 20px; text-align: center; color: #64748b;">No staff or repairmen yet.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top: 18px; font-size: 15px; color: #0f172a;">
+            Total monthly salary (active accounts): <strong>&#8369;{{ number_format($payroll, 2) }}</strong>
+        </p>
+    @else
 
     <form method="GET" action="{{ route('admin.users.index') }}" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
         @if (request('role')) <input type="hidden" name="role" value="{{ request('role') }}"> @endif
@@ -91,7 +130,6 @@
                     <th style="padding: 10px;">Name</th>
                     <th style="padding: 10px;">Email</th>
                     <th style="padding: 10px;">Role</th>
-                    <th style="padding: 10px;">Monthly Salary</th>
                     <th style="padding: 10px;">Status</th>
                     <th style="padding: 10px;">Last Login</th>
                     <th style="padding: 10px;">Created</th>
@@ -113,9 +151,6 @@
                             <span style="padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: {{ $colors[$u->role] ?? '#475569' }}; font-weight: 700; font-size: 12px;">
                                 {{ ucfirst($u->role) }}
                             </span>
-                        </td>
-                        <td style="padding: 10px; white-space: nowrap;">
-                            {{ $u->salary !== null ? '₱'.number_format($u->salary, 2) : '—' }}
                         </td>
                         <td style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; background: {{ $u->is_active ? '#dcfce7' : '#fee2e2' }}; color: {{ $u->is_active ? '#15803d' : '#b91c1c' }};">
@@ -181,6 +216,7 @@
             </tbody>
         </table>
     </div>
+    @endif
 </div>
 
 @endsection

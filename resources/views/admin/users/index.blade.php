@@ -35,6 +35,10 @@
     @endforeach
 </div>
 
+<p style="margin: -8px 0 20px; font-size: 15px; color: #0f172a;">
+    Total monthly salary (active): <strong>₱{{ number_format($payroll, 2) }}</strong>
+</p>
+
 @if ($inactive > 0)
     <p style="margin: -8px 0 20px; font-size: 13px; color: #b91c1c;">
         {{ $inactive }} deactivated {{ $inactive == 1 ? 'account' : 'accounts' }}
@@ -87,6 +91,7 @@
                     <th style="padding: 10px;">Name</th>
                     <th style="padding: 10px;">Email</th>
                     <th style="padding: 10px;">Role</th>
+                    <th style="padding: 10px;">Monthly Salary</th>
                     <th style="padding: 10px;">Status</th>
                     <th style="padding: 10px;">Last Login</th>
                     <th style="padding: 10px;">Created</th>
@@ -108,6 +113,9 @@
                             <span style="padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: {{ $colors[$u->role] ?? '#475569' }}; font-weight: 700; font-size: 12px;">
                                 {{ ucfirst($u->role) }}
                             </span>
+                        </td>
+                        <td style="padding: 10px; white-space: nowrap;">
+                            {{ $u->salary !== null ? '₱'.number_format($u->salary, 2) : '—' }}
                         </td>
                         <td style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; background: {{ $u->is_active ? '#dcfce7' : '#fee2e2' }}; color: {{ $u->is_active ? '#15803d' : '#b91c1c' }};">

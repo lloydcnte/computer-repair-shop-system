@@ -45,6 +45,12 @@
         </div>
 
         <div class="form-group">
+            <label>Monthly Salary (&#8369;)</label>
+            <input type="number" name="salary" step="0.01" min="0" value="{{ old('salary', $user->salary ?? '') }}">
+            @error('salary') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="form-group">
             <label>{{ $user ? 'New Password (optional)' : 'Password' }}</label>
             <input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" {{ $user ? '' : 'required' }}>
             @error('password') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror

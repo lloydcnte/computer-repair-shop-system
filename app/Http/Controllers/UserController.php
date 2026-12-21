@@ -40,6 +40,7 @@ class UserController extends Controller
             'counts' => $counts,
             'inactive' => User::whereIn('role', self::CREATABLE)->where('is_active', false)->count(),
             'users' => $query->get(),
+            'payroll' => User::whereIn('role', self::CREATABLE)->where('is_active', true)->sum('salary'),
             'roles' => self::ROLES,
         ]);
     }
@@ -55,11 +56,12 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'role' => ['required', Rule::in(self::CREATABLE)],
+            'salary' => 'nullable|numeric|min:0|max:10000000',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
         $user = new User(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
-        $user->forceFill(['role' => $data['role']])->save();
+        $user->forceFill(['role' => $data['role'], 'salary' => $data['salary'] ?? null])->save();
 
         ActivityLog::record('user_created', "Created {$user->role} account for {$user->name} ({$user->email})");
 
@@ -77,6 +79,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'role' => ['required', Rule::in(self::ROLES)],
+            'salary' => 'nullable|numeric|min:0|max:10000000',
             'password' => 'nullable|string|min:8|confirmed',
         ]);
 
@@ -92,7 +95,7 @@ class UserController extends Controller
             $user->password = $data['password'];
         }
 
-        $user->forceFill(['role' => $data['role']])->save();
+        $user->forceFill(['role' => $data['role'], 'salary' => $data['salary'] ?? null])->save();
 
         ActivityLog::record('user_updated', "Updated account of {$user->name} ({$user->email})");
 

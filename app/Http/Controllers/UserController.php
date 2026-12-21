@@ -18,7 +18,8 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        $query = User::query()->orderBy('name');
+        // The logged-in admin does not need to see their own row
+        $query = User::query()->where('id', '!=', $request->user()->id)->orderBy('name');
 
         if ($request->filled('role')) {
             $query->where('role', $request->role);

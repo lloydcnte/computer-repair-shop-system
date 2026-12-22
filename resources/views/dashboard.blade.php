@@ -148,8 +148,7 @@
     }
 
     .stat-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+        border-color: #2563eb;
     }
 
     .stat-label {

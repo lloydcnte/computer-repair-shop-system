@@ -55,7 +55,6 @@
             background: #fff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
             color: #0f172a;
             text-decoration: none;
             transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
@@ -63,9 +62,7 @@
 
         .role-card:hover,
         .role-card:focus-visible {
-            transform: translateY(-4px);
             border-color: #2563eb;
-            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.15);
             outline: none;
         }
 

@@ -37,7 +37,7 @@
         @php $match = $matches[strtolower($acc->email)] ?? null; @endphp
         <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
             <strong>{{ $acc->name }}</strong>
-            <span style="color:#94a3b8;">&middot; {{ $acc->email }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
+            <span style="color:#94a3b8;">&middot; {{ $acc->username }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
 
             <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#b45309' }};">
                 @if ($match)
@@ -72,7 +72,7 @@
         <h4 style="margin: 22px 0 8px; font-size: 13px; color: #64748b;">Recently verified / rejected</h4>
         @foreach ($accountReviewed as $acc)
             <div style="padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 13px;">
-                {{ $acc->name }} <span style="color:#94a3b8;">({{ $acc->email }})</span>
+                {{ $acc->name }} <span style="color:#94a3b8;">({{ $acc->username }})</span>
                 &middot;
                 <span style="font-weight:700; color: {{ $acc->status === 'Approved' ? '#15803d' : '#b91c1c' }};">{{ $acc->status === 'Approved' ? 'Verified' : 'Rejected' }}</span>
                 <span style="color:#94a3b8;">by {{ $acc->reviewer?->name ?? 'Unknown' }}</span>

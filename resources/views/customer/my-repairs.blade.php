@@ -218,8 +218,7 @@
     </div>
 @empty
     <div class="empty">
-        No repairs found for <strong>{{ Auth::user()->email }}</strong>.<br>
-        Make sure the shop has this same email on file for your repair.
+        You have no repairs yet.
     </div>
 @endforelse
 

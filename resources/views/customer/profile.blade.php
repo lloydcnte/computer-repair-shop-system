@@ -38,7 +38,7 @@
 
         <div class="form-group">
             <label>Email</label>
-            <input type="email" value="{{ Auth::user()->email }}" disabled>
+            <input type="text" value="{{ Auth::user()->username }}" disabled>
         </div>
 
         <div class="form-group">

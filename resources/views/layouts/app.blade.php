@@ -85,7 +85,7 @@
         .user-dropdown {
             position: absolute; right: 0; top: 54px; z-index: 50; min-width: 180px;
             padding: 14px; background: #fff; border: 1px solid #e2e8f0;
-            border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+            border-radius: 10px;
         }
         .user-dropdown-name { font-size: 16px; font-weight: 700; color: #0f172a; }
         .user-dropdown-role { margin-bottom: 12px; font-size: 14px; color: #64748b; }
@@ -105,7 +105,6 @@
 
         .logout-button:hover {
             background: #fee2e2;
-            transform: translateY(-1px);
         }
 
         /* Navigation */
@@ -149,7 +148,6 @@
             max-width: 1400px;
             margin: 0 auto;
             padding: 35px 40px;
-            animation: fadeIn 0.4s ease;
         }
 
         .page-heading {
@@ -174,8 +172,6 @@
             border: 1px solid #e2e8f0;
             border-radius: 11px;
             padding: 22px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         /* Customer Form Width */
@@ -186,10 +182,6 @@
             margin-right: auto;
             padding: 28px;
             box-sizing: border-box;
-        }
-
-        .card:hover {
-            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
         }
 
         /* Shared Buttons */
@@ -209,7 +201,6 @@
 
         .primary-button:hover {
             background: #1d4ed8;
-            transform: translateY(-1px);
         }
 
         .secondary-button {
@@ -230,6 +221,38 @@
             background: #e2e8f0;
         }
 
+        .danger-button {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #fff;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .danger-button:hover { background: #fef2f2; }
+
+        /* Flat status badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .badge-warn { background: #fef9c3; color: #854d0e; }
+        .badge-info { background: #dbeafe; color: #1d4ed8; }
+        .badge-ok { background: #dcfce7; color: #15803d; }
+        .badge-bad { background: #fee2e2; color: #b91c1c; }
+
+        .table-scroll { overflow-x: auto; }
+        .table-scroll > table { min-width: 720px; }
+
         /* PCService Button Animations */
         .pc-button {
             display: inline-flex;
@@ -241,15 +264,8 @@
             cursor: pointer;
         }
 
-        .pc-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .pc-button:active {
-            transform: scale(0.96);
-            box-shadow: none;
-        }
+        .pc-button:hover { background-color: #1d4ed8; }
+        .pc-button:active { opacity: .85; }
 
         /* Reports Card Hover Animation */
         .hover-card {
@@ -257,10 +273,7 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .hover-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
-        }
+        .hover-card:hover { border-color: #cbd5e1; }
 
         /* Tables */
         table {
@@ -270,17 +283,18 @@
         }
 
         th {
-            background: #f1f5f9;
-            color: #475569;
+            background: #f8fafc;
+            color: #64748b;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             text-align: left;
-            padding: 13px 12px;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         td {
-            padding: 13px 12px;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 12px;
+            border-bottom: 1px solid #f1f5f9;
             font-size: 13px;
             color: #334155;
             overflow-wrap: anywhere;
@@ -322,7 +336,6 @@
         .form-group select:focus,
         .form-group textarea:focus {
             border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
         /* Alerts */
@@ -512,6 +525,32 @@
     <footer class="app-footer">
         PCService &copy; {{ date('Y') }} | Computer Repair Shop Management System
     </footer>
+
+    <script>
+        // Success messages fade out by themselves
+        document.querySelectorAll('.success-message').forEach(function (el) {
+            setTimeout(function () { el.style.transition = 'opacity .5s'; el.style.opacity = 0; setTimeout(function () { el.remove(); }, 500); }, 5000);
+        });
+
+        // Wide tables scroll sideways on small screens
+        document.querySelectorAll('main table').forEach(function (t) {
+            if (t.closest('.table-scroll')) return;
+            var w = document.createElement('div');
+            w.className = 'table-scroll';
+            t.parentNode.insertBefore(w, t);
+            w.appendChild(t);
+        });
+
+        // Ask before deleting
+        document.querySelectorAll('form').forEach(function (f) {
+            var m = f.querySelector('input[name="_method"]');
+            if (m && m.value.toUpperCase() === 'DELETE' && !f.getAttribute('onsubmit') && !f.querySelector('[onclick]')) {
+                f.addEventListener('submit', function (e) {
+                    if (!confirm('Are you sure you want to delete this?')) e.preventDefault();
+                });
+            }
+        });
+    </script>
 
     @stack('scripts')
 

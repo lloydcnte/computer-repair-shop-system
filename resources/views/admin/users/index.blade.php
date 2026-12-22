@@ -11,30 +11,6 @@
     <a href="{{ route('admin.users.create') }}" class="primary-button pc-button">+ Add Staff / Repairman</a>
 </div>
 
-<style>
-    .user-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .user-stat { display: block; padding: 18px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
-    .user-stat:hover, .user-stat.active { transform: translateY(-2px); border-color: #2563eb; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1); }
-    .user-stat .num { font-size: 30px; font-weight: 700; color: #0f172a; }
-    .user-stat .lbl { margin-top: 4px; font-size: 13px; font-weight: 600; }
-    @media (max-width: 800px) { .user-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>
-
-@php
-    $statColors = ['staff' => '#2563eb', 'repairman' => '#d97706'];
-    $statLabels = ['staff' => 'Staff', 'repairman' => 'Repairmen'];
-@endphp
-
-<div class="user-stats">
-    @foreach ($statLabels as $key => $label)
-        <a href="{{ route('admin.users.index', ['role' => $key]) }}"
-           class="user-stat {{ request('role') == $key ? 'active' : '' }}">
-            <div class="num">{{ $counts[$key] ?? 0 }}</div>
-            <div class="lbl" style="color: {{ $statColors[$key] }};">{{ $label }}</div>
-        </a>
-    @endforeach
-</div>
-
 @if ($inactive > 0)
     <p style="margin: -8px 0 20px; font-size: 13px; color: #b91c1c;">
         {{ $inactive }} deactivated {{ $inactive == 1 ? 'account' : 'accounts' }}

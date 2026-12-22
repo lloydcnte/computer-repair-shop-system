@@ -4,14 +4,14 @@
 
 <div class="page-heading" style="text-align:center;">
     <h2 style="margin:0;">Payment</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">Review the bill, then mark it as paid once the customer has paid.</p>
+    <p style="margin:6px 0 0;color:#737373;">Review the bill, then mark it as paid once the customer has paid.</p>
 </div>
 
 <div class="card form-card">
 
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:18px;margin-bottom:25px;">
+    <div style="background:#fafafa;border:1px solid #e5e5e5;border-radius:8px;padding:18px;margin-bottom:25px;">
 
-        <h3 style="margin:0 0 15px;color:#1e293b;">Billing Summary</h3>
+        <h3 style="margin:0 0 15px;color:#262626;">Billing Summary</h3>
 
         <p>
             <strong>Customer:</strong>

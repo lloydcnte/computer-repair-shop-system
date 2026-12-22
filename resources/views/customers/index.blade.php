@@ -13,7 +13,7 @@
 
     <a href="{{ route('customers.create') }}"
        class="pc-button"
-       style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:155px;height:42px;padding:0 18px;box-sizing:border-box;background:#2563eb;color:white;font-size:14px;font-weight:600;border-radius:7px;text-decoration:none;white-space:nowrap;">
+       style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:155px;height:42px;padding:0 18px;box-sizing:border-box;background:#262626;color:white;font-size:14px;font-weight:600;border-radius:7px;text-decoration:none;white-space:nowrap;">
 
         <span style="font-size:18px;line-height:1;">+</span>
         <span>Add Customer</span>
@@ -43,7 +43,7 @@
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="Name, phone number, or email..."
-                   style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;">
+                   style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 
         <button type="submit"
@@ -54,7 +54,7 @@
 
         <a href="{{ route('customers.index') }}"
            class="pc-button"
-           style="text-decoration:none;background:#6b7280;color:white;padding:10px 18px;border-radius:5px;">
+           style="text-decoration:none;background:#737373;color:white;padding:10px 18px;border-radius:5px;">
             Clear
         </a>
 
@@ -62,7 +62,7 @@
 
 </div>
 
-<p style="color:#6b7280;margin-bottom:12px;">
+<p style="color:#737373;margin-bottom:12px;">
     Showing {{ $customers->count() }} customer record(s).
 </p>
 
@@ -73,7 +73,7 @@
         <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 
             <thead>
-                <tr style="background:#e5e7eb;">
+                <tr style="background:#e5e5e5;">
                     <th style="width:7%;padding:12px;text-align:left;">ID</th>
                     <th style="width:17%;padding:12px;text-align:left;">First Name</th>
                     <th style="width:17%;padding:12px;text-align:left;">Last Name</th>
@@ -89,27 +89,27 @@
 
                     <tr>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
                             {{ $customer->id }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
                             {{ $customer->first_name }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
                             {{ $customer->last_name }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
                             {{ $customer->phone }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;overflow-wrap:anywhere;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;overflow-wrap:anywhere;">
                             {{ $customer->email ?? 'N/A' }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;white-space:nowrap;">
+                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;text-align:center;white-space:nowrap;">
 
                             <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;">
 
@@ -144,7 +144,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="6" style="padding:20px;text-align:center;color:#64748b;">
+                        <td colspan="6" style="padding:20px;text-align:center;color:#737373;">
                             No customers found.
                         </td>
                     </tr>

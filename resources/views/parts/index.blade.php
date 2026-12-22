@@ -5,7 +5,7 @@
 <div class="page-heading" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
     <div>
         <h2 style="margin:0;">Manage Parts</h2>
-        <p style="margin:6px 0 0;color:#6b7280;">Manage replacement parts used for repairs.</p>
+        <p style="margin:6px 0 0;color:#737373;">Manage replacement parts used for repairs.</p>
     </div>
 
     <a href="{{ route('parts.create') }}" class="primary-button pc-button" style="text-decoration:none;">
@@ -30,14 +30,14 @@
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="Enter part name..."
-                   style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;">
+                   style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 
         <div style="flex:1;min-width:180px;">
             <label for="status" style="display:block;margin-bottom:6px;">Repair Status</label>
             <select name="status"
                     id="status"
-                    style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+                    style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;">
                 <option value="">All Repair Statuses</option>
                 <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
                 <option value="In Progress" {{ request('status') == 'In Progress' ? 'selected' : '' }}>In Progress</option>
@@ -54,13 +54,13 @@
 
         <a href="{{ route('parts.index') }}"
            class="pc-button"
-           style="text-decoration:none;background:#6b7280;color:white;padding:10px 18px;border-radius:5px;">
+           style="text-decoration:none;background:#737373;color:white;padding:10px 18px;border-radius:5px;">
             Clear
         </a>
     </form>
 </div>
 
-<p style="color:#6b7280;margin-bottom:12px;">
+<p style="color:#737373;margin-bottom:12px;">
     Showing {{ $parts->count() }} part record(s).
 </p>
 
@@ -69,7 +69,7 @@
         <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 
             <thead>
-                <tr style="background:#e5e7eb;">
+                <tr style="background:#e5e5e5;">
                     <th style="width:5%;padding:12px;text-align:left;">ID</th>
                     <th style="width:14%;padding:12px;text-align:left;">Customer</th>
                     <th style="width:11%;padding:12px;text-align:left;">Device</th>
@@ -97,9 +97,9 @@
                         </td>
 
                         <td style="padding:12px;overflow-wrap:anywhere;">
-                            {{ $part->part_name }}@if ($part->brand) <span style="color:#64748b;">({{ $part->brand }})</span>@endif
+                            {{ $part->part_name }}@if ($part->brand) <span style="color:#737373;">({{ $part->brand }})</span>@endif
                             @if ($part->addedBy)
-                                <div style="font-size:11px;color:#64748b;">by {{ $part->addedBy->name }}</div>
+                                <div style="font-size:11px;color:#737373;">by {{ $part->addedBy->name }}</div>
                             @endif
                         </td>
 
@@ -145,7 +145,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="9" style="padding:20px;text-align:center;color:#6b7280;">
+                        <td colspan="9" style="padding:20px;text-align:center;color:#737373;">
                             No part records found.
                         </td>
                     </tr>

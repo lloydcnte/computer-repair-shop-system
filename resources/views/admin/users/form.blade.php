@@ -39,7 +39,7 @@
             {{-- disabled selects are not submitted, so send the current role for yourself --}}
             @if ($user && $user->id === Auth::id())
                 <input type="hidden" name="role" value="{{ $user->role }}">
-                <p style="color: #64748b; font-size: 12px;">You cannot change your own role.</p>
+                <p style="color: #737373; font-size: 12px;">You cannot change your own role.</p>
             @endif
             @error('role') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>

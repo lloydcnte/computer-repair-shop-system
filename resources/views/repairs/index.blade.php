@@ -45,10 +45,10 @@
                name="search"
                value="{{ request('search') }}"
                placeholder="Search customer, brand, or model..."
-               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 6px;">
+               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 6px;">
 
         <select name="status"
-                style="min-width: 150px; height: 40px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                style="min-width: 150px; height: 40px; padding: 0 10px; border: 1px solid #d4d4d4; border-radius: 6px;">
             <option value="">All Statuses</option>
             <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
             <option value="In Progress" {{ request('status') == 'In Progress' ? 'selected' : '' }}>In Progress</option>
@@ -57,7 +57,7 @@
         </select>
 
         <select name="device_type"
-                style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #d4d4d4; border-radius: 6px;">
             <option value="">All Devices</option>
             <option value="Laptop" {{ request('device_type') == 'Laptop' ? 'selected' : '' }}>Laptop</option>
             <option value="Desktop" {{ request('device_type') == 'Desktop' ? 'selected' : '' }}>Desktop</option>
@@ -73,12 +73,12 @@
 
         <a href="{{ route('repairs.index') }}"
            class="pc-button"
-           style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 15px; background: #e5e7eb; color: #374151; text-decoration: none; border-radius: 5px;">
+           style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 15px; background: #e5e5e5; color: #374151; text-decoration: none; border-radius: 5px;">
             Clear
         </a>
     </form>
 
-    <p class="showing" style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
+    <p class="showing" style="font-size: 13px; color: #737373; margin-bottom: 12px;">
         Showing {{ $repairs->count() }} repair record(s).
     </p>
 
@@ -161,7 +161,7 @@
 
                 @empty
                     <tr>
-                        <td colspan="8" style="padding: 20px; text-align: center; color: #64748b;">
+                        <td colspan="8" style="padding: 20px; text-align: center; color: #737373;">
                             No repair records found. Try changing your filters.
                         </td>
                     </tr>

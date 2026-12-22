@@ -16,7 +16,7 @@
             justify-content: center;
             align-items: center;
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            background: #f5f5f5;
         }
 
         .wrapper { width: 100%; max-width: 920px; text-align: center; }
@@ -28,7 +28,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #2563eb;
+            background: #262626;
             color: #fff;
             border-radius: 14px;
             font-size: 23px;
@@ -36,9 +36,9 @@
             letter-spacing: -1px;
         }
 
-        h1 { margin: 0; color: #0f172a; font-size: 32px; letter-spacing: -0.8px; }
-        .subtitle { margin: 10px 0 8px; color: #64748b; font-size: 15px; }
-        .prompt { margin: 0 0 36px; color: #334155; font-size: 14px; font-weight: 600; }
+        h1 { margin: 0; color: #171717; font-size: 32px; letter-spacing: -0.8px; }
+        .subtitle { margin: 10px 0 8px; color: #737373; font-size: 15px; }
+        .prompt { margin: 0 0 36px; color: #404040; font-size: 14px; font-weight: 600; }
 
         .roles {
             display: grid;
@@ -53,16 +53,16 @@
             gap: 16px;
             padding: 34px 16px;
             background: #fff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #e5e5e5;
             border-radius: 14px;
-            color: #0f172a;
+            color: #171717;
             text-decoration: none;
             transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
 
         .role-card:hover,
         .role-card:focus-visible {
-            border-color: #2563eb;
+            border-color: #262626;
             outline: none;
         }
 
@@ -72,16 +72,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #eff6ff;
+            background: #f5f5f5;
             border-radius: 50%;
-            color: #2563eb;
+            color: #262626;
         }
 
         .role-icon svg { width: 38px; height: 38px; }
         .role-name { font-size: 17px; font-weight: 700; }
-        .role-desc { margin-top: -8px; color: #64748b; font-size: 12px; }
+        .role-desc { margin-top: -8px; color: #737373; font-size: 12px; }
 
-        .footer { margin-top: 40px; color: #94a3b8; font-size: 12px; }
+        .footer { margin-top: 40px; color: #a3a3a3; font-size: 12px; }
 
         @media (max-width: 800px) { .roles { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 420px) { .roles { grid-template-columns: 1fr; } }

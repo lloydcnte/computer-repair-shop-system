@@ -4,9 +4,9 @@
 
 @push('styles')
 <style>
-    details.collapsible > summary { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.collapsible > summary { margin: 0; font-size: 17px; font-weight: 700; color: #171717; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     details.collapsible > summary::-webkit-details-marker { display: none; }
-    details.collapsible > summary::after { content: '▾'; color: #64748b; transition: transform .2s; }
+    details.collapsible > summary::after { content: '▾'; color: #737373; transition: transform .2s; }
     details.collapsible[open] > summary { margin-bottom: 14px; }
     details.collapsible[open] > summary::after { transform: rotate(180deg); }
 </style>
@@ -31,13 +31,13 @@
 
 <details class="card collapsible" style="margin-bottom: 24px;">
     <summary>Customer account verification ({{ $accountPending->count() }})</summary>
-    <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">The account is only created after you verify the customer.</p>
+    <p style="margin: 0 0 8px; font-size: 13px; color: #737373;">The account is only created after you verify the customer.</p>
 
     @forelse ($accountPending as $acc)
         @php $match = $matches[strtolower($acc->email)] ?? null; @endphp
-        <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
+        <div style="padding: 16px 0; border-top: 1px solid #f5f5f5;">
             <strong>{{ $acc->name }}</strong>
-            <span style="color:#94a3b8;">&middot; {{ $acc->username }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
+            <span style="color:#a3a3a3;">&middot; {{ $acc->username }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
 
             <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#b45309' }};">
                 @if ($match)
@@ -46,7 +46,7 @@
                     No customer record with this email yet. One will be created when you verify.
                 @endif
             </div>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+            <div style="font-size: 12px; color: #a3a3a3; margin-top: 4px;">
                 Registered {{ $acc->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}
             </div>
 
@@ -59,23 +59,23 @@
                 <form method="POST" action="{{ route('requests.accounts.reject', $acc->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
                     @csrf
                     <input type="text" name="reject_reason" maxlength="500" placeholder="Reason (optional)"
-                           style="height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
+                           style="height: 38px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
                     <button type="submit" class="logout-button" style="height: 38px;">Reject</button>
                 </form>
             </div>
         </div>
     @empty
-        <p style="color: #64748b; font-size: 14px;">No customers waiting for verification.</p>
+        <p style="color: #737373; font-size: 14px;">No customers waiting for verification.</p>
     @endforelse
 
     @if ($accountReviewed->isNotEmpty())
-        <h4 style="margin: 22px 0 8px; font-size: 13px; color: #64748b;">Recently verified / rejected</h4>
+        <h4 style="margin: 22px 0 8px; font-size: 13px; color: #737373;">Recently verified / rejected</h4>
         @foreach ($accountReviewed as $acc)
-            <div style="padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 13px;">
-                {{ $acc->name }} <span style="color:#94a3b8;">({{ $acc->username }})</span>
+            <div style="padding: 8px 0; border-top: 1px solid #f5f5f5; font-size: 13px;">
+                {{ $acc->name }} <span style="color:#a3a3a3;">({{ $acc->username }})</span>
                 &middot;
                 <span style="font-weight:700; color: {{ $acc->status === 'Approved' ? '#15803d' : '#b91c1c' }};">{{ $acc->status === 'Approved' ? 'Verified' : 'Rejected' }}</span>
-                <span style="color:#94a3b8;">by {{ $acc->reviewer?->name ?? 'Unknown' }}</span>
+                <span style="color:#a3a3a3;">by {{ $acc->reviewer?->name ?? 'Unknown' }}</span>
             </div>
         @endforeach
     @endif
@@ -85,11 +85,11 @@
     <summary>Repair requests waiting for approval ({{ $pending->count() }})</summary>
 
     @forelse ($pending as $req)
-        <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
+        <div style="padding: 16px 0; border-top: 1px solid #f5f5f5;">
             <strong>{{ $req->brand }} {{ $req->model }}</strong>
-            <span style="color:#94a3b8;">({{ $req->device_type }})</span>
-            <div style="font-size: 13px; color: #475569; margin-top: 6px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 6px;">
+            <span style="color:#a3a3a3;">({{ $req->device_type }})</span>
+            <div style="font-size: 13px; color: #525252; margin-top: 6px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
+            <div style="font-size: 12px; color: #a3a3a3; margin-top: 6px;">
                 {{ $req->customer?->first_name }} {{ $req->customer?->last_name }}
                 &middot; {{ $req->customer?->phone }}
                 &middot; {{ $req->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}
@@ -104,13 +104,13 @@
                 <form method="POST" action="{{ route('requests.reject', $req->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
                     @csrf
                     <input type="text" name="reject_reason" maxlength="500" placeholder="Reason (optional)"
-                           style="height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
+                           style="height: 38px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
                     <button type="submit" class="logout-button" style="height: 38px;">Reject</button>
                 </form>
             </div>
         </div>
     @empty
-        <p style="color: #64748b; font-size: 14px;">No pending requests.</p>
+        <p style="color: #737373; font-size: 14px;">No pending requests.</p>
     @endforelse
 </details>
 
@@ -120,23 +120,23 @@
     <summary>Rejected requests</summary>
 
     @forelse ($reviewed as $req)
-        <div style="padding: 12px 0; border-top: 1px solid #f1f5f9; font-size: 13px;">
+        <div style="padding: 12px 0; border-top: 1px solid #f5f5f5; font-size: 13px;">
             <strong>{{ $req->brand }} {{ $req->model }}</strong>
             &middot; {{ $req->customer?->first_name }} {{ $req->customer?->last_name }}
             &middot;
             <span style="font-weight:700; color: {{ $req->status === 'Approved' ? '#15803d' : '#b91c1c' }};">{{ $req->status }}</span>
-            <span style="color:#94a3b8;">
+            <span style="color:#a3a3a3;">
                 by {{ $req->reviewer?->name ?? 'Unknown' }}
                 @if ($req->reviewed_at) on {{ $req->reviewed_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }} @endif
                 @if ($req->repair_id) &middot; Repair #{{ $req->repair_id }} @endif
                 @if ($req->repair?->repairman) &middot; Repairman: {{ $req->repair->repairman->name }} @endif
             </span>
             @if ($req->reject_reason)
-                <div style="color:#64748b; margin-top: 4px;">Reason: {{ $req->reject_reason }}</div>
+                <div style="color:#737373; margin-top: 4px;">Reason: {{ $req->reject_reason }}</div>
             @endif
         </div>
     @empty
-        <p style="color: #64748b; font-size: 14px;">No rejected requests.</p>
+        <p style="color: #737373; font-size: 14px;">No rejected requests.</p>
     @endforelse
 </details>
 

@@ -1,22 +1,22 @@
 <details class="card collapsible" style="margin-bottom: 24px;">
     <summary>Approved requests ({{ $approved->count() }})</summary>
-    <p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Assign a repairman to each approved device. Once assigned, the request leaves this list.</p>
+    <p style="margin: 0 0 8px; font-size: 13px; color: #737373;">Assign a repairman to each approved device. Once assigned, the request leaves this list.</p>
 
     @forelse ($approved as $req)
         @php $assigned = $req->repair?->repairman; @endphp
-        <div style="padding: 16px 0; border-top: 1px solid #f1f5f9;">
+        <div style="padding: 16px 0; border-top: 1px solid #f5f5f5;">
             <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                 <div>
                     <strong>Repair #{{ $req->repair_id }} &middot; {{ $req->brand }} {{ $req->model }}</strong>
-                    <span style="color:#94a3b8;">({{ $req->device_type }})</span>
+                    <span style="color:#a3a3a3;">({{ $req->device_type }})</span>
                 </div>
                 <span style="height: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $assigned ? '#dcfce7' : '#fef3c7' }}; color: {{ $assigned ? '#15803d' : '#b45309' }};">
                     {{ $assigned ? 'Assigned to ' . $assigned->name : 'Needs repairman' }}
                 </span>
             </div>
 
-            <div style="font-size: 13px; color: #475569; margin-top: 6px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 6px;">
+            <div style="font-size: 13px; color: #525252; margin-top: 6px;">@if ($req->service_type)<strong>{{ $req->service_type }}</strong> &middot; @endif{{ $req->problem_description }}</div>
+            <div style="font-size: 12px; color: #a3a3a3; margin-top: 6px;">
                 {{ $req->customer?->first_name }} {{ $req->customer?->last_name }} &middot; {{ $req->customer?->phone }}
                 @if ($req->repair) &middot; Status: {{ $req->repair->status }} @endif
                 &middot; Approved by {{ $req->reviewer?->name ?? 'Unknown' }}
@@ -48,7 +48,7 @@
             @endif
         </div>
     @empty
-        <p style="color: #64748b; font-size: 14px;">No approved requests waiting for a repairman.</p>
+        <p style="color: #737373; font-size: 14px;">No approved requests waiting for a repairman.</p>
     @endforelse
 </details>
 
@@ -57,25 +57,25 @@
 <style>
     .rp-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: flex-start; }
     .rp { position: relative; width: 320px; max-width: 100%; }
-    .rp-btn { width: 100%; height: 42px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; color: #1e293b; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s; }
-    .rp-btn:hover, .rp.open .rp-btn { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
-    .rp-btn .rp-label { display: flex; align-items: center; gap: 10px; min-width: 0; color: #94a3b8; }
-    .rp-btn.has-value .rp-label { color: #1e293b; font-weight: 600; }
-    .rp-caret { color: #64748b; }
-    .rp-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 28px rgba(15, 23, 42, .14); padding: 8px; }
-    .rp-search { width: 100%; height: 36px; padding: 0 10px; margin-bottom: 6px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; outline: none; }
-    .rp-search:focus { border-color: #2563eb; }
+    .rp-btn { width: 100%; height: 42px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 13px; color: #262626; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s; }
+    .rp-btn:hover, .rp.open .rp-btn { border-color: #262626; box-shadow: 0 0 0 3px rgba(38, 38, 38, .1); }
+    .rp-btn .rp-label { display: flex; align-items: center; gap: 10px; min-width: 0; color: #a3a3a3; }
+    .rp-btn.has-value .rp-label { color: #262626; font-weight: 600; }
+    .rp-caret { color: #737373; }
+    .rp-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #d4d4d4; border-radius: 10px; box-shadow: 0 12px 28px rgba(15, 23, 42, .14); padding: 8px; }
+    .rp-search { width: 100%; height: 36px; padding: 0 10px; margin-bottom: 6px; border: 1px solid #e5e5e5; border-radius: 6px; font-size: 13px; outline: none; }
+    .rp-search:focus { border-color: #262626; }
     .rp-list { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; }
     .rp-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; }
-    .rp-item:hover, .rp-item.active { background: #eff6ff; }
-    .rp-item.selected { background: #dbeafe; }
+    .rp-item:hover, .rp-item.active { background: #f5f5f5; }
+    .rp-item.selected { background: #e5e5e5; }
     .rp-avatar { width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fef3c7; color: #b45309; font-size: 12px; font-weight: 700; }
-    .rp-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rp-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: #171717; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .rp-chip { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .rp-chip.free { background: #dcfce7; color: #15803d; }
-    .rp-chip.some { background: #dbeafe; color: #1d4ed8; }
+    .rp-chip.some { background: #e5e5e5; color: #000000; }
     .rp-chip.busy { background: #fee2e2; color: #b91c1c; }
-    .rp-empty { padding: 12px; text-align: center; color: #94a3b8; font-size: 13px; }
+    .rp-empty { padding: 12px; text-align: center; color: #a3a3a3; font-size: 13px; }
     .rp-submit { height: 42px; padding: 0 20px; }
     .rp-submit:disabled { opacity: .5; cursor: not-allowed; }
 </style>

@@ -13,9 +13,9 @@
 
     <form method="GET" action="{{ route('admin.activity') }}" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search user or description"
-               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
+               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
 
-        <select name="action" style="height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff;">
+        <select name="action" style="height: 40px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px; background: #fff;">
             <option value="">All activities</option>
             @foreach ($actions as $a)
                 <option value="{{ $a }}" {{ request('action') == $a ? 'selected' : '' }}>{{ ucfirst(str_replace('_', ' ', $a)) }}</option>
@@ -29,7 +29,7 @@
     <div style="overflow-x: auto;">
         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
-                <tr style="text-align: left; color: #64748b; border-bottom: 1px solid #e2e8f0;">
+                <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
                     <th style="padding: 10px;">Date &amp; Time</th>
                     <th style="padding: 10px;">User</th>
                     <th style="padding: 10px;">Activity</th>
@@ -42,23 +42,23 @@
                     @php
                         $danger = str_contains($log->action, 'deleted') || $log->action === 'login_failed' || str_contains($log->action, 'deactivated') || $log->action === 'request_rejected';
                     @endphp
-                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <tr style="border-bottom: 1px solid #f5f5f5;">
                         <td style="padding: 10px; white-space: nowrap;">{{ $log->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</td>
                         <td style="padding: 10px;">
                             {{ $log->user_name ?? 'Unknown' }}
-                            @if ($log->user_role)<span style="color: #94a3b8;">({{ \App\Models\User::labelFor($log->user_role) }})</span>@endif
+                            @if ($log->user_role)<span style="color: #a3a3a3;">({{ \App\Models\User::labelFor($log->user_role) }})</span>@endif
                         </td>
                         <td style="padding: 10px; white-space: nowrap;">
-                            <span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $danger ? '#fee2e2' : '#eff6ff' }}; color: {{ $danger ? '#b91c1c' : '#1d4ed8' }};">
+                            <span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $danger ? '#fee2e2' : '#f5f5f5' }}; color: {{ $danger ? '#b91c1c' : '#000000' }};">
                                 {{ ucfirst(str_replace('_', ' ', $log->action)) }}
                             </span>
                         </td>
-                        <td style="padding: 10px; color: #475569;">{{ $log->description }}</td>
-                        <td style="padding: 10px; color: #94a3b8;">{{ $log->ip_address }}</td>
+                        <td style="padding: 10px; color: #525252;">{{ $log->description }}</td>
+                        <td style="padding: 10px; color: #a3a3a3;">{{ $log->ip_address }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" style="padding: 20px; text-align: center; color: #64748b;">No activity recorded yet.</td>
+                        <td colspan="5" style="padding: 20px; text-align: center; color: #737373;">No activity recorded yet.</td>
                     </tr>
                 @endforelse
             </tbody>

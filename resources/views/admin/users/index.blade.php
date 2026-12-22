@@ -44,13 +44,13 @@
         @foreach ($tabs as $key => $label)
             <a href="{{ route('admin.users.index', array_filter(['role' => $key, 'search' => request('search')])) }}"
                style="padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
-                      {{ ! $salaryTab && $current === $key ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
+                      {{ ! $salaryTab && $current === $key ? 'background: #262626; color: #fff;' : 'background: #f5f5f5; color: #525252;' }}">
                 {{ $label }}
             </a>
         @endforeach
         <a href="{{ route('admin.users.index', ['tab' => 'salary']) }}"
            style="padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
-                  {{ $salaryTab ? 'background: #2563eb; color: #fff;' : 'background: #f1f5f9; color: #475569;' }}">
+                  {{ $salaryTab ? 'background: #262626; color: #fff;' : 'background: #f5f5f5; color: #525252;' }}">
             Salary
         </a>
     </div>
@@ -59,7 +59,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <thead>
-                    <tr style="text-align: left; color: #64748b; border-bottom: 1px solid #e2e8f0;">
+                    <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
                         <th style="padding: 10px;">Name</th>
                         <th style="padding: 10px;">Role</th>
                         <th style="padding: 10px;">Monthly Salary (&#8369;)</th>
@@ -67,7 +67,7 @@
                 </thead>
                 <tbody>
                     @forelse ($salaryUsers as $u)
-                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <tr style="border-bottom: 1px solid #f5f5f5;">
                             <td style="padding: 10px;">{{ $u->name }}</td>
                             <td style="padding: 10px;">{{ $u->roleLabel() }}</td>
                             <td style="padding: 10px;">
@@ -75,19 +75,19 @@
                                     @csrf
                                     @method('PATCH')
                                     <input type="number" name="salary" step="0.01" min="0" value="{{ $u->salary }}" placeholder="0.00"
-                                           style="width: 160px; height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px;">
+                                           style="width: 160px; height: 36px; padding: 0 10px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 14px;">
                                     <button type="submit" class="primary-button pc-button" style="height: 36px; padding: 0 16px;">Save</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="3" style="padding: 20px; text-align: center; color: #64748b;">No staff or repairmen yet.</td></tr>
+                        <tr><td colspan="3" style="padding: 20px; text-align: center; color: #737373;">No staff or repairmen yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <p style="margin-top: 18px; font-size: 15px; color: #0f172a;">
+        <p style="margin-top: 18px; font-size: 15px; color: #171717;">
             Total monthly salary (active accounts): <strong>&#8369;{{ number_format($payroll, 2) }}</strong>
         </p>
     @else
@@ -95,14 +95,14 @@
     <form method="GET" action="{{ route('admin.users.index') }}" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
         @if (request('role')) <input type="hidden" name="role" value="{{ request('role') }}"> @endif
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email"
-               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px;">
+               style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
         <button type="submit" class="primary-button pc-button" style="height: 40px; padding: 0 18px;">Search</button>
     </form>
 
     <div style="overflow-x: auto;">
         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
-                <tr style="text-align: left; color: #64748b; border-bottom: 1px solid #e2e8f0;">
+                <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
                     <th style="padding: 10px;">Name</th>
                     <th style="padding: 10px;">Username</th>
                     <th style="padding: 10px;">Role</th>
@@ -115,16 +115,16 @@
             <tbody>
                 @forelse ($users as $u)
                     @php
-                        $colors = ['admin' => '#7c3aed', 'staff' => '#2563eb', 'repairman' => '#d97706', 'customer' => '#059669'];
+                        $colors = ['admin' => '#7c3aed', 'staff' => '#262626', 'repairman' => '#d97706', 'customer' => '#059669'];
                     @endphp
-                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <tr style="border-bottom: 1px solid #f5f5f5;">
                         <td style="padding: 10px;">
                             {{ $u->name }}
-                            @if ($u->id === Auth::id()) <span style="color:#94a3b8;">(you)</span> @endif
+                            @if ($u->id === Auth::id()) <span style="color:#a3a3a3;">(you)</span> @endif
                         </td>
                         <td style="padding: 10px;">{{ $u->username }}</td>
                         <td style="padding: 10px;">
-                            <span style="padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: {{ $colors[$u->role] ?? '#475569' }}; font-weight: 700; font-size: 12px;">
+                            <span style="padding: 4px 10px; border-radius: 999px; background: #f5f5f5; color: {{ $colors[$u->role] ?? '#525252' }}; font-weight: 700; font-size: 12px;">
                                 {{ $u->roleLabel() }}
                             </span>
                         </td>
@@ -133,20 +133,20 @@
                                 {{ $u->is_active ? 'Active' : 'Deactivated' }}
                             </span>
                         </td>
-                        <td style="padding: 10px; color: #64748b; white-space: nowrap;">
+                        <td style="padding: 10px; color: #737373; white-space: nowrap;">
                             @if ($u->last_login_at)
                                 <span title="{{ $u->last_login_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}">
                                     {{ $u->last_login_at->diffForHumans() }}
                                 </span>
                             @else
-                                <span style="color: #94a3b8;">Never</span>
+                                <span style="color: #a3a3a3;">Never</span>
                             @endif
                         </td>
-                        <td style="padding: 10px; color: #64748b;">{{ $u->created_at?->format('M d, Y') }}</td>
+                        <td style="padding: 10px; color: #737373;">{{ $u->created_at?->format('M d, Y') }}</td>
                         <td style="padding: 10px; text-align: center; white-space: nowrap;">
                             <div style="display: inline-flex; gap: 8px; align-items: center;">
                                 <a href="{{ route('admin.users.edit', $u->id) }}"
-                                   style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;background:#2563eb;color:#fff;font-size:14px;border-radius:5px;text-decoration:none;">
+                                   style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;background:#262626;color:#fff;font-size:14px;border-radius:5px;text-decoration:none;">
                                     Edit
                                 </a>
 
@@ -166,7 +166,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit"
-                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:34px;padding:0 10px;background:#64748b;color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
+                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:34px;padding:0 10px;background:#737373;color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
                                             Reset Password
                                         </button>
                                     </form>
@@ -186,7 +186,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" style="padding: 20px; text-align: center; color: #64748b;">No users found.</td>
+                        <td colspan="7" style="padding: 20px; text-align: center; color: #737373;">No users found.</td>
                     </tr>
                 @endforelse
             </tbody>

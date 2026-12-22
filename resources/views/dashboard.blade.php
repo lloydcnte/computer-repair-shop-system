@@ -140,7 +140,7 @@
 
     .stat-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #e5e5e5;
         border-radius: 11px;
         padding: 22px;
         transition: transform 0.2s, box-shadow 0.2s;
@@ -148,18 +148,18 @@
     }
 
     .stat-card:hover {
-        border-color: #2563eb;
+        border-color: #262626;
     }
 
     .stat-label {
-        color: #64748b;
+        color: #737373;
         font-size: 13px;
         font-weight: 600;
     }
 
     .stat-value {
         margin-top: 13px;
-        color: #0f172a;
+        color: #171717;
         font-size: 29px;
         font-weight: bold;
         overflow-wrap: anywhere;
@@ -167,12 +167,12 @@
 
     .revenue-value {
         font-size: 23px;
-        color: #2563eb;
+        color: #262626;
     }
 
     .stat-description {
         margin-top: 8px;
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 12px;
     }
 
@@ -189,13 +189,13 @@
 
     .section-heading h2 {
         margin: 0 0 7px;
-        color: #1e293b;
+        color: #262626;
         font-size: 17px;
     }
 
     .section-heading p {
         margin: 0;
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 12px;
     }
 
@@ -213,11 +213,11 @@
         align-items: center;
         margin-bottom: 10px;
         font-size: 13px;
-        color: #475569;
+        color: #525252;
     }
 
     .status-label strong {
-        color: #1e293b;
+        color: #262626;
     }
 
     .status-dot {
@@ -233,7 +233,7 @@
     }
 
     .progress-dot {
-        background: #3b82f6;
+        background: #525252;
     }
 
     .completed-dot {
@@ -243,7 +243,7 @@
     .progress-track {
         width: 100%;
         height: 9px;
-        background: #f1f5f9;
+        background: #f5f5f5;
         border-radius: 20px;
         overflow: hidden;
     }
@@ -259,7 +259,7 @@
     }
 
     .progress-fill-blue {
-        background: #3b82f6;
+        background: #525252;
     }
 
     .completed-fill {
@@ -272,16 +272,16 @@
         gap: 12px;
         padding: 13px 10px;
         margin-bottom: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #e5e5e5;
         border-radius: 8px;
-        color: #1e293b;
+        color: #262626;
         text-decoration: none;
         transition: background 0.2s, border-color 0.2s, transform 0.2s;
     }
 
     .quick-action:hover {
-        background: #eff6ff;
-        border-color: #bfdbfe;
+        background: #f5f5f5;
+        border-color: #d4d4d4;
         transform: translateX(3px);
     }
 
@@ -293,8 +293,8 @@
         justify-content: center;
         flex-shrink: 0;
         border-radius: 8px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #f5f5f5;
+        color: #262626;
         font-size: 20px;
         font-weight: bold;
     }
@@ -306,13 +306,13 @@
     }
 
     .quick-action small {
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 11px;
     }
 
     .action-arrow {
         margin-left: auto;
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 22px;
     }
 

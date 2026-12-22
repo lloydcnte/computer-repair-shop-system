@@ -4,7 +4,7 @@
 
 <div class="page-heading" style="text-align:center;">
     <h2 style="margin:0;">Add Part Record</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">Add a replacement part to a repair record.</p>
+    <p style="margin:6px 0 0;color:#737373;">Add a replacement part to a repair record.</p>
 </div>
 
 <div class="card form-card">

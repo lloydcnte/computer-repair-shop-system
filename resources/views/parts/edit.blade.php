@@ -4,7 +4,7 @@
 
 <div class="page-heading" style="text-align:center;">
     <h2 style="margin:0;">Edit Part Record</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">Update the details of this replacement part.</p>
+    <p style="margin:6px 0 0;color:#737373;">Update the details of this replacement part.</p>
 </div>
 
 <div class="card form-card">

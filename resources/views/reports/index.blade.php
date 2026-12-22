@@ -9,7 +9,7 @@
     }
 
     .hover-card:hover {
-        border-color: #cbd5e1;
+        border-color: #d4d4d4;
     }
 
     .statistics-grid {
@@ -27,7 +27,7 @@
     .statistics-grid .card p {
         display: block;
         margin: 0;
-        color: #6b7280;
+        color: #737373;
     }
 
     .statistics-grid .card h2 {
@@ -55,7 +55,7 @@
 
 <div class="page-heading">
     <h2 style="margin:0;">Reports & Analytics</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">
+    <p style="margin:6px 0 0;color:#737373;">
         Overview of computer repair shop operations.
     </p>
 </div>
@@ -64,7 +64,7 @@
 
 <div class="statistics-grid">
 
-    <div class="card hover-card" style="border-left:5px solid #2563eb;">
+    <div class="card hover-card" style="border-left:5px solid #262626;">
         <p>Total Customers</p>
         <h2>{{ $totalCustomers }}</h2>
     </div>
@@ -101,7 +101,7 @@
     <h3 style="margin-bottom:15px;">Outstanding Balances</h3>
 
     <div class="card hover-card" style="border-left:5px solid #dc2626;width:100%;box-sizing:border-box;">
-        <p style="margin:0;color:#6b7280;">Total Unpaid Balance</p>
+        <p style="margin:0;color:#737373;">Total Unpaid Balance</p>
 
         <h2 style="margin:10px 0 0;color:#dc2626;">
             ₱{{ number_format($totalOutstanding, 2) }}
@@ -120,7 +120,7 @@
             <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 
                 <thead>
-                    <tr style="background:#e5e7eb;">
+                    <tr style="background:#e5e5e5;">
                         <th style="width:70%;padding:12px;text-align:left;">Service Name</th>
                         <th style="width:30%;padding:12px;text-align:left;">Times Used</th>
                     </tr>
@@ -139,7 +139,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="2" style="padding:20px;text-align:center;color:#6b7280;">
+                            <td colspan="2" style="padding:20px;text-align:center;color:#737373;">
                                 No service records found.
                             </td>
                         </tr>
@@ -163,7 +163,7 @@
             <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 
                 <thead>
-                    <tr style="background:#e5e7eb;">
+                    <tr style="background:#e5e5e5;">
                         <th style="width:8%;padding:12px;text-align:left;">ID</th>
                         <th style="width:25%;padding:12px;text-align:left;">Customer</th>
                         <th style="width:22%;padding:12px;text-align:left;">Device</th>
@@ -199,7 +199,7 @@
                                         Completed
                                     </span>
                                 @elseif($repair->status == 'In Progress')
-                                    <span style="background:#dbeafe;color:#1e40af;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
+                                    <span style="background:#e5e5e5;color:#262626;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
                                         In Progress
                                     </span>
                                 @elseif($repair->status == 'Cancelled')
@@ -216,7 +216,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="padding:20px;text-align:center;color:#6b7280;">
+                            <td colspan="5" style="padding:20px;text-align:center;color:#737373;">
                                 No repair records found.
                             </td>
                         </tr>

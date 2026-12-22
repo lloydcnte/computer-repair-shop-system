@@ -7,7 +7,7 @@
             <div style="display:flex;gap:14px;align-items:flex-start;">
                 <span class="job-rank">{{ $rank }}</span>
             <div>
-                <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#94a3b8;font-weight:400;">({{ $repair->device_type }})</span></h3>
+                <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#a3a3a3;font-weight:400;">({{ $repair->device_type }})</span></h3>
                 <p class="job-meta">
                     Customer: {{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}
                     &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}
@@ -39,7 +39,7 @@
             <h4>Materials used</h4>
 
             @if ($repair->status === 'Completed' && $repair->parts->isEmpty())
-                <p style="margin:0;font-size:12px;color:#94a3b8;">No materials were used.</p>
+                <p style="margin:0;font-size:12px;color:#a3a3a3;">No materials were used.</p>
             @endif
 
             @if ($repair->parts->isNotEmpty())
@@ -125,7 +125,7 @@
                 <button type="submit">+ Add Service Fee</button>
             </form>
             @elseif ($repair->status !== 'Completed')
-                <p style="margin:0;font-size:12px;color:#94a3b8;">You can add the service fee once this repair is marked Completed.</p>
+                <p style="margin:0;font-size:12px;color:#a3a3a3;">You can add the service fee once this repair is marked Completed.</p>
             @endif
         </div>
 </div>

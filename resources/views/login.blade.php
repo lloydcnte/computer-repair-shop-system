@@ -18,7 +18,7 @@
             justify-content: center;
             align-items: center;
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            background: #f5f5f5;
         }
 
         .login-container {
@@ -26,7 +26,7 @@
             max-width: 420px;
             padding: 42px 38px;
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #e5e5e5;
             border-radius: 14px;
             box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
             animation: fadeUp 0.5s ease;
@@ -44,7 +44,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #2563eb;
+            background: #262626;
             color: #ffffff;
             border-radius: 12px;
             font-size: 21px;
@@ -54,7 +54,7 @@
 
         .brand h1 {
             margin: 0;
-            color: #0f172a;
+            color: #171717;
             font-size: 27px;
             font-weight: 700;
             letter-spacing: -0.7px;
@@ -62,7 +62,7 @@
 
         .brand p {
             margin: 8px 0 0;
-            color: #64748b;
+            color: #737373;
             font-size: 13px;
         }
 
@@ -74,22 +74,22 @@
             display: inline-block;
             margin-bottom: 12px;
             padding: 4px 10px;
-            background: #eff6ff;
+            background: #f5f5f5;
             border-radius: 999px;
-            color: #1d4ed8;
+            color: #000000;
             font-size: 12px;
             font-weight: 600;
         }
 
         .welcome h2 {
             margin: 0 0 7px;
-            color: #1e293b;
+            color: #262626;
             font-size: 19px;
         }
 
         .welcome p {
             margin: 0;
-            color: #64748b;
+            color: #737373;
             font-size: 13px;
         }
 
@@ -112,7 +112,7 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: #334155;
+            color: #404040;
             font-size: 13px;
             font-weight: 600;
         }
@@ -121,22 +121,22 @@
             width: 100%;
             height: 46px;
             padding: 0 13px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #d4d4d4;
             border-radius: 8px;
             outline: none;
             background: #ffffff;
-            color: #1e293b;
+            color: #262626;
             font-size: 14px;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input::placeholder {
-            color: #94a3b8;
+            color: #a3a3a3;
         }
 
         input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            border-color: #262626;
+            box-shadow: 0 0 0 3px rgba(38, 38, 38, 0.12);
         }
 
         input.is-invalid {
@@ -148,7 +148,7 @@
             align-items: center;
             gap: 7px;
             margin-top: 10px;
-            color: #64748b;
+            color: #737373;
             font-size: 12px;
             cursor: pointer;
             width: fit-content;
@@ -158,7 +158,7 @@
             width: 14px;
             height: 14px;
             margin: 0;
-            accent-color: #2563eb;
+            accent-color: #262626;
             cursor: pointer;
         }
 
@@ -168,7 +168,7 @@
             margin-top: 5px;
             border: none;
             border-radius: 8px;
-            background: #2563eb;
+            background: #262626;
             color: #ffffff;
             font-size: 14px;
             font-weight: 600;
@@ -177,9 +177,9 @@
         }
 
         button:hover {
-            background: #1d4ed8;
+            background: #000000;
             transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 5px 12px rgba(38, 38, 38, 0.2);
         }
 
         button:active {
@@ -189,12 +189,12 @@
         .switch-link {
             margin: 20px 0 0;
             text-align: center;
-            color: #64748b;
+            color: #737373;
             font-size: 13px;
         }
 
         .switch-link a {
-            color: #2563eb;
+            color: #262626;
             font-weight: 600;
             text-decoration: none;
         }
@@ -202,9 +202,9 @@
         .footer {
             margin-top: 28px;
             padding-top: 18px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #e5e5e5;
             text-align: center;
-            color: #94a3b8;
+            color: #a3a3a3;
             font-size: 12px;
         }
 
@@ -308,7 +308,7 @@
         @endif
 
         <div class="footer">
-            <a href="{{ url('/') }}" style="color:#64748b;text-decoration:none;">&larr; Back to home</a><br><br>
+            <a href="{{ url('/') }}" style="color:#737373;text-decoration:none;">&larr; Back to home</a><br><br>
             PCService &copy; {{ date('Y') }} | Authorized Staff Only
         </div>
 

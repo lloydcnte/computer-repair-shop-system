@@ -4,7 +4,7 @@
 
 <div class="page-heading">
     <h2 style="margin:0;">Billing & Payments</h2>
-    <p style="margin:6px 0 0;color:#6b7280;">
+    <p style="margin:6px 0 0;color:#737373;">
         Monitor repair costs, payments, and outstanding balances.
     </p>
 </div>
@@ -31,7 +31,7 @@
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="Enter customer name or device..."
-                   style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;">
+                   style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 
         <div style="flex:1;min-width:180px;">
@@ -41,7 +41,7 @@
 
             <select name="status"
                     id="status"
-                    style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+                    style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;">
 
                 <option value="">All Payment Statuses</option>
                 <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending payment</option>
@@ -59,7 +59,7 @@
 
         <a href="{{ route('billings.index') }}"
            class="pc-button"
-           style="text-decoration:none;background:#6b7280;color:white;padding:10px 18px;border-radius:5px;">
+           style="text-decoration:none;background:#737373;color:white;padding:10px 18px;border-radius:5px;">
             Clear
         </a>
 
@@ -67,7 +67,7 @@
 
 </div>
 
-<p style="color:#6b7280;margin-bottom:12px;">
+<p style="color:#737373;margin-bottom:12px;">
     Showing {{ $repairs->count() }} billing record(s).
 </p>
 
@@ -77,7 +77,7 @@
         <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 
             <thead>
-                <tr style="background:#e5e7eb;">
+                <tr style="background:#e5e5e5;">
                     <th style="width:8%;padding:12px;text-align:left;">Repair ID</th>
                     <th style="width:15%;padding:12px;text-align:left;">Customer</th>
                     <th style="width:11%;padding:12px;text-align:left;">Device</th>
@@ -155,7 +155,7 @@
                         <td style="padding:12px;">
 
                             @if ($status == 'Paid')
-                                <span style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;border-radius:5px;background:#f1f5f9;color:#94a3b8;font-size:14px;cursor:not-allowed;">
+                                <span style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;border-radius:5px;background:#f5f5f5;color:#a3a3a3;font-size:14px;cursor:not-allowed;">
                                     Recorded
                                 </span>
                             @elseif ($total > 0)
@@ -165,7 +165,7 @@
                                     Record Payment
                                 </a>
                             @else
-                                <span style="color:#94a3b8;font-size:13px;">Waiting for total</span>
+                                <span style="color:#a3a3a3;font-size:13px;">Waiting for total</span>
                             @endif
 
                         </td>
@@ -175,7 +175,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="8" style="padding:20px;text-align:center;color:#6b7280;">
+                        <td colspan="8" style="padding:20px;text-align:center;color:#737373;">
                             No billing records found.
                         </td>
                     </tr>

@@ -39,7 +39,7 @@
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="Enter service name..."
-                   style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;">
+                   style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 
         <div style="flex:1;min-width:180px;">
@@ -47,7 +47,7 @@
 
             <select name="status"
                     id="status"
-                    style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+                    style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;">
 
                 <option value="">All Repair Statuses</option>
                 <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
@@ -66,7 +66,7 @@
 
         <a href="{{ route('services.index') }}"
            class="pc-button"
-           style="text-decoration:none;background:#6b7280;color:white;padding:10px 18px;border-radius:5px;">
+           style="text-decoration:none;background:#737373;color:white;padding:10px 18px;border-radius:5px;">
             Clear
         </a>
 
@@ -74,7 +74,7 @@
 
 </div>
 
-<p style="color:#6b7280;margin-bottom:12px;">
+<p style="color:#737373;margin-bottom:12px;">
     Showing {{ $services->count() }} service record(s).
 </p>
 
@@ -117,7 +117,7 @@
                         <td style="overflow-wrap:anywhere;">
                             {{ $service->service_name }}
                             @if ($service->addedBy)
-                                <div style="font-size:11px;color:#64748b;">by {{ $service->addedBy->name }}</div>
+                                <div style="font-size:11px;color:#737373;">by {{ $service->addedBy->name }}</div>
                             @endif
                         </td>
 
@@ -168,7 +168,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="8" style="padding:20px;text-align:center;color:#64748b;">
+                        <td colspan="8" style="padding:20px;text-align:center;color:#737373;">
                             No service records found.
                         </td>
                     </tr>

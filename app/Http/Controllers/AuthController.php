@@ -94,11 +94,6 @@ class AuthController extends Controller
                 'unique:users,username',
                 Rule::unique('account_requests', 'username')->where('status', 'Pending'),
             ],
-            'email' => [
-                'required', 'email', 'max:255',
-                'unique:users,email',
-                Rule::unique('account_requests', 'email')->where('status', 'Pending'),
-            ],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -110,11 +105,11 @@ class AuthController extends Controller
             'last_name' => $data['last_name'],
             'phone' => $data['phone'],
             'username' => $data['username'],
-            'email' => $data['email'],
+            'email' => $data['username'] . '@pcservice.local',
             'password' => Hash::make($data['password']),
         ]);
 
-        ActivityLog::record('account_requested', "Registration request from {$fullName} ({$data['email']})", null);
+        ActivityLog::record('account_requested', "Registration request from {$fullName} ({$data['username']})", null);
 
         return redirect()->route('login')
             ->with('status', 'Registration sent! The shop staff will verify you first. You can log in once you are approved.');

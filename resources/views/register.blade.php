@@ -271,13 +271,6 @@
             </div>
 
             <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email address"
-                    value="{{ old('email') }}" class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
-                    autocomplete="email" required>
-            </div>
-
-            <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="At least 8 characters"
                     class="{{ $errors->has('password') ? 'is-invalid' : '' }}"

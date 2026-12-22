@@ -15,7 +15,7 @@ class AuthController extends Controller
     // Display login page
     public function showLogin(Request $request)
     {
-        $roles = ['admin' => 'Admin', 'staff' => 'Staff', 'repairman' => 'Repairman', 'customer' => 'Customer'];
+        $roles = ['admin' => 'Manager', 'staff' => 'Staff', 'repairman' => 'Repairman', 'customer' => 'Customer'];
         $role = $roles[$request->query('role')] ?? null;
 
         return view('login', compact('role'));

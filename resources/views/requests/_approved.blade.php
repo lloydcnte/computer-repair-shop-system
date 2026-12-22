@@ -24,7 +24,7 @@
             </div>
 
             @if ($repairmen->isEmpty())
-                <p style="margin: 12px 0 0; font-size: 13px; color: #b45309;">No repairman available. Ask the admin to create a repairman account.</p>
+                <p style="margin: 12px 0 0; font-size: 13px; color: #b45309;">No repairman available. Ask the manager to create a repairman account.</p>
             @else
                 <form method="POST" action="{{ route('requests.assign', $req->id) }}" class="rp-form">
                     @csrf

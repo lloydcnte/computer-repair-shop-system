@@ -46,7 +46,7 @@
                         <td style="padding: 10px; white-space: nowrap;">{{ $log->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</td>
                         <td style="padding: 10px;">
                             {{ $log->user_name ?? 'Unknown' }}
-                            @if ($log->user_role)<span style="color: #94a3b8;">({{ ucfirst($log->user_role) }})</span>@endif
+                            @if ($log->user_role)<span style="color: #94a3b8;">({{ \App\Models\User::labelFor($log->user_role) }})</span>@endif
                         </td>
                         <td style="padding: 10px; white-space: nowrap;">
                             <span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $danger ? '#fee2e2' : '#eff6ff' }}; color: {{ $danger ? '#b91c1c' : '#1d4ed8' }};">

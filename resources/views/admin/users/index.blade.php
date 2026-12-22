@@ -69,7 +69,7 @@
                     @forelse ($salaryUsers as $u)
                         <tr style="border-bottom: 1px solid #f1f5f9;">
                             <td style="padding: 10px;">{{ $u->name }}</td>
-                            <td style="padding: 10px;">{{ ucfirst($u->role) }}</td>
+                            <td style="padding: 10px;">{{ $u->roleLabel() }}</td>
                             <td style="padding: 10px;">
                                 <form method="POST" action="{{ route('admin.users.salary', $u->id) }}" style="display: flex; gap: 8px; margin: 0;">
                                     @csrf
@@ -125,7 +125,7 @@
                         <td style="padding: 10px;">{{ $u->email }}</td>
                         <td style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: {{ $colors[$u->role] ?? '#475569' }}; font-weight: 700; font-size: 12px;">
-                                {{ ucfirst($u->role) }}
+                                {{ $u->roleLabel() }}
                             </span>
                         </td>
                         <td style="padding: 10px;">

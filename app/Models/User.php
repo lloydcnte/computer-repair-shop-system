@@ -17,6 +17,17 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    // The admin role is shown as "Manager" everywhere in the interface
+    public static function labelFor(?string $role): string
+    {
+        return $role === 'admin' ? 'Manager' : ucfirst((string) $role);
+    }
+
+    public function roleLabel(): string
+    {
+        return static::labelFor($this->role);
+    }
+
     // Active repairmen, for assigning repairs
     public static function repairmen()
     {

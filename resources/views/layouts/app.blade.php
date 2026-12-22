@@ -416,7 +416,7 @@
                 </summary>
                 <div class="user-dropdown">
                     <div class="user-dropdown-name">{{ Auth::user()->name }}</div>
-                    <div class="user-dropdown-role">{{ ucfirst(Auth::user()->role) }}</div>
+                    <div class="user-dropdown-role">{{ Auth::user()->roleLabel() }}</div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="logout-button">Logout</button>

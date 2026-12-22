@@ -64,32 +64,32 @@
 
 <div class="statistics-grid">
 
-    <div class="card hover-card" style="border-left:5px solid #262626;">
+    <div class="card hover-card">
         <p>Total Customers</p>
         <h2>{{ $totalCustomers }}</h2>
     </div>
 
-    <div class="card hover-card" style="border-left:5px solid #16a34a;">
+    <div class="card hover-card">
         <p>Total Repairs</p>
         <h2>{{ $totalRepairs }}</h2>
     </div>
 
-    <div class="card hover-card" style="border-left:5px solid #f97316;">
+    <div class="card hover-card">
         <p>Total Revenue</p>
         <h2>₱{{ number_format($totalRevenue, 2) }}</h2>
     </div>
 
-    <div class="card hover-card" style="border-left:5px solid #eab308;">
+    <div class="card hover-card">
         <p>Pending Repairs</p>
         <h2>{{ $pendingRepairs }}</h2>
     </div>
 
-    <div class="card hover-card" style="border-left:5px solid #8b5cf6;">
+    <div class="card hover-card">
         <p>In Progress</p>
         <h2>{{ $inProgressRepairs }}</h2>
     </div>
 
-    <div class="card hover-card" style="border-left:5px solid #06b6d4;">
+    <div class="card hover-card">
         <p>Completed Repairs</p>
         <h2>{{ $completedRepairs }}</h2>
     </div>
@@ -100,7 +100,7 @@
 
     <h3 style="margin-bottom:15px;">Outstanding Balances</h3>
 
-    <div class="card hover-card" style="border-left:5px solid #dc2626;width:100%;box-sizing:border-box;">
+    <div class="card hover-card" style="width:100%;box-sizing:border-box;">
         <p style="margin:0;color:#737373;">Total Unpaid Balance</p>
 
         <h2 style="margin:10px 0 0;color:#dc2626;">

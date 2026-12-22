@@ -229,7 +229,6 @@
 
         <div class="welcome">
             <h2>Create Account</h2>
-            <p>Create a customer account. The shop staff will verify it before you can log in.</p>
         </div>
 
         @if ($errors->any())

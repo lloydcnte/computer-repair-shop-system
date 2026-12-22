@@ -25,7 +25,7 @@
     @if (session('temp_password'))
         @php $tp = session('temp_password'); @endphp
         <div style="padding: 16px; margin-bottom: 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #78350f;">
-            Temporary password for <strong>{{ $tp['name'] }}</strong> ({{ $tp['email'] }}):<br>
+            Temporary password for <strong>{{ $tp['name'] }}</strong> (username: <strong>{{ $tp['username'] }}</strong>):<br>
             <code style="display: inline-block; margin: 8px 0; padding: 6px 12px; background: #fff; border: 1px solid #fde68a; border-radius: 6px; font-size: 16px; letter-spacing: 1px; user-select: all;">{{ $tp['password'] }}</code><br>
             Copy it now and give it to the user. It will not be shown again.
         </div>
@@ -104,7 +104,7 @@
             <thead>
                 <tr style="text-align: left; color: #64748b; border-bottom: 1px solid #e2e8f0;">
                     <th style="padding: 10px;">Name</th>
-                    <th style="padding: 10px;">Email</th>
+                    <th style="padding: 10px;">Username</th>
                     <th style="padding: 10px;">Role</th>
                     <th style="padding: 10px;">Status</th>
                     <th style="padding: 10px;">Last Login</th>
@@ -122,7 +122,7 @@
                             {{ $u->name }}
                             @if ($u->id === Auth::id()) <span style="color:#94a3b8;">(you)</span> @endif
                         </td>
-                        <td style="padding: 10px;">{{ $u->email }}</td>
+                        <td style="padding: 10px;">{{ $u->username }}</td>
                         <td style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: {{ $colors[$u->role] ?? '#475569' }}; font-weight: 700; font-size: 12px;">
                                 {{ $u->roleLabel() }}

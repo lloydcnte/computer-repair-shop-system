@@ -29,7 +29,7 @@ class UserController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('username', 'like', "%{$search}%");
             });
         }
 
@@ -69,14 +69,16 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge(['username' => strtolower(trim((string) $request->input('username')))]);
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
+            'username' => ['required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9_.-]+$/', 'unique:users,username'],
             'role' => ['required', Rule::in(self::CREATABLE)],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $user = new User(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
+        $user = new User(['name' => $data['name'], 'username' => $data['username'], 'email' => $data['username'] . '@pcservice.local', 'password' => $data['password']]);
         $user->forceFill(['role' => $data['role']])->save();
 
         ActivityLog::record('user_created', "Created {$user->role} account for {$user->name} ({$user->email})");
@@ -91,9 +93,11 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        $request->merge(['username' => strtolower(trim((string) $request->input('username')))]);
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'username' => ['required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user->id)],
             'role' => ['required', Rule::in(self::ROLES)],
             'password' => 'nullable|string|min:8|confirmed',
         ]);
@@ -104,7 +108,7 @@ class UserController extends Controller
         }
 
         $user->name = $data['name'];
-        $user->email = $data['email'];
+        $user->username = $data['username'];
 
         if (! empty($data['password'])) {
             $user->password = $data['password'];
@@ -171,6 +175,6 @@ class UserController extends Controller
 
         ActivityLog::record('password_reset', "Reset password of {$user->name} ({$user->email})");
 
-        return back()->with('temp_password', ['name' => $user->name, 'email' => $user->email, 'password' => $temporary]);
+        return back()->with('temp_password', ['name' => $user->name, 'username' => $user->username, 'password' => $temporary]);
     }
 }

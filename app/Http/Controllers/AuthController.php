@@ -25,9 +25,11 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'username' => 'required|string',
             'password' => 'required',
         ]);
+
+        $credentials['username'] = strtolower(trim($credentials['username']));
 
         if (Auth::attempt($credentials + ['is_active' => true])) {
             $request->session()->regenerate();
@@ -39,19 +41,19 @@ class AuthController extends Controller
             return redirect($request->user()->homePath());
         }
 
-        ActivityLog::record('login_failed', 'Failed login attempt for ' . $credentials['email'], null);
+        ActivityLog::record('login_failed', 'Failed login attempt for ' . $credentials['username'], null);
 
         // Correct password but the account was deactivated by the admin
-        $user = User::where('email', $credentials['email'])->first();
+        $user = User::where('username', $credentials['username'])->first();
 
         if ($user && ! $user->is_active && Hash::check($credentials['password'], $user->password)) {
             return back()
-                ->withErrors(['email' => 'Your account has been deactivated. Please contact the admin.'])
-                ->withInput($request->only('email'));
+                ->withErrors(['username' => 'Your account has been deactivated. Please contact the admin.'])
+                ->withInput($request->only('username'));
         }
 
         // Registered but not verified by the staff yet (or rejected)
-        $pending = AccountRequest::where('email', $credentials['email'])->latest('id')->first();
+        $pending = AccountRequest::where('username', $credentials['username'])->latest('id')->first();
 
         if ($pending && ! $user && Hash::check($credentials['password'], $pending->password)) {
             $message = match ($pending->status) {
@@ -61,15 +63,15 @@ class AuthController extends Controller
             };
 
             if ($message) {
-                return back()->withErrors(['email' => $message])->withInput($request->only('email'));
+                return back()->withErrors(['username' => $message])->withInput($request->only('username'));
             }
         }
 
         return back()
             ->withErrors([
-                'email' => 'The email address or password you entered is incorrect.',
+                'username' => 'The username or password you entered is incorrect.',
             ])
-            ->withInput($request->only('email'));
+            ->withInput($request->only('username'));
     }
 
     // Display registration page
@@ -81,10 +83,17 @@ class AuthController extends Controller
     // Process registration: only sends a request. Staff verify it before the account exists.
     public function register(Request $request)
     {
+        $request->merge(['username' => strtolower(trim((string) $request->input('username')))]);
+
         $data = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
+            'username' => [
+                'required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9_.-]+$/',
+                'unique:users,username',
+                Rule::unique('account_requests', 'username')->where('status', 'Pending'),
+            ],
             'email' => [
                 'required', 'email', 'max:255',
                 'unique:users,email',
@@ -100,6 +109,7 @@ class AuthController extends Controller
             'first_name' => $data['first_name'],
             'last_name' => $data['last_name'],
             'phone' => $data['phone'],
+            'username' => $data['username'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);

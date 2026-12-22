@@ -12,6 +12,7 @@ class AccountRequest extends Model
         'first_name',
         'last_name',
         'phone',
+        'username',
         'email',
         'password',
         'status',

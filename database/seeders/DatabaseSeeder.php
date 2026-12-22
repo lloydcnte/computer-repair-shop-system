@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
         foreach ($accounts as [$name, $email, $role]) {
             $user = User::firstOrNew(['email' => $email]);
             $user->name = $name;
+            $user->username = explode('@', $email)[0];
             $user->password = 'password';
             $user->forceFill(['role' => $role])->save();
         }

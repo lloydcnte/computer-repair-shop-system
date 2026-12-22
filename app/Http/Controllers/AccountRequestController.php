@@ -24,9 +24,14 @@ class AccountRequestController extends Controller
             return back()->with('error', 'An account with this email already exists.');
         }
 
+        if (User::where('username', $accountRequest->username)->exists()) {
+            return back()->with('error', 'This username is already taken.');
+        }
+
         DB::transaction(function () use ($accountRequest, $request) {
             $user = new User([
                 'name' => $accountRequest->name,
+                'username' => $accountRequest->username,
                 'email' => $accountRequest->email,
             ]);
             // password was hashed at sign-up; keep it as is

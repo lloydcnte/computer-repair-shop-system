@@ -263,15 +263,15 @@
             @csrf
 
             <div class="form-group">
-                <label for="email">Email Address</label>
+                <label for="username">Username</label>
 
                 <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    value="{{ old('email') }}"
-                    class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    value="{{ old('username') }}"
+                    class="{{ $errors->has('username') ? 'is-invalid' : '' }}"
                     autocomplete="username"
                     required
                     autofocus

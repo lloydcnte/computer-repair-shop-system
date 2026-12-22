@@ -24,9 +24,9 @@
         </div>
 
         <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" name="email" value="{{ old('email', $user->email ?? '') }}" required>
-            @error('email') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
+            <label>Username</label>
+            <input type="text" name="username" value="{{ old('username', $user->username ?? '') }}" required>
+            @error('username') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 
         <div class="form-group">

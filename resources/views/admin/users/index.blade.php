@@ -2,6 +2,26 @@
 
 @section('title', 'User Management')
 
+@push('styles')
+<style>
+    @media (max-width: 700px) {
+        .table-scroll > table.stack { min-width: 0; }
+        table.stack thead { display: none; }
+        table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+        table.stack tr { margin-bottom: 12px; padding: 6px 12px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
+        table.stack td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0 !important; border-bottom: 1px solid #f5f5f5; text-align: right !important; white-space: normal !important; }
+        table.stack td:last-child { border-bottom: none; }
+        table.stack td::before { content: attr(data-label); flex-shrink: 0; color: #737373; font-size: 12px; text-align: left; }
+        table.stack td[colspan] { display: block; text-align: center !important; }
+        table.stack td[colspan]::before { content: none; }
+        table.stack td.actions-cell { display: block; text-align: left !important; }
+        table.stack td.actions-cell::before { display: block; margin-bottom: 8px; }
+        table.stack td.actions-cell > div { display: flex !important; flex-wrap: wrap; gap: 8px; }
+        table.stack td form input[type=number] { width: 120px !important; }
+    }
+</style>
+@endpush
+
 @section('content')
 
 <div class="page-heading" style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;">
@@ -57,7 +77,7 @@
 
     @if ($salaryTab)
         <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <table class="stack" style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <thead>
                     <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
                         <th style="padding: 10px;">Name</th>
@@ -68,9 +88,9 @@
                 <tbody>
                     @forelse ($salaryUsers as $u)
                         <tr style="border-bottom: 1px solid #f5f5f5;">
-                            <td style="padding: 10px;">{{ $u->name }}</td>
-                            <td style="padding: 10px;">{{ $u->roleLabel() }}</td>
-                            <td style="padding: 10px;">
+                            <td data-label="Name" style="padding: 10px;">{{ $u->name }}</td>
+                            <td data-label="Role" style="padding: 10px;">{{ $u->roleLabel() }}</td>
+                            <td data-label="Monthly Salary" style="padding: 10px;">
                                 <form method="POST" action="{{ route('admin.users.salary', $u->id) }}" style="display: flex; gap: 8px; margin: 0;">
                                     @csrf
                                     @method('PATCH')
@@ -94,13 +114,13 @@
 
     <form method="GET" action="{{ route('admin.users.index') }}" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
         @if (request('role')) <input type="hidden" name="role" value="{{ request('role') }}"> @endif
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email"
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or username"
                style="flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
         <button type="submit" class="primary-button pc-button" style="height: 40px; padding: 0 18px;">Search</button>
     </form>
 
     <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <table class="stack" style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
                 <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
                     <th style="padding: 10px;">Name</th>
@@ -118,22 +138,22 @@
                         $colors = ['admin' => '#7c3aed', 'staff' => '#262626', 'repairman' => '#d97706', 'customer' => '#059669'];
                     @endphp
                     <tr style="border-bottom: 1px solid #f5f5f5;">
-                        <td style="padding: 10px;">
+                        <td data-label="Name" style="padding: 10px;">
                             {{ $u->name }}
                             @if ($u->id === Auth::id()) <span style="color:#a3a3a3;">(you)</span> @endif
                         </td>
-                        <td style="padding: 10px;">{{ $u->username }}</td>
-                        <td style="padding: 10px;">
+                        <td data-label="Username" style="padding: 10px;">{{ $u->username }}</td>
+                        <td data-label="Role" style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; background: #f5f5f5; color: {{ $colors[$u->role] ?? '#525252' }}; font-weight: 700; font-size: 12px;">
                                 {{ $u->roleLabel() }}
                             </span>
                         </td>
-                        <td style="padding: 10px;">
+                        <td data-label="Status" style="padding: 10px;">
                             <span style="padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; background: {{ $u->is_active ? '#dcfce7' : '#fee2e2' }}; color: {{ $u->is_active ? '#15803d' : '#b91c1c' }};">
                                 {{ $u->is_active ? 'Active' : 'Deactivated' }}
                             </span>
                         </td>
-                        <td style="padding: 10px; color: #737373; white-space: nowrap;">
+                        <td data-label="Last Login" style="padding: 10px; color: #737373; white-space: nowrap;">
                             @if ($u->last_login_at)
                                 <span title="{{ $u->last_login_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}">
                                     {{ $u->last_login_at->diffForHumans() }}
@@ -142,8 +162,8 @@
                                 <span style="color: #a3a3a3;">Never</span>
                             @endif
                         </td>
-                        <td style="padding: 10px; color: #737373;">{{ $u->created_at?->format('M d, Y') }}</td>
-                        <td style="padding: 10px; text-align: center; white-space: nowrap;">
+                        <td data-label="Created" style="padding: 10px; color: #737373;">{{ $u->created_at?->format('M d, Y') }}</td>
+                        <td data-label="Actions" class="actions-cell" style="padding: 10px; text-align: center; white-space: nowrap;">
                             <div style="display: inline-flex; gap: 8px; align-items: center;">
                                 <a href="{{ route('admin.users.edit', $u->id) }}"
                                    style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;background:#262626;color:#fff;font-size:14px;border-radius:5px;text-decoration:none;">

@@ -14,9 +14,8 @@ class RepairController extends Controller
     {
         $query = Repair::with('customer');
 
-        // Archived repairs are kept out of the main list
-        $showArchived = $request->boolean('archived');
-        $showArchived ? $query->whereNotNull('archived_at') : $query->whereNull('archived_at');
+        // Archived repairs are kept out of the main list (see the Archive page)
+        $query->whereNull('archived_at');
 
         // Filter by repair status
         if ($request->filled('status')) {
@@ -44,7 +43,15 @@ class RepairController extends Controller
 
         $repairs = $query->latest()->get();
 
-        return view('repairs.index', compact('repairs', 'showArchived'));
+        return view('repairs.index', compact('repairs'));
+    }
+
+    // The Archive page: all archived repairs
+    public function archived()
+    {
+        $repairs = Repair::with('customer')->whereNotNull('archived_at')->latest('archived_at')->get();
+
+        return view('repairs.archive', compact('repairs'));
     }
 
     public function create()

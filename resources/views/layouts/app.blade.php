@@ -521,6 +521,11 @@
                 Reports
             </a>
 
+            <a href="{{ route('repairs.archived') }}"
+               class="nav-link {{ request()->routeIs('repairs.archived') ? 'active' : '' }}">
+                Archive
+            </a>
+
             <a href="{{ route('history.index') }}"
                class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}">
                 Repair History

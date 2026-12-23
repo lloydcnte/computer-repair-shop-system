@@ -21,17 +21,12 @@
         <p>Manage customer repair records and track their progress.</p>
     </div>
 
-    <div style="display: flex; gap: 10px; align-items: center;">
-    <a href="{{ route('repairs.index', $showArchived ? [] : ['archived' => 1]) }}" class="secondary-button" style="height: 42px; display: inline-flex; align-items: center; box-sizing: border-box;">
-        {{ $showArchived ? 'Back to active' : 'View archived' }}
-    </a>
     <a href="{{ route('repairs.create') }}"
        class="primary-button pc-button"
        style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 145px; height: 42px; padding: 0 18px;">
         <span style="font-size: 18px;">+</span>
         <span>Add Repair</span>
     </a>
-    </div>
 </div>
 
 <div class="card repairs-page">
@@ -76,9 +71,7 @@
             Filter
         </button>
 
-        @if ($showArchived) <input type="hidden" name="archived" value="1"> @endif
-
-        <a href="{{ route('repairs.index', $showArchived ? ['archived' => 1] : []) }}"
+        <a href="{{ route('repairs.index') }}"
            class="pc-button"
            style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 15px; background: #e5e5e5; color: #374151; text-decoration: none; border-radius: 5px;">
             Clear
@@ -147,12 +140,12 @@
                                     Edit
                                 </a>
 
-                                @if ($repair->archived_at || $repair->status === 'Completed')
+                                @if ($repair->status === 'Completed')
                                     <form action="{{ route('repairs.archive', $repair->id) }}" method="POST" style="margin: 0;">
                                         @csrf
                                         <button type="submit" class="pc-button"
                                                 style="display: inline-flex; align-items: center; justify-content: center; min-width: 80px; height: 34px; padding: 0 10px; box-sizing: border-box; background: #737373; color: white; border: none; border-radius: 5px; font-size: 14px; cursor: pointer;">
-                                            {{ $repair->archived_at ? 'Restore' : 'Archive' }}
+                                            Archive
                                         </button>
                                     </form>
                                 @endif

@@ -304,6 +304,13 @@
             border-bottom: none;
         }
 
+        /* Staff list pages share one size */
+        .list-page input[type=text], .list-page select { font-size: 15px; height: 44px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 6px; }
+        .list-page .pc-button { font-size: 15px; }
+        .list-page .showing { font-size: 15px; color: #737373; margin-bottom: 12px; }
+        .list-page table th { font-size: 14px; padding: 14px 12px; }
+        .list-page table td { font-size: 15px; padding: 16px 12px; }
+
         /* Forms */
         .form-group {
             margin-bottom: 19px;

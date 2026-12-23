@@ -26,7 +26,7 @@
     </div>
 @endif
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card list-page" style="margin-bottom:20px;">
 
     <form method="GET" action="{{ route('services.index') }}"
           style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
@@ -78,7 +78,7 @@
     Showing {{ $services->count() }} service record(s).
 </p>
 
-<div class="card">
+<div class="card list-page">
 
     <div style="overflow-x:auto;">
 

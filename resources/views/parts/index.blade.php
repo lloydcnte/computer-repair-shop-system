@@ -19,7 +19,7 @@
     </div>
 @endif
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card list-page" style="margin-bottom:20px;">
     <form method="GET" action="{{ route('parts.index') }}"
           style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
 
@@ -64,7 +64,7 @@
     Showing {{ $parts->count() }} part record(s).
 </p>
 
-<div class="card">
+<div class="card list-page">
     <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
 

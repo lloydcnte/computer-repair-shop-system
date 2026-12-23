@@ -31,7 +31,7 @@
 
 <p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a repair (or press and hold on a phone) to Edit, Archive or Delete it.</p>
 
-<div class="card repairs-page">
+<div class="card repairs-page list-page">
 
     @if (session('success'))
         <div class="success-message">

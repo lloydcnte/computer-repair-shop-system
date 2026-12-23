@@ -15,7 +15,7 @@
     </div>
 @endif
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card list-page" style="margin-bottom:20px;">
 
     <form method="GET"
           action="{{ route('billings.index') }}"
@@ -71,7 +71,7 @@
     Showing {{ $repairs->count() }} billing record(s).
 </p>
 
-<div class="card">
+<div class="card list-page">
     <div style="overflow-x:auto;">
 
         <table style="width:100%;border-collapse:collapse;table-layout:fixed;">

@@ -19,58 +19,38 @@
     </div>
 @endif
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card list-page">
 
-    <form method="GET"
-          action="{{ route('customers.index') }}"
-          style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
+    <form method="GET" action="{{ route('customers.index') }}"
+          style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px;">
 
-        <div style="flex:1;min-width:220px;">
-            <label for="search" style="display:block;margin-bottom:6px;">
-                Search Customers
-            </label>
+        <input type="text" name="search" value="{{ request('search') }}"
+               placeholder="Search name or phone number..."
+               style="flex: 1; min-width: 200px;">
 
-            <input type="text"
-                   id="search"
-                   name="search"
-                   value="{{ request('search') }}"
-                   placeholder="Name or phone number..."
-                   style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
-        </div>
-
-        <button type="submit"
-                class="primary-button pc-button"
-                style="border:none;cursor:pointer;padding:10px 18px;">
-            Search
+        <button type="submit" class="primary-button pc-button"
+                style="height: 44px; padding: 0 18px; border: none; cursor: pointer;">
+            Filter
         </button>
 
-        <a href="{{ route('customers.index') }}"
-           class="pc-button"
-           style="text-decoration:none;background:#737373;color:white;padding:10px 18px;border-radius:5px;">
+        <a href="{{ route('customers.index') }}" class="pc-button"
+           style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 15px; background: #e5e5e5; color: #374151; text-decoration: none; border-radius: 5px;">
             Clear
         </a>
-
     </form>
 
-</div>
+    <p class="showing">Showing {{ $customers->count() }} customer record(s).</p>
 
-<p style="color:#737373;margin-bottom:12px;">
-    Showing {{ $customers->count() }} customer record(s).
-</p>
-
-<div class="card">
-
-    <div style="overflow-x:auto;">
-
-        <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
 
             <thead>
-                <tr style="background:#e5e5e5;">
-                    <th style="width:7%;padding:12px;text-align:left;">ID</th>
-                    <th style="width:17%;padding:12px;text-align:left;">First Name</th>
-                    <th style="width:17%;padding:12px;text-align:left;">Last Name</th>
-                    <th style="width:17%;padding:12px;text-align:left;">Phone</th>
-                    <th style="width:18%;padding:12px;text-align:center;">Actions</th>
+                <tr>
+                    <th style="width:7%;text-align:left;">ID</th>
+                    <th style="width:17%;text-align:left;">First Name</th>
+                    <th style="width:17%;text-align:left;">Last Name</th>
+                    <th style="width:17%;text-align:left;">Phone</th>
+                    <th style="width:18%;text-align:center;">Actions</th>
                 </tr>
             </thead>
 
@@ -80,23 +60,23 @@
 
                     <tr>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
+                        <td>
                             {{ $customer->id }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
+                        <td>
                             {{ $customer->first_name }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
+                        <td>
                             {{ $customer->last_name }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
+                        <td>
                             {{ $customer->phone }}
                         </td>
 
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;text-align:center;white-space:nowrap;">
+                        <td style="text-align:center;white-space:nowrap;">
 
                             <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;">
 

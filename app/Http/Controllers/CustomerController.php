@@ -29,30 +29,7 @@ class CustomerController extends Controller
     }
 
     // Show the Add Customer form
-    public function create()
-    {
-        return view('customers.create');
-    }
-
     // Save a new customer
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'nullable|string',
-        ]);
-
-        $customer = Customer::create($validated);
-
-        ActivityLog::record('customer_created', "Added customer {$customer->first_name} {$customer->last_name}");
-
-        return redirect()->route('customers.index')
-            ->with('success', 'Customer added successfully!');
-    }
-
     // Show the Edit Customer form
     public function edit($id)
     {

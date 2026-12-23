@@ -11,14 +11,6 @@
         <p>View and manage your registered customers.</p>
     </div>
 
-    <a href="{{ route('customers.create') }}"
-       class="pc-button"
-       style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:155px;height:42px;padding:0 18px;box-sizing:border-box;background:#262626;color:white;font-size:14px;font-weight:600;border-radius:7px;text-decoration:none;white-space:nowrap;">
-
-        <span style="font-size:18px;line-height:1;">+</span>
-        <span>Add Customer</span>
-    </a>
-
 </div>
 
 @if (session('success'))

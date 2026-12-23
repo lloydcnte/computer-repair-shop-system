@@ -379,6 +379,21 @@
         }
 
         @media (max-width: 700px) {
+            .table-scroll > table.stack { min-width: 0; }
+            table.stack thead { display: none; }
+            table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+            table.stack tr { margin-bottom: 12px; padding: 6px 12px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
+            table.stack td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0 !important; border-bottom: 1px solid #f5f5f5 !important; text-align: right !important; white-space: normal !important; }
+            table.stack td:last-child { border-bottom: none !important; }
+            table.stack td::before { content: attr(data-label); flex-shrink: 0; color: #737373; font-size: 12px; text-align: left; }
+            table.stack td:not([data-label])::before, table.stack td[data-label=""]::before { content: none; }
+            table.stack td[colspan] { display: block; text-align: center !important; }
+            table.stack td.actions-cell { display: block; text-align: left !important; }
+            table.stack td.actions-cell::before { display: block; margin-bottom: 8px; }
+            table.stack td.actions-cell > div, table.stack td.actions-cell > form { display: inline-flex !important; flex-wrap: wrap; gap: 8px; margin: 0 8px 8px 0; }
+        }
+
+        @media (max-width: 700px) {
             .top-header {
                 padding: 12px 16px;
                 flex-wrap: nowrap;
@@ -537,6 +552,20 @@
         // Success messages fade out by themselves
         document.querySelectorAll('.success-message').forEach(function (el) {
             setTimeout(function () { el.style.transition = 'opacity .5s'; el.style.opacity = 0; setTimeout(function () { el.remove(); }, 500); }, 5000);
+        });
+
+        // Wide tables become cards on small screens
+        document.querySelectorAll('main table').forEach(function (t) {
+            var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim(); });
+            if (heads.length < 5 || t.classList.contains('no-stack')) return;
+            t.classList.add('stack');
+            t.querySelectorAll('tbody tr').forEach(function (tr) {
+                Array.prototype.forEach.call(tr.children, function (td, i) {
+                    if (td.hasAttribute('colspan')) return;
+                    if (!td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i] || '');
+                    if (td.querySelector('form, button, a.primary-button, a.secondary-button') && /action/i.test(heads[i] || '')) td.classList.add('actions-cell');
+                });
+            });
         });
 
         // Wide tables scroll sideways on small screens

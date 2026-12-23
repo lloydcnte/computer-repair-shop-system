@@ -19,6 +19,8 @@
     </div>
 @endif
 
+<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a customer (or press and hold on a phone) to Edit or Delete.</p>
+
 <div class="card list-page">
 
     <form method="GET" action="{{ route('customers.index') }}"
@@ -46,11 +48,10 @@
 
             <thead>
                 <tr>
-                    <th style="width:7%;text-align:left;">ID</th>
-                    <th style="width:17%;text-align:left;">First Name</th>
-                    <th style="width:17%;text-align:left;">Last Name</th>
-                    <th style="width:17%;text-align:left;">Phone</th>
-                    <th style="width:18%;text-align:center;">Actions</th>
+                    <th style="width:10%;text-align:left;">ID</th>
+                    <th style="width:25%;text-align:left;">First Name</th>
+                    <th style="width:25%;text-align:left;">Last Name</th>
+                    <th style="width:25%;text-align:left;">Phone</th>
                 </tr>
             </thead>
 
@@ -76,7 +77,7 @@
                             {{ $customer->phone }}
                         </td>
 
-                        <td style="text-align:center;white-space:nowrap;">
+                        <td class="row-actions" style="display: none;">
 
                             <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;">
 
@@ -111,7 +112,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="5" style="padding:20px;text-align:center;color:#737373;">
+                        <td colspan="4" style="padding:20px;text-align:center;color:#737373;">
                             No customers found.
                         </td>
                     </tr>
@@ -125,5 +126,7 @@
     </div>
 
 </div>
+
+@include('partials.row-menu')
 
 @endsection

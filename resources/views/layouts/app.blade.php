@@ -380,9 +380,15 @@
 
         @media (max-width: 700px) {
             .top-header {
-                padding: 15px 18px;
-                flex-wrap: wrap;
+                padding: 12px 16px;
+                flex-wrap: nowrap;
             }
+
+            .brand-subtitle { display: none; }
+            .brand-name { font-size: 22px; }
+            .brand-icon { width: 42px; height: 42px; font-size: 16px; }
+            .user-avatar { width: 42px; height: 42px; font-size: 17px; }
+            .user-dropdown { top: 50px; right: 0; min-width: 170px; }
 
             .navigation-wrapper {
                 padding: 0 12px;
@@ -393,8 +399,8 @@
             }
 
             .header-right {
-                width: 100%;
-                justify-content: space-between;
+                flex-shrink: 0;
+                justify-content: flex-end;
             }
 
             .app-footer {

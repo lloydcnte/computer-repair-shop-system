@@ -14,6 +14,10 @@ class RepairController extends Controller
     {
         $query = Repair::with('customer');
 
+        // Archived repairs are kept out of the main list
+        $showArchived = $request->boolean('archived');
+        $showArchived ? $query->whereNotNull('archived_at') : $query->whereNull('archived_at');
+
         // Filter by repair status
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -40,7 +44,7 @@ class RepairController extends Controller
 
         $repairs = $query->latest()->get();
 
-        return view('repairs.index', compact('repairs'));
+        return view('repairs.index', compact('repairs', 'showArchived'));
     }
 
     public function create()
@@ -135,6 +139,28 @@ class RepairController extends Controller
     }
 
     // Staff marks that the customer already picked up the device
+    // Archive a finished repair (hide it from the main list) or restore it
+    public function archive($id)
+    {
+        $repair = Repair::findOrFail($id);
+
+        if ($repair->archived_at) {
+            $repair->update(['archived_at' => null]);
+            \App\Models\ActivityLog::record('repair_restored', "Repair #{$repair->id} restored from the archive");
+
+            return back()->with('success', "Repair #{$repair->id} restored.");
+        }
+
+        if ($repair->status !== 'Completed') {
+            return back()->with('success', 'Only completed repairs can be archived.');
+        }
+
+        $repair->update(['archived_at' => now()]);
+        \App\Models\ActivityLog::record('repair_archived', "Repair #{$repair->id} archived");
+
+        return back()->with('success', "Repair #{$repair->id} archived.");
+    }
+
     public function pickup(Request $request, $id)
     {
         $repair = Repair::findOrFail($id);

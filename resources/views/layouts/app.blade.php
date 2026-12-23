@@ -413,6 +413,7 @@
     </style>
 
     @stack('styles')
+    @include("partials.theme")
 </head>
 
 <body>

@@ -86,6 +86,7 @@
         @media (max-width: 800px) { .roles { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 420px) { .roles { grid-template-columns: 1fr; } }
     </style>
+    @include("partials.theme")
 </head>
 
 <body>

@@ -225,6 +225,7 @@
             }
         }
     </style>
+    @include("partials.theme")
 </head>
 
 <body>

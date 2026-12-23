@@ -6,7 +6,7 @@
 
 <div class="page-heading" style="text-align: center;">
     <h1>{{ $customer ? 'Update My Details' : 'Register Customer' }}</h1>
-    <p>Your email is taken from your account and is used to find your repairs.</p>
+    <p>Your repairs are linked to your account.</p>
 </div>
 
 <div class="card form-card">
@@ -37,7 +37,7 @@
         </div>
 
         <div class="form-group">
-            <label>Email</label>
+            <label>Username</label>
             <input type="text" value="{{ Auth::user()->username }}" disabled>
         </div>
 

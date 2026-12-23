@@ -53,18 +53,6 @@
         </div>
 
         <div class="form-group">
-            <label>Email (Optional)</label>
-            <input type="email" name="email"
-                   value="{{ old('email', $customer->email) }}">
-
-            @error('email')
-                <p style="color: #dc2626; font-size: 13px;">
-                    {{ $message }}
-                </p>
-            @enderror
-        </div>
-
-        <div class="form-group">
             <label>Address (Optional)</label>
             <textarea name="address" rows="3">{{ old('address', $customer->address) }}</textarea>
 

@@ -43,7 +43,7 @@
                 @if ($match)
                     Matches an existing customer record: {{ $match->first_name }} {{ $match->last_name }} ({{ $match->phone }})
                 @else
-                    No customer record with this email yet. One will be created when you verify.
+                    No customer record yet. One will be created when you verify.
                 @endif
             </div>
             <div style="font-size: 12px; color: #a3a3a3; margin-top: 4px;">

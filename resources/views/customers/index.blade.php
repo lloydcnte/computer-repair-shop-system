@@ -42,7 +42,7 @@
                    id="search"
                    name="search"
                    value="{{ request('search') }}"
-                   placeholder="Name, phone number, or email..."
+                   placeholder="Name or phone number..."
                    style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 
@@ -78,7 +78,6 @@
                     <th style="width:17%;padding:12px;text-align:left;">First Name</th>
                     <th style="width:17%;padding:12px;text-align:left;">Last Name</th>
                     <th style="width:17%;padding:12px;text-align:left;">Phone</th>
-                    <th style="width:24%;padding:12px;text-align:left;">Email</th>
                     <th style="width:18%;padding:12px;text-align:center;">Actions</th>
                 </tr>
             </thead>
@@ -103,10 +102,6 @@
 
                         <td style="padding:12px;border-bottom:1px solid #e5e5e5;">
                             {{ $customer->phone }}
-                        </td>
-
-                        <td style="padding:12px;border-bottom:1px solid #e5e5e5;overflow-wrap:anywhere;">
-                            {{ $customer->email ?? 'N/A' }}
                         </td>
 
                         <td style="padding:12px;border-bottom:1px solid #e5e5e5;text-align:center;white-space:nowrap;">
@@ -144,7 +139,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="6" style="padding:20px;text-align:center;color:#737373;">
+                        <td colspan="5" style="padding:20px;text-align:center;color:#737373;">
                             No customers found.
                         </td>
                     </tr>

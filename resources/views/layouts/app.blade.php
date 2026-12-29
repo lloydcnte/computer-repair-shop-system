@@ -528,11 +528,6 @@
                 Reports
             </a>
 
-            <a href="{{ route('repairs.archived') }}"
-               class="nav-link {{ request()->routeIs('repairs.archived') ? 'active' : '' }}">
-                Archive
-            </a>
-
             <a href="{{ route('spam.index') }}"
                class="nav-link {{ request()->routeIs('spam.index') ? 'active' : '' }}">
                 Spam

@@ -11,7 +11,7 @@ class CustomerController extends Controller
     // Display and search customers
     public function index(Request $request)
     {
-        $query = Customer::query();
+        $query = Customer::query()->whereNull('archived_at');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -31,6 +31,27 @@ class CustomerController extends Controller
 
     // Show the Add Customer form
     // Save a new customer
+    // Move a customer to the Spam page (archived customers)
+    public function archive($id)
+    {
+        $customer = Customer::findOrFail($id);
+        $customer->update(['archived_at' => now()]);
+
+        ActivityLog::record('customer_archived', "Archived customer {$customer->first_name} {$customer->last_name}");
+
+        return back()->with('success', 'Customer archived.');
+    }
+
+    public function restoreArchived($id)
+    {
+        $customer = Customer::findOrFail($id);
+        $customer->update(['archived_at' => null]);
+
+        ActivityLog::record('customer_restored', "Restored customer {$customer->first_name} {$customer->last_name}");
+
+        return back()->with('success', 'Customer restored.');
+    }
+
     // Show the Edit Customer form
     public function edit($id)
     {

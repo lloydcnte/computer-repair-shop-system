@@ -13,6 +13,11 @@ class Customer extends Model
         'phone',
         'email',
         'address',
+        'archived_at',
+    ];
+
+    protected $casts = [
+        'archived_at' => 'datetime',
     ];
 
     // Every customer gets a random, unique 6-digit ID (never starts with 0)

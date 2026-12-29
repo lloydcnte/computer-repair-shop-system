@@ -46,14 +46,6 @@ class RepairController extends Controller
         return view('repairs.index', compact('repairs'));
     }
 
-    // The Archive page: all archived repairs
-    public function archived()
-    {
-        $repairs = Repair::with('customer')->whereNotNull('archived_at')->latest('archived_at')->get();
-
-        return view('repairs.archive', compact('repairs'));
-    }
-
     public function edit($id)
     {
         $repair = Repair::findOrFail($id);

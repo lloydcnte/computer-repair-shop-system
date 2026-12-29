@@ -116,6 +116,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/customers', [CustomerController::class, 'index'])
         ->name('customers.index');
 
+    Route::post('/customers/{id}/archive', [CustomerController::class, 'archive'])->name('customers.archive');
+    Route::post('/spam/customers/{id}/restore', [CustomerController::class, 'restoreArchived'])->name('customers.restore');
+
     Route::get('/customers/{id}/edit', [CustomerController::class, 'edit'])
     ->name('customers.edit');
 
@@ -131,7 +134,6 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     Route::get('/repairs/{id}/edit', [RepairController::class, 'edit'])->name('repairs.edit');
     Route::put('/repairs/{id}', [RepairController::class, 'update'])->name('repairs.update');
-    Route::get('/archive', [RepairController::class, 'archived'])->name('repairs.archived');
     Route::post('/repairs/{id}/archive', [RepairController::class, 'archive'])->name('repairs.archive');
     Route::post('/repairs/{id}/pickup', [RepairController::class, 'pickup'])->name('repairs.pickup');
     Route::delete('/repairs/{id}', [RepairController::class, 'destroy'])->name('repairs.destroy');

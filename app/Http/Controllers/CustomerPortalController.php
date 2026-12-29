@@ -63,9 +63,9 @@ class CustomerPortalController extends Controller
         $data = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => ['required', 'regex:/^\d{11}$/'],
             'address' => 'nullable|string|max:1000',
-        ]);
+        ], ['phone.regex' => 'Phone number must be exactly 11 digits.']);
 
         $customer = $this->customerFor($request);
 

@@ -258,7 +258,7 @@
 
             <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input type="text" id="phone" name="phone" placeholder="Enter your phone number"
+                <input type="text" id="phone" name="phone" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" minlength="11" title="Phone number must be exactly 11 digits" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Enter your phone number"
                     value="{{ old('phone') }}" class="{{ $errors->has('phone') ? 'is-invalid' : '' }}"
                     autocomplete="tel" required>
             </div>

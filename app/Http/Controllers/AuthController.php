@@ -94,14 +94,14 @@ class AuthController extends Controller
         $data = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => ['required', 'regex:/^\d{11}$/'],
             'username' => [
                 'required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9_.-]+$/',
                 'unique:users,username',
                 Rule::unique('account_requests', 'username')->where('status', 'Pending'),
             ],
             'password' => 'required|string|min:8|confirmed',
-        ]);
+        ], ['phone.regex' => 'Phone number must be exactly 11 digits.']);
 
         $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
 

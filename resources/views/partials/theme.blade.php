@@ -3,7 +3,7 @@
     html.dark { filter: invert(1) hue-rotate(180deg); }
     html.dark img, html.dark video { filter: invert(1) hue-rotate(180deg); }
     .theme-toggle {
-        position: fixed; right: 16px; bottom: 16px; z-index: 100;
+        position: fixed !important; right: 16px !important; left: auto !important; bottom: 16px !important; width: auto !important; margin: 0 !important; z-index: 100;
         padding: 8px 14px; border: 1px solid #d4d4d4; border-radius: 999px;
         background: #fff; color: #262626; font-size: 13px; font-weight: 600;
         font-family: Arial, sans-serif; cursor: pointer;

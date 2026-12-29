@@ -42,7 +42,7 @@
 
         <div class="form-group">
             <label>Phone Number</label>
-            <input type="text" name="phone"
+            <input type="text" name="phone" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" minlength="11" title="Phone number must be exactly 11 digits" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                    value="{{ old('phone', $customer->phone) }}" required>
 
             @error('phone')

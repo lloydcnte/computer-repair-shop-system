@@ -52,10 +52,10 @@ class CustomerController extends Controller
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => ['required', 'regex:/^\d{11}$/'],
             'email' => 'nullable|email|max:255',
             'address' => 'nullable|string',
-        ]);
+        ], ['phone.regex' => 'Phone number must be exactly 11 digits.']);
 
         $customer->update($validated);
 

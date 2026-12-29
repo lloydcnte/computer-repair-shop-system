@@ -32,7 +32,7 @@
 
         <div class="form-group">
             <label>Phone</label>
-            <input type="text" name="phone" value="{{ old('phone', $customer->phone ?? '') }}" required>
+            <input type="text" name="phone" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" minlength="11" title="Phone number must be exactly 11 digits" oninput="this.value=this.value.replace(/[^0-9]/g,'')" value="{{ old('phone', $customer->phone ?? '') }}" required>
             @error('phone') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 

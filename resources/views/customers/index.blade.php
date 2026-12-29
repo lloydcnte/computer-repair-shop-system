@@ -83,7 +83,7 @@
 
                                 <a href="{{ route('customers.edit', $customer->id) }}"
                                    class="pc-button"
-                                   style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;font-size:14px;border-radius:5px;text-decoration:none;flex-shrink:0;">
+                                   style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;box-sizing:border-box;background:#525252;color:white;font-size:14px;border-radius:5px;text-decoration:none;flex-shrink:0;">
                                     Edit
                                 </a>
 

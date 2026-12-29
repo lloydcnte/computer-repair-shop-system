@@ -229,7 +229,7 @@
     }
 
     .pending-dot {
-        background: #f59e0b;
+        background: #525252;
     }
 
     .progress-dot {
@@ -255,7 +255,7 @@
     }
 
     .pending-fill {
-        background: #f59e0b;
+        background: #525252;
     }
 
     .progress-fill-blue {

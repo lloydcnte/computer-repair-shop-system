@@ -16,7 +16,7 @@
     .repair-problem { margin: 14px 0 0; font-size: 15px; color: #525252; }
 
     .badge { padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-    .badge.pending { background: #fef3c7; color: #b45309; }
+    .badge.pending { background: #f5f5f5; color: #525252; }
     .badge.progress { background: #e5e5e5; color: #000000; }
     .badge.completed { background: #dcfce7; color: #15803d; }
     .badge.cancelled { background: #fee2e2; color: #b91c1c; }
@@ -177,17 +177,17 @@
                     </div>
                 @endforeach
                 @if ($waiting)
-                    <div class="row total"><span>Total</span><span style="color:#b45309;">Waiting for total amount to pay</span></div>
+                    <div class="row total"><span>Total</span><span style="color:#525252;">Waiting for total amount to pay</span></div>
                     <div style="margin-top:6px;font-size: 14px;color:#a3a3a3;">The final total will appear once the repair is completed and the service fee is added.</div>
                 @else
                 @if ($readyToPay)
-                    <div style="margin-bottom: 12px; padding: 12px 14px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 15px;">
+                    <div style="margin-bottom: 12px; padding: 12px 14px; border-radius: 8px; background: #fafafa; border: 1px solid #d4d4d4; color: #404040; font-size: 15px;">
                         <strong>Total amount ready.</strong> Please pay <strong>₱{{ number_format($dueBalance, 2) }}</strong> at the shop to pick up your device.
                     </div>
                 @endif
                 <div class="row total"><span>Total</span><span>₱{{ number_format($grandTotal, 2) }}</span></div>
                 @php
-                    $payState = $paid <= 0 ? ['Unpaid', '#b45309', '#fef3c7'] : ($paid >= $grandTotal ? ['Paid', '#15803d', '#dcfce7'] : ['Partially paid', '#000000', '#e5e5e5']);
+                    $payState = $paid <= 0 ? ['Unpaid', '#525252', '#f5f5f5'] : ($paid >= $grandTotal ? ['Paid', '#15803d', '#dcfce7'] : ['Partially paid', '#000000', '#e5e5e5']);
                 @endphp
                 @if ($paid > 0)
                     <div class="row"><span>Paid</span><span>₱{{ number_format($paid, 2) }}@if ($repair->billing?->payment_date) <span style="color:#a3a3a3;">({{ \Illuminate\Support\Carbon::parse($repair->billing->payment_date)->format('M d, Y') }})</span>@endif</span></div>

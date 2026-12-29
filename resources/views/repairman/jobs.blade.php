@@ -20,7 +20,7 @@
     .job-problem { margin: 12px 0 0; font-size: 13px; color: #525252; }
 
     .badge { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; height: fit-content; }
-    .badge.pending { background: #fef3c7; color: #b45309; }
+    .badge.pending { background: #f5f5f5; color: #525252; }
     .badge.progress { background: #e5e5e5; color: #000000; }
     .badge.completed { background: #dcfce7; color: #15803d; }
     .badge.cancelled { background: #fee2e2; color: #b91c1c; }

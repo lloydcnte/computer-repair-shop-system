@@ -141,7 +141,7 @@
                                     Paid
                                 </span>
                             @elseif($status == 'Partially Paid')
-                                <span style="background:#fef3c7;color:#92400e;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
+                                <span style="background:#f5f5f5;color:#404040;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
                                     Partially Paid
                                 </span>
                             @else
@@ -161,7 +161,7 @@
                             @elseif ($total > 0)
                                 <a href="{{ $repair->billing ? route('billings.edit', $repair->billing->id) : route('billings.create', $repair->id) }}"
                                    class="pc-button"
-                                   style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;border-radius:5px;text-decoration:none;font-size:13px;">
+                                   style="display:inline-flex;align-items:center;justify-content:center;width:110px;height:34px;box-sizing:border-box;background:#525252;color:white;border-radius:5px;text-decoration:none;font-size:13px;">
                                     Record Payment
                                 </a>
                             @else

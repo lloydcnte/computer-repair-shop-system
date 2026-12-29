@@ -139,7 +139,7 @@
 
                                 <a href="{{ route('services.edit', $service->id) }}"
                                    class="pc-button"
-                                   style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;border-radius:5px;text-decoration:none;font-size:13px;flex-shrink:0;">
+                                   style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:34px;box-sizing:border-box;background:#525252;color:white;border-radius:5px;text-decoration:none;font-size:13px;flex-shrink:0;">
                                     Edit
                                 </a>
 

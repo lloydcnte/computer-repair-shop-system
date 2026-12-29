@@ -44,9 +44,9 @@
     @endif
     @if (session('temp_password'))
         @php $tp = session('temp_password'); @endphp
-        <div style="padding: 16px; margin-bottom: 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #78350f;">
+        <div style="padding: 16px; margin-bottom: 20px; background: #fafafa; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 13px; color: #404040;">
             Temporary password for <strong>{{ $tp['name'] }}</strong> (username: <strong>{{ $tp['username'] }}</strong>):<br>
-            <code style="display: inline-block; margin: 8px 0; padding: 6px 12px; background: #fff; border: 1px solid #fde68a; border-radius: 6px; font-size: 16px; letter-spacing: 1px; user-select: all;">{{ $tp['password'] }}</code><br>
+            <code style="display: inline-block; margin: 8px 0; padding: 6px 12px; background: #fff; border: 1px solid #d4d4d4; border-radius: 6px; font-size: 16px; letter-spacing: 1px; user-select: all;">{{ $tp['password'] }}</code><br>
             Copy it now and give it to the user. It will not be shown again.
         </div>
     @endif
@@ -135,7 +135,7 @@
             <tbody>
                 @forelse ($users as $u)
                     @php
-                        $colors = ['admin' => '#7c3aed', 'staff' => '#262626', 'repairman' => '#d97706', 'customer' => '#059669'];
+                        $colors = ['admin' => '#7c3aed', 'staff' => '#262626', 'repairman' => '#404040', 'customer' => '#059669'];
                     @endphp
                     <tr style="border-bottom: 1px solid #f5f5f5;">
                         <td data-label="Name" style="padding: 10px;">
@@ -176,7 +176,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit"
-                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:95px;height:34px;padding:0 10px;background:{{ $u->is_active ? '#f59e0b' : '#16a34a' }};color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
+                                                style="display:inline-flex;align-items:center;justify-content:center;min-width:95px;height:34px;padding:0 10px;background:{{ $u->is_active ? '#525252' : '#16a34a' }};color:#fff;font-size:14px;border:none;border-radius:5px;cursor:pointer;">
                                             {{ $u->is_active ? 'Deactivate' : 'Activate' }}
                                         </button>
                                     </form>

@@ -39,7 +39,7 @@
             <strong>{{ $acc->name }}</strong>
             <span style="color:#a3a3a3;">&middot; {{ $acc->username }}@if ($acc->phone) &middot; {{ $acc->phone }}@endif</span>
 
-            <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#b45309' }};">
+            <div style="font-size: 12px; margin-top: 6px; color: {{ $match ? '#15803d' : '#525252' }};">
                 @if ($match)
                     Matches an existing customer record: {{ $match->first_name }} {{ $match->last_name }} ({{ $match->phone }})
                 @else

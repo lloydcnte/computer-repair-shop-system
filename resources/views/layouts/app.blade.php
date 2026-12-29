@@ -245,7 +245,7 @@
             background: #f5f5f5;
             color: #525252;
         }
-        .badge-warn { background: #fef9c3; color: #854d0e; }
+        .badge-warn { background: #f5f5f5; color: #404040; }
         .badge-info { background: #e5e5e5; color: #000000; }
         .badge-ok { background: #dcfce7; color: #15803d; }
         .badge-bad { background: #fee2e2; color: #b91c1c; }

@@ -137,7 +137,7 @@
 
                                 <a href="{{ route('repairs.edit', $repair->id) }}"
                                    class="pc-button"
-                                   style="display: inline-flex; align-items: center; justify-content: center; width: 65px; height: 34px; box-sizing: border-box; background: #f59e0b; color: white; text-decoration: none; border-radius: 5px; font-size: 14px;">
+                                   style="display: inline-flex; align-items: center; justify-content: center; width: 65px; height: 34px; box-sizing: border-box; background: #525252; color: white; text-decoration: none; border-radius: 5px; font-size: 14px;">
                                     Edit
                                 </a>
 

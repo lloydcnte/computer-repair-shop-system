@@ -10,7 +10,7 @@
                     <strong>Repair #{{ $req->repair_id }} &middot; {{ $req->brand }} {{ $req->model }}</strong>
                     <span style="color:#a3a3a3;">({{ $req->device_type }})</span>
                 </div>
-                <span style="height: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $assigned ? '#dcfce7' : '#fef3c7' }}; color: {{ $assigned ? '#15803d' : '#b45309' }};">
+                <span style="height: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $assigned ? '#dcfce7' : '#f5f5f5' }}; color: {{ $assigned ? '#15803d' : '#525252' }};">
                     {{ $assigned ? 'Assigned to ' . $assigned->name : 'Needs repairman' }}
                 </span>
             </div>
@@ -24,7 +24,7 @@
             </div>
 
             @if ($repairmen->isEmpty())
-                <p style="margin: 12px 0 0; font-size: 13px; color: #b45309;">No repairman available. Ask the manager to create a repairman account.</p>
+                <p style="margin: 12px 0 0; font-size: 13px; color: #525252;">No repairman available. Ask the manager to create a repairman account.</p>
             @else
                 <form method="POST" action="{{ route('requests.assign', $req->id) }}" class="rp-form">
                     @csrf
@@ -69,7 +69,7 @@
     .rp-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; }
     .rp-item:hover, .rp-item.active { background: #f5f5f5; }
     .rp-item.selected { background: #e5e5e5; }
-    .rp-avatar { width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fef3c7; color: #b45309; font-size: 12px; font-weight: 700; }
+    .rp-avatar { width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f5f5f5; color: #525252; font-size: 12px; font-weight: 700; }
     .rp-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: #171717; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .rp-chip { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .rp-chip.free { background: #dcfce7; color: #15803d; }

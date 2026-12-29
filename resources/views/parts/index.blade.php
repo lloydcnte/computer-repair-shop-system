@@ -123,7 +123,7 @@
                             <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;">
                                 <a href="{{ route('parts.edit', $part->id) }}"
                                    class="pc-button"
-                                   style="width:58px;height:34px;box-sizing:border-box;background:#f59e0b;color:white;border-radius:5px;text-decoration:none;font-size:13px;flex-shrink:0;">
+                                   style="width:58px;height:34px;box-sizing:border-box;background:#525252;color:white;border-radius:5px;text-decoration:none;font-size:13px;flex-shrink:0;">
                                     Edit
                                 </a>
 

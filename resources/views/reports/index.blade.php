@@ -207,7 +207,7 @@
                                         Cancelled
                                     </span>
                                 @else
-                                    <span style="background:#fef3c7;color:#92400e;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
+                                    <span style="background:#f5f5f5;color:#404040;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold;">
                                         Pending
                                     </span>
                                 @endif

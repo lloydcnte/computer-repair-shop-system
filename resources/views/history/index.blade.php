@@ -6,35 +6,96 @@
 
 <div class="page-heading">
     <h1>Repair History</h1>
-    <p>Every status update made on a repair, recorded automatically. Showing the latest 300.</p>
+    <p>Every status update made on a repair, recorded automatically.</p>
 </div>
 
-<div class="card">
+<div class="card list-page">
+
+    <form method="GET" action="{{ route('history.index') }}"
+          style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px;">
+
+        <input type="text" name="search" value="{{ request('search') }}"
+               placeholder="Search customer, device, or note..."
+               style="flex: 1; min-width: 200px;">
+
+        <select name="status" style="min-width: 160px;">
+            <option value="">All Statuses</option>
+            @foreach (['Pending', 'In Progress', 'Completed', 'Cancelled'] as $st)
+                <option value="{{ $st }}" {{ request('status') == $st ? 'selected' : '' }}>{{ $st }}</option>
+            @endforeach
+        </select>
+
+        <button type="submit" class="primary-button pc-button"
+                style="height: 44px; padding: 0 18px; border: none; cursor: pointer;">
+            Filter
+        </button>
+
+        <a href="{{ route('history.index') }}" class="pc-button"
+           style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 15px; background: #e5e5e5; color: #374151; text-decoration: none; border-radius: 5px;">
+            Clear
+        </a>
+    </form>
+
+    <p class="showing">Showing {{ $histories->count() }} update(s), latest 300 at most.</p>
+
+    @php
+        $badge = fn ($st) => match ($st) {
+            'Completed' => 'badge-ok',
+            'In Progress' => 'badge-info',
+            'Cancelled' => 'badge-bad',
+            default => '',
+        };
+        $lastDay = null;
+    @endphp
+
     <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <table style="width: 100%; border-collapse: collapse;">
             <thead>
-                <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
-                    <th style="padding: 10px;">Date &amp; Time</th>
-                    <th style="padding: 10px;">Repair</th>
-                    <th style="padding: 10px;">Customer</th>
-                    <th style="padding: 10px;">Status Change</th>
-                    <th style="padding: 10px;">Updated By</th>
-                    <th style="padding: 10px;">Note</th>
+                <tr>
+                    <th style="width: 12%;">Time</th>
+                    <th style="width: 24%;">Repair</th>
+                    <th style="width: 16%;">Customer</th>
+                    <th style="width: 22%;">Status Change</th>
+                    <th style="width: 14%;">Updated By</th>
+                    <th style="width: 12%;">Note</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($histories as $h)
-                    <tr style="border-bottom: 1px solid #f5f5f5;">
-                        <td style="padding: 10px; white-space: nowrap;">{{ $h->created_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }}</td>
-                        <td style="padding: 10px;">#{{ $h->repair_id }} {{ $h->repair?->brand }} {{ $h->repair?->model }}</td>
-                        <td style="padding: 10px;">{{ $h->repair?->customer?->first_name }} {{ $h->repair?->customer?->last_name }}</td>
-                        <td style="padding: 10px; white-space: nowrap;">{{ $h->from_status ?? '—' }} &rarr; <strong>{{ $h->to_status }}</strong></td>
-                        <td style="padding: 10px;">{{ $h->user?->name ?? 'Unknown' }} @if ($h->user)<span style="color:#a3a3a3;">({{ ucfirst($h->user->role) }})</span>@endif</td>
-                        <td style="padding: 10px; color: #737373;">{{ $h->note }}</td>
+                    @php $when = $h->created_at->timezone(config('app.timezone')); @endphp
+
+                    @if ($lastDay !== $when->format('Y-m-d'))
+                        @php $lastDay = $when->format('Y-m-d'); @endphp
+                        <tr>
+                            <td colspan="6" style="padding: 14px 12px 8px; font-size: 13px; font-weight: 700; color: #737373; background: #fafafa;">
+                                {{ $when->isToday() ? 'Today' : ($when->isYesterday() ? 'Yesterday' : $when->format('F d, Y')) }}
+                            </td>
+                        </tr>
+                    @endif
+
+                    <tr>
+                        <td style="white-space: nowrap; color: #737373;">{{ $when->format('h:i A') }}</td>
+                        <td>
+                            <strong>#{{ $h->repair_id }}</strong>
+                            {{ $h->repair?->brand }} {{ $h->repair?->model }}
+                        </td>
+                        <td>{{ $h->repair?->customer?->first_name }} {{ $h->repair?->customer?->last_name }}</td>
+                        <td style="white-space: nowrap;">
+                            @if ($h->from_status)
+                                <span class="badge {{ $badge($h->from_status) }}">{{ $h->from_status }}</span>
+                                <span style="color: #a3a3a3;">&rarr;</span>
+                            @endif
+                            <span class="badge {{ $badge($h->to_status) }}">{{ $h->to_status }}</span>
+                        </td>
+                        <td>
+                            {{ $h->user?->name ?? 'Unknown' }}
+                            @if ($h->user)<div style="font-size: 12px; color: #a3a3a3;">{{ $h->user->roleLabel() }}</div>@endif
+                        </td>
+                        <td style="color: #737373;">{{ $h->note }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="padding: 20px; text-align: center; color: #737373;">No history yet.</td>
+                        <td colspan="6" style="padding: 20px; text-align: center; color: #737373;">No history found.</td>
                     </tr>
                 @endforelse
             </tbody>

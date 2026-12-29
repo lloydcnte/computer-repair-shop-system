@@ -19,6 +19,8 @@
     </div>
 @endif
 
+<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a service (or press and hold on a phone) to Edit or Delete.</p>
+
 <div class="card list-page" style="margin-bottom:20px;">
 
     <form method="GET" action="{{ route('services.index') }}"
@@ -80,13 +82,12 @@
             <thead>
                 <tr>
                     <th style="width:5%;">ID</th>
-                    <th style="width:14%;">Customer</th>
+                    <th style="width:16%;">Customer</th>
                     <th style="width:11%;">Device</th>
                     <th style="width:15%;">Service</th>
-                    <th style="width:19%;">Description</th>
+                    <th style="width:24%;">Description</th>
                     <th style="width:11%;">Cost</th>
                     <th style="width:12%;">Repair Status</th>
-                    <th style="width:13%;text-align:center;">Actions</th>
                 </tr>
             </thead>
 
@@ -126,7 +127,7 @@
                             {{ $service->repair->status ?? 'N/A' }}
                         </td>
 
-                        <td style="text-align:center;white-space:nowrap;">
+                        <td class="row-actions" style="display: none;">
 
                             <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:nowrap;">
 
@@ -161,7 +162,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="8" style="padding:20px;text-align:center;color:#737373;">
+                        <td colspan="7" style="padding:20px;text-align:center;color:#737373;">
                             No service records found.
                         </td>
                     </tr>
@@ -175,5 +176,7 @@
     </div>
 
 </div>
+
+@include('partials.row-menu')
 
 @endsection

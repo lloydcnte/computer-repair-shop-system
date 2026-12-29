@@ -24,7 +24,7 @@
                 @foreach ($repairs as $repair)
                     <option value="{{ $repair->id }}"
                         {{ old('repair_id', $service->repair_id) == $repair->id ? 'selected' : '' }}>
-                        #{{ $repair->id }} -
+                        {{ $repair->id }}. -
                         {{ $repair->customer->first_name }}
                         {{ $repair->customer->last_name }}
                         ({{ $repair->device_type }} - {{ $repair->brand }})

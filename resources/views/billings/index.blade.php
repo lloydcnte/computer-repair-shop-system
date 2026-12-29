@@ -110,7 +110,7 @@
                     <tr style="border-bottom:1px solid #ddd;">
 
                         <td style="padding:12px;">
-                            #{{ $repair->id }}
+                            {{ $repair->id }}.
                         </td>
 
                         <td style="padding:12px;overflow-wrap:anywhere;">

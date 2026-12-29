@@ -130,7 +130,7 @@
         <div class="repair-top">
             <div>
                 <h3 class="repair-title">{{ $repair->brand }} {{ $repair->model }} <span style="color:#a3a3a3;font-weight:400;">({{ $repair->device_type }})</span></h3>
-                <p class="repair-meta">Repair #{{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif @if ($repair->picked_up_at) &middot; Picked up {{ $repair->picked_up_at->format('M d, Y') }}@endif</p>
+                <p class="repair-meta">Repair {{ $repair->id }} &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}@if ($repair->repairman) &middot; Repairman: {{ $repair->repairman->name }}@endif @if ($repair->picked_up_at) &middot; Picked up {{ $repair->picked_up_at->format('M d, Y') }}@endif</p>
             </div>
             <span class="badge {{ $badge }}">{{ $repair->picked_up_at ? 'Device picked up' : ($repair->status === 'Completed' ? ($repair->services->isEmpty() ? 'Repair complete · Waiting for total amount to pay' : ($readyToPay ? 'Repair complete · Total amount ready' : 'Repair complete')) : ($repair->status === 'Pending' ? ($repair->repairman ? 'Repairman assigned' : 'Approved') : $repair->status)) }}</span>
         </div>

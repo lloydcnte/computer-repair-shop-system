@@ -19,7 +19,7 @@
                 <option value="">Select Repair</option>
                 @foreach($repairs as $repair)
                     <option value="{{ $repair->id }}" {{ old('repair_id', $part->repair_id) == $repair->id ? 'selected' : '' }}>
-                        #{{ $repair->id }} - {{ $repair->customer->first_name }} {{ $repair->customer->last_name }} ({{ $repair->device_type }} - {{ $repair->brand }})
+                        {{ $repair->id }}. {{ $repair->customer->first_name }} {{ $repair->customer->last_name }} ({{ $repair->device_type }} - {{ $repair->brand }})
                     </option>
                 @endforeach
             </select>

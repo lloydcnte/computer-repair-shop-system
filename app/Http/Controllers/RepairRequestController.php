@@ -144,6 +144,6 @@ class RepairRequestController extends Controller
 
         \App\Models\ActivityLog::record('repairman_assigned', "Assigned repair #{$repair->id} to {$repairman->name}");
 
-        return back()->with('success', "Repair #{$repair->id} assigned to {$repairman->name}.");
+        return back()->with('success', "Repair {$repair->id} assigned to {$repairman->name}.");
     }
 }

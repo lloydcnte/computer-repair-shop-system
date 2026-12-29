@@ -76,7 +76,7 @@
                     <tr>
                         <td style="white-space: nowrap; color: #737373;">{{ $when->format('h:i A') }}</td>
                         <td>
-                            <strong>#{{ $h->repair_id }}</strong>
+                            <strong>{{ $h->repair_id }}.</strong>
                             {{ $h->repair?->brand }} {{ $h->repair?->model }}
                         </td>
                         <td>{{ $h->repair?->customer?->first_name }} {{ $h->repair?->customer?->last_name }}</td>

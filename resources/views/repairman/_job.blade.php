@@ -7,7 +7,7 @@
             <div style="display:flex;gap:14px;align-items:flex-start;">
                 <span class="job-rank">{{ $rank }}</span>
             <div>
-                <h3 class="job-title">#{{ $repair->id }} &middot; {{ $repair->brand }} {{ $repair->model }} <span style="color:#a3a3a3;font-weight:400;">({{ $repair->device_type }})</span></h3>
+                <h3 class="job-title">{{ $repair->id }}. {{ $repair->brand }} {{ $repair->model }} <span style="color:#a3a3a3;font-weight:400;">({{ $repair->device_type }})</span></h3>
                 <p class="job-meta">
                     Customer: {{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}
                     &middot; Received {{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}

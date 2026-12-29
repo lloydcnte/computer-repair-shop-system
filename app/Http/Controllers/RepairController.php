@@ -116,9 +116,9 @@ class RepairController extends Controller
 
         if ($repair->archived_at) {
             $repair->update(['archived_at' => null]);
-            \App\Models\ActivityLog::record('repair_restored', "Repair #{$repair->id} restored from the archive");
+            \App\Models\ActivityLog::record('repair_restored', "Repair {$repair->id} restored from the archive");
 
-            return back()->with('success', "Repair #{$repair->id} restored.");
+            return back()->with('success', "Repair {$repair->id} restored.");
         }
 
         if ($repair->status !== 'Completed') {
@@ -126,9 +126,9 @@ class RepairController extends Controller
         }
 
         $repair->update(['archived_at' => now()]);
-        \App\Models\ActivityLog::record('repair_archived', "Repair #{$repair->id} archived");
+        \App\Models\ActivityLog::record('repair_archived', "Repair {$repair->id} archived");
 
-        return back()->with('success', "Repair #{$repair->id} archived.");
+        return back()->with('success', "Repair {$repair->id} archived.");
     }
 
     public function pickup(Request $request, $id)
@@ -143,9 +143,9 @@ class RepairController extends Controller
             $repair->update(['picked_up_at' => now()]);
             $repair->recordStatus('Completed', $request->user(), 'Device picked up by the customer');
 
-            \App\Models\ActivityLog::record('picked_up', "Repair #{$repair->id}: device picked up by the customer");
+            \App\Models\ActivityLog::record('picked_up', "Repair {$repair->id}: device picked up by the customer");
         }
 
-        return back()->with('success', "Repair #{$repair->id} marked as picked up.");
+        return back()->with('success', "Repair {$repair->id} marked as picked up.");
     }
 }

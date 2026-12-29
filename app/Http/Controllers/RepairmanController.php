@@ -42,9 +42,9 @@ class RepairmanController extends Controller
 
         $repair->recordStatus($data['status'], $request->user(), $data['note'] ?? null);
 
-        \App\Models\ActivityLog::record('repair_status', "Repair #{$repair->id} set to {$data['status']}");
+        \App\Models\ActivityLog::record('repair_status', "Repair {$repair->id} set to {$data['status']}");
 
-        return back()->with('open_repair', $repair->id)->with('success', "Repair #{$repair->id} marked as {$data['status']}.");
+        return back()->with('open_repair', $repair->id)->with('success', "Repair {$repair->id} marked as {$data['status']}.");
     }
 
     // The repairman writes down a material he used and its price. Staff and the customer see it automatically.
@@ -66,7 +66,7 @@ class RepairmanController extends Controller
 
         $repair->parts()->create($data + ['added_by' => $request->user()->id]);
 
-        \App\Models\ActivityLog::record('material_added', "Repair #{$repair->id}: added {$data['quantity']} x {$data['part_name']} ({$data['brand']}) at ₱{$data['unit_price']}");
+        \App\Models\ActivityLog::record('material_added', "Repair {$repair->id}: added {$data['quantity']} x {$data['part_name']} ({$data['brand']}) at ₱{$data['unit_price']}");
 
         return back()->with('open_repair', $repair->id)->with('success', "Material added to repair #{$repair->id}.");
     }
@@ -90,7 +90,7 @@ class RepairmanController extends Controller
 
         $part->delete();
 
-        \App\Models\ActivityLog::record('material_removed', "Repair #{$repair->id}: removed {$part->part_name}");
+        \App\Models\ActivityLog::record('material_removed', "Repair {$repair->id}: removed {$part->part_name}");
 
         return back()->with('open_repair', $repair->id)->with('success', 'Material removed.');
     }
@@ -117,7 +117,7 @@ class RepairmanController extends Controller
 
         $repair->services()->create($data + ['added_by' => $request->user()->id]);
 
-        \App\Models\ActivityLog::record('labor_added', "Repair #{$repair->id}: added service fee {$data['service_name']} at ₱{$data['cost']}");
+        \App\Models\ActivityLog::record('labor_added', "Repair {$repair->id}: added service fee {$data['service_name']} at ₱{$data['cost']}");
 
         return back()->with('open_repair', $repair->id)->with('success', "Service fee added to repair #{$repair->id}.");
     }
@@ -136,7 +136,7 @@ class RepairmanController extends Controller
 
         $service->delete();
 
-        \App\Models\ActivityLog::record('labor_removed', "Repair #{$repair->id}: removed service fee {$service->service_name}");
+        \App\Models\ActivityLog::record('labor_removed', "Repair {$repair->id}: removed service fee {$service->service_name}");
 
         return back()->with('open_repair', $repair->id)->with('success', 'Service fee removed.');
     }

@@ -55,6 +55,8 @@
         <div class="error-message">{{ session('error') }}</div>
     @endif
 
+    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to Edit, Deactivate, Reset Password or Delete.</p>
+
     @php
         $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen'];
         $salaryTab = request('tab') === 'salary';
@@ -129,7 +131,6 @@
                     <th style="padding: 10px;">Status</th>
                     <th style="padding: 10px;">Last Login</th>
                     <th style="padding: 10px;">Created</th>
-                    <th style="padding: 10px; text-align: center;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -163,7 +164,7 @@
                             @endif
                         </td>
                         <td data-label="Created" style="padding: 10px; color: #737373;">{{ $u->created_at?->format('M d, Y') }}</td>
-                        <td data-label="Actions" class="actions-cell" style="padding: 10px; text-align: center; white-space: nowrap;">
+                        <td class="row-actions" style="display: none;">
                             <div style="display: inline-flex; gap: 8px; align-items: center;">
                                 <a href="{{ route('admin.users.edit', $u->id) }}"
                                    style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;background:#262626;color:#fff;font-size:14px;border-radius:5px;text-decoration:none;">
@@ -206,7 +207,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" style="padding: 20px; text-align: center; color: #737373;">No users found.</td>
+                        <td colspan="6" style="padding: 20px; text-align: center; color: #737373;">No users found.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -214,5 +215,7 @@
     </div>
     @endif
 </div>
+
+@include('partials.row-menu')
 
 @endsection

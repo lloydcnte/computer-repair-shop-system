@@ -122,12 +122,6 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/repairs', [RepairController::class, 'index'])
         ->name('repairs.index');
 
-    Route::get('/repairs/create', [RepairController::class, 'create'])
-        ->name('repairs.create');
-
-    Route::post('/repairs', [RepairController::class, 'store'])
-        ->name('repairs.store');
-
     Route::get('/repairs/{id}/edit', [RepairController::class, 'edit'])->name('repairs.edit');
     Route::put('/repairs/{id}', [RepairController::class, 'update'])->name('repairs.update');
     Route::get('/archive', [RepairController::class, 'archived'])->name('repairs.archived');

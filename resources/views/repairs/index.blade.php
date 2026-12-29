@@ -21,12 +21,6 @@
         <p>Manage customer repair records and track their progress.</p>
     </div>
 
-    <a href="{{ route('repairs.create') }}"
-       class="primary-button pc-button"
-       style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 145px; height: 42px; padding: 0 18px;">
-        <span style="font-size: 18px;">+</span>
-        <span>Add Repair</span>
-    </a>
 </div>
 
 <p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a repair (or press and hold on a phone) to Edit, Archive or Delete it.</p>

@@ -54,15 +54,6 @@ class RepairController extends Controller
         return view('repairs.archive', compact('repairs'));
     }
 
-    public function create()
-    {
-        $customers = Customer::all();
-
-        $repairmen = \App\Models\User::repairmen();
-
-        return view('repairs.create', compact('customers', 'repairmen'));
-    }
-
     public function edit($id)
     {
         $repair = Repair::findOrFail($id);
@@ -103,34 +94,6 @@ class RepairController extends Controller
 
         return redirect()->route('repairs.index')
             ->with('success', 'Repair record updated successfully!');
-    }
-
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'customer_id' => 'required|exists:customers,id',
-            'repairman_id' => ['nullable', \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'repairman')],
-            'device_type' => 'required|string|max:255',
-            'brand' => 'required|string|max:255',
-            'model' => 'nullable|string|max:255',
-            'problem_description' => 'required|string',
-            'date_received' => 'required|date',
-        ]);
-
-        $repair = Repair::create($validated);
-
-        // First entry in the repair history
-        $repair->histories()->create([
-            'user_id' => $request->user()->id,
-            'from_status' => null,
-            'to_status' => $repair->status ?? 'Pending',
-            'note' => 'Repair received',
-        ]);
-
-        ActivityLog::record('repair_created', "Created repair #{$repair->id} ({$repair->brand} {$repair->model})");
-
-        return redirect()->route('repairs.index')
-            ->with('success', 'Repair record added successfully!');
     }
 
     public function destroy($id)

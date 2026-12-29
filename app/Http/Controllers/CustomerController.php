@@ -17,7 +17,8 @@ class CustomerController extends Controller
             $search = $request->search;
 
             $query->where(function ($q) use ($search) {
-                $q->where('first_name', 'like', "%{$search}%")
+                $q->where('code', 'like', "%{$search}%")
+                    ->orWhere('first_name', 'like', "%{$search}%")
                     ->orWhere('last_name', 'like', "%{$search}%")
                     ->orWhere('phone', 'like', "%{$search}%");
             });

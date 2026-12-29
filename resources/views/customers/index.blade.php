@@ -27,7 +27,7 @@
           style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px;">
 
         <input type="text" name="search" value="{{ request('search') }}"
-               placeholder="Search name or phone number..."
+               placeholder="Search ID, name or phone number..."
                style="flex: 1; min-width: 200px;">
 
         <button type="submit" class="primary-button pc-button"
@@ -48,9 +48,9 @@
 
             <thead>
                 <tr>
-                    <th style="width:10%;text-align:left;">ID</th>
-                    <th style="width:25%;text-align:left;">First Name</th>
-                    <th style="width:25%;text-align:left;">Last Name</th>
+                    <th style="width:16%;text-align:left;">Customer ID</th>
+                    <th style="width:22%;text-align:left;">First Name</th>
+                    <th style="width:22%;text-align:left;">Last Name</th>
                     <th style="width:25%;text-align:left;">Phone</th>
                 </tr>
             </thead>
@@ -62,7 +62,7 @@
                     <tr>
 
                         <td>
-                            {{ $customer->id }}
+                            {{ $customer->code }}
                         </td>
 
                         <td>

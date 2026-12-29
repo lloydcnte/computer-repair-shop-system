@@ -36,6 +36,13 @@
             @error('phone') <p style="color: #dc2626; font-size: 13px;">{{ $message }}</p> @enderror
         </div>
 
+        @if ($customer?->code)
+            <div class="form-group">
+                <label>Customer ID</label>
+                <input type="text" value="{{ $customer->code }}" disabled>
+            </div>
+        @endif
+
         <div class="form-group">
             <label>Username</label>
             <input type="text" value="{{ Auth::user()->username }}" disabled>

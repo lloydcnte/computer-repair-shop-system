@@ -31,6 +31,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 
+// Back from a customer's account to the staff account
+Route::post('/impersonate/leave', [CustomerController::class, 'leaveImpersonation'])->middleware('auth')->name('impersonate.leave');
+
 // Logout staff
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -111,6 +114,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     Route::get('/customers', [CustomerController::class, 'index'])
         ->name('customers.index');
+
+    Route::post('/customers/{id}/impersonate', [CustomerController::class, 'impersonate'])->name('customers.impersonate');
 
     Route::get('/customers/{id}/edit', [CustomerController::class, 'edit'])
     ->name('customers.edit');

@@ -557,6 +557,16 @@
         </nav>
     </div>
 
+    @if (session('impersonator_id'))
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 40px; background: #262626; color: #fff; font-size: 14px;">
+            <span>You are viewing the account of <strong>{{ Auth::user()->name }}</strong>.</span>
+            <form method="POST" action="{{ route('impersonate.leave') }}" style="margin: 0;">
+                @csrf
+                <button type="submit" style="padding: 6px 14px; border: 1px solid #fff; border-radius: 6px; background: transparent; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">Back to my account</button>
+            </form>
+        </div>
+    @endif
+
     <main class="main-container">
         @yield('content')
     </main>

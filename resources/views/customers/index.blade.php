@@ -19,7 +19,7 @@
     </div>
 @endif
 
-<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a customer (or press and hold on a phone) to Edit or Delete.</p>
+<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a customer (or press and hold on a phone) to open their account, Edit or Delete.</p>
 
 <div class="card list-page">
 
@@ -80,6 +80,11 @@
                         <td class="row-actions" style="display: none;">
 
                             <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;">
+
+                                <form method="POST" action="{{ route('customers.impersonate', $customer->id) }}" style="margin:0;">
+                                    @csrf
+                                    <button type="submit">Open account</button>
+                                </form>
 
                                 <a href="{{ route('customers.edit', $customer->id) }}"
                                    class="pc-button"

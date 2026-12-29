@@ -11,13 +11,6 @@
         <p>View and manage repair services and their costs.</p>
     </div>
 
-    <a href="{{ route('services.create') }}"
-       class="primary-button pc-button"
-       style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:155px;height:42px;padding:0 18px;text-decoration:none;">
-        <span style="font-size:18px;">+</span>
-        <span>Add Service</span>
-    </a>
-
 </div>
 
 @if(session('success'))

@@ -33,29 +33,7 @@ class ServiceController extends Controller
     }
 
     // Show the Add Service form
-    public function create()
-    {
-        $repairs = Repair::with('customer')->get();
-
-        return view('services.create', compact('repairs'));
-    }
-
     // Save a new service record
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'repair_id' => 'required|exists:repairs,id',
-            'service_name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'cost' => 'required|numeric|min:0',
-        ]);
-
-        Service::create($validated);
-
-        return redirect()->route('services.index')
-            ->with('success', 'Service record added successfully!');
-    }
-
     // Show the Edit Service form
     public function edit($id)
     {

@@ -15,6 +15,8 @@
     </div>
 @endif
 
+<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click a part (or press and hold on a phone) to Edit or Delete.</p>
+
 <div class="card list-page" style="margin-bottom:20px;">
     <form method="GET" action="{{ route('parts.index') }}"
           style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
@@ -67,14 +69,13 @@
             <thead>
                 <tr style="background:#e5e5e5;">
                     <th style="width:5%;padding:12px;text-align:left;">ID</th>
-                    <th style="width:14%;padding:12px;text-align:left;">Customer</th>
+                    <th style="width:17%;padding:12px;text-align:left;">Customer</th>
                     <th style="width:11%;padding:12px;text-align:left;">Device</th>
-                    <th style="width:14%;padding:12px;text-align:left;">Part Name</th>
+                    <th style="width:20%;padding:12px;text-align:left;">Part Name</th>
                     <th style="width:8%;padding:12px;text-align:left;">Quantity</th>
                     <th style="width:12%;padding:12px;text-align:left;">Unit Price</th>
                     <th style="width:12%;padding:12px;text-align:left;">Total</th>
                     <th style="width:11%;padding:12px;text-align:left;">Repair Status</th>
-                    <th style="width:13%;padding:12px;text-align:left;">Actions</th>
                 </tr>
             </thead>
 
@@ -115,7 +116,7 @@
                             {{ $part->repair->status ?? 'N/A' }}
                         </td>
 
-                        <td style="padding:12px;white-space:nowrap;">
+                        <td class="row-actions" style="display: none;">
                             <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;">
                                 <a href="{{ route('parts.edit', $part->id) }}"
                                    class="pc-button"
@@ -141,7 +142,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="9" style="padding:20px;text-align:center;color:#737373;">
+                        <td colspan="8" style="padding:20px;text-align:center;color:#737373;">
                             No part records found.
                         </td>
                     </tr>
@@ -151,5 +152,7 @@
         </table>
     </div>
 </div>
+
+@include('partials.row-menu')
 
 @endsection

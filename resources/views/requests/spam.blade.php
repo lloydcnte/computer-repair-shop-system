@@ -83,6 +83,46 @@
     </table>
 </div>
 
+<div class="card list-page" style="margin-bottom: 24px;">
+    <h3 style="margin: 0 0 14px; font-size: 16px;">Archived history ({{ $archivedHistory->count() }})</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Repair</th>
+                <th>Customer</th>
+                <th>Status Change</th>
+                <th>Archived</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($archivedHistory as $h)
+                <tr>
+                    <td>{{ $h->repair_id }}. {{ $h->repair?->brand }} {{ $h->repair?->model }}</td>
+                    <td>{{ $h->repair?->customer?->first_name }} {{ $h->repair?->customer?->last_name }}</td>
+                    <td>{{ $h->from_status ? $h->from_status . ' → ' : '' }}{{ $h->to_status }}</td>
+                    <td>{{ $h->archived_at->timezone(config('app.timezone'))->format('M d, Y') }}</td>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <form action="{{ route('history.restore', $h->id) }}" method="POST" style="display: inline; margin: 0;">
+                            @csrf
+                            <button type="submit" class="secondary-button">Restore</button>
+                        </form>
+                        <form action="{{ route('history.destroy', $h->id) }}" method="POST" style="display: inline; margin: 0;"
+                              onsubmit="return confirm('Delete this history entry for good?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="danger-button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="5" style="padding: 20px; text-align: center; color: #737373;">No archived history.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+
 <div class="card list-page">
     <h3 style="margin: 0 0 14px; font-size: 16px;">Spam sign-ups ({{ $spam->count() }})</h3>
 

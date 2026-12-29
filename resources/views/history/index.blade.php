@@ -9,6 +9,8 @@
     <p>Every status update made on a repair, recorded automatically.</p>
 </div>
 
+<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click an entry (or press and hold on a phone) to Archive or Delete it.</p>
+
 <div class="card list-page">
 
     <form method="GET" action="{{ route('history.index') }}"
@@ -92,6 +94,19 @@
                             @if ($h->user)<div style="font-size: 12px; color: #a3a3a3;">{{ $h->user->roleLabel() }}</div>@endif
                         </td>
                         <td style="color: #737373;">{{ $h->note }}</td>
+
+                        <td class="row-actions" style="display: none;">
+                            <form method="POST" action="{{ route('history.archive', $h->id) }}" style="margin: 0;">
+                                @csrf
+                                <button type="submit">Archive</button>
+                            </form>
+                            <form method="POST" action="{{ route('history.destroy', $h->id) }}" style="margin: 0;"
+                                  onsubmit="return confirm('Delete this history entry? This cannot be undone.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
@@ -102,5 +117,7 @@
         </table>
     </div>
 </div>
+
+@include('partials.row-menu')
 
 @endsection

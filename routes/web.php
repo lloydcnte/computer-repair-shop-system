@@ -75,6 +75,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::middleware(['auth', 'role:staff'])->group(function () {
 
     Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
+    Route::post('/history/{id}/archive', [HistoryController::class, 'archive'])->name('history.archive');
+    Route::post('/spam/history/{id}/restore', [HistoryController::class, 'restore'])->name('history.restore');
+    Route::delete('/history/{id}', [HistoryController::class, 'destroy'])->name('history.destroy');
 
     // Customer repair requests
     Route::get('/requests', [RepairRequestController::class, 'index'])->name('requests.index');

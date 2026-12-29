@@ -13,6 +13,11 @@ class RepairHistory extends Model
         'from_status',
         'to_status',
         'note',
+        'archived_at',
+    ];
+
+    protected $casts = [
+        'archived_at' => 'datetime',
     ];
 
     public function repair(): BelongsTo

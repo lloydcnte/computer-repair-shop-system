@@ -98,7 +98,9 @@ class AccountRequestController extends Controller
         $archivedRepairs = \App\Models\Repair::with('customer')->whereNotNull('archived_at')->latest('archived_at')->get();
         $archivedCustomers = Customer::whereNotNull('archived_at')->latest('archived_at')->get();
 
-        return view('requests.spam', compact('spam', 'archivedRepairs', 'archivedCustomers'));
+        $archivedHistory = \App\Models\RepairHistory::with(['repair.customer', 'user'])->whereNotNull('archived_at')->latest('archived_at')->limit(300)->get();
+
+        return view('requests.spam', compact('spam', 'archivedRepairs', 'archivedCustomers', 'archivedHistory'));
     }
 
     // Put a spam sign-up back in the verification list

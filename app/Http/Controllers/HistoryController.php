@@ -10,7 +10,7 @@ class HistoryController extends Controller
     // All repair status updates, newest first (admin and staff)
     public function index(Request $request)
     {
-        $query = RepairHistory::with(['repair.customer', 'user']);
+        $query = RepairHistory::with(['repair.customer', 'user'])->whereNull('archived_at');
 
         if ($request->filled('status')) {
             $query->where('to_status', $request->status);
@@ -34,5 +34,34 @@ class HistoryController extends Controller
         $histories = $query->latest()->latest('id')->limit(300)->get();
 
         return view('history.index', compact('histories'));
+    }
+
+    // Move an entry to the Spam page
+    public function archive($id)
+    {
+        $history = RepairHistory::findOrFail($id);
+        $history->update(['archived_at' => now()]);
+
+        \App\Models\ActivityLog::record('history_archived', "Archived a history entry of repair {$history->repair_id}");
+
+        return back()->with('success', 'History entry archived.');
+    }
+
+    public function restore($id)
+    {
+        $history = RepairHistory::findOrFail($id);
+        $history->update(['archived_at' => null]);
+
+        return back()->with('success', 'History entry restored.');
+    }
+
+    public function destroy($id)
+    {
+        $history = RepairHistory::findOrFail($id);
+        $history->delete();
+
+        \App\Models\ActivityLog::record('history_deleted', "Deleted a history entry of repair {$history->repair_id}");
+
+        return back()->with('success', 'History entry deleted.');
     }
 }

@@ -31,29 +31,6 @@ class PartController extends Controller
         return view('parts.index', compact('parts'));
     }
 
-    public function create()
-    {
-        $repairs = Repair::with('customer')->get();
-
-        return view('parts.create', compact('repairs'));
-    }
-
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'repair_id' => 'required|exists:repairs,id',
-            'part_name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'quantity' => 'required|integer|min:1',
-            'unit_price' => 'required|numeric|min:0',
-        ]);
-
-        Part::create($validated);
-
-        return redirect()->route('parts.index')
-            ->with('success', 'Part record added successfully!');
-    }
-
     public function edit($id)
     {
         $part = Part::findOrFail($id);

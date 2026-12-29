@@ -137,8 +137,6 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     // Part routes
     Route::get('/parts', [PartController::class, 'index'])->name('parts.index');
-    Route::get('/parts/create', [PartController::class, 'create'])->name('parts.create');
-    Route::post('/parts', [PartController::class, 'store'])->name('parts.store');
     Route::get('/parts/{id}/edit', [PartController::class, 'edit'])->name('parts.edit');
     Route::put('/parts/{id}', [PartController::class, 'update'])->name('parts.update');
     Route::delete('/parts/{id}', [PartController::class, 'destroy'])->name('parts.destroy');

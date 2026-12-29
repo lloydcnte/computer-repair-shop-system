@@ -7,10 +7,6 @@
         <h2 style="margin:0;">Manage Parts</h2>
         <p style="margin:6px 0 0;color:#737373;">Manage replacement parts used for repairs.</p>
     </div>
-
-    <a href="{{ route('parts.create') }}" class="primary-button pc-button" style="text-decoration:none;">
-        + Add Part
-    </a>
 </div>
 
 @if(session('success'))

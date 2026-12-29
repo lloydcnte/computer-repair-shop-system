@@ -75,7 +75,10 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     // Customer repair requests
     Route::get('/requests', [RepairRequestController::class, 'index'])->name('requests.index');
     Route::post('/requests/accounts/{id}/approve', [AccountRequestController::class, 'approve'])->name('requests.accounts.approve');
-    Route::post('/requests/accounts/{id}/reject', [AccountRequestController::class, 'reject'])->name('requests.accounts.reject');
+    Route::post('/requests/accounts/{id}/spam', [AccountRequestController::class, 'spam'])->name('requests.accounts.spam');
+    Route::get('/spam', [AccountRequestController::class, 'spamIndex'])->name('spam.index');
+    Route::post('/spam/{id}/restore', [AccountRequestController::class, 'restore'])->name('spam.restore');
+    Route::delete('/spam/{id}', [AccountRequestController::class, 'destroy'])->name('spam.destroy');
     Route::post('/requests/{id}/assign', [RepairRequestController::class, 'assign'])->name('requests.assign');
     Route::post('/requests/{id}/approve', [RepairRequestController::class, 'approve'])->name('requests.approve');
     Route::post('/requests/{id}/reject', [RepairRequestController::class, 'reject'])->name('requests.reject');

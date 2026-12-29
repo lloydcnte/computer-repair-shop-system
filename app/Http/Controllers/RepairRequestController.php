@@ -31,7 +31,7 @@ class RepairRequestController extends Controller
         $matches = Customer::whereIn('email', $accountPending->pluck('email'))->get()->keyBy(fn ($c) => strtolower($c->email));
 
         $accountReviewed = AccountRequest::with('reviewer')
-            ->where('status', '!=', 'Pending')
+            ->where('status', 'Approved')
             ->latest('reviewed_at')
             ->limit(30)
             ->get();

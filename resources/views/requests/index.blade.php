@@ -56,11 +56,9 @@
                     <button type="submit" class="primary-button pc-button" style="height: 38px; padding: 0 16px;">Verify &amp; Create Account</button>
                 </form>
 
-                <form method="POST" action="{{ route('requests.accounts.reject', $acc->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <form method="POST" action="{{ route('requests.accounts.spam', $acc->id) }}">
                     @csrf
-                    <input type="text" name="reject_reason" maxlength="500" placeholder="Reason (optional)"
-                           style="height: 38px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
-                    <button type="submit" class="logout-button" style="height: 38px;">Reject</button>
+                    <button type="submit" class="logout-button" style="height: 38px;">Move to Spam</button>
                 </form>
             </div>
         </div>
@@ -69,12 +67,12 @@
     @endforelse
 
     @if ($accountReviewed->isNotEmpty())
-        <h4 style="margin: 22px 0 8px; font-size: 13px; color: #737373;">Recently verified / rejected</h4>
+        <h4 style="margin: 22px 0 8px; font-size: 13px; color: #737373;">Recently verified</h4>
         @foreach ($accountReviewed as $acc)
             <div style="padding: 8px 0; border-top: 1px solid #f5f5f5; font-size: 13px;">
                 {{ $acc->name }} <span style="color:#a3a3a3;">({{ $acc->username }})</span>
                 &middot;
-                <span style="font-weight:700; color: {{ $acc->status === 'Approved' ? '#15803d' : '#b91c1c' }};">{{ $acc->status === 'Approved' ? 'Verified' : 'Rejected' }}</span>
+                <span style="font-weight:700; color: #15803d;">Verified</span>
                 <span style="color:#a3a3a3;">by {{ $acc->reviewer?->name ?? 'Unknown' }}</span>
             </div>
         @endforeach

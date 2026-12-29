@@ -58,7 +58,7 @@ class AuthController extends Controller
         if ($pending && ! $user && Hash::check($credentials['password'], $pending->password)) {
             $message = match ($pending->status) {
                 'Pending' => 'Your account is still waiting for verification by the staff.',
-                'Rejected' => 'Your registration was rejected.' . ($pending->reject_reason ? " Reason: {$pending->reject_reason}" : ''),
+                'Spam', 'Rejected' => 'Your registration was not approved.',
                 default => null,
             };
 

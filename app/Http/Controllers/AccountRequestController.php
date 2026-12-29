@@ -67,7 +67,8 @@ class AccountRequestController extends Controller
         return back()->with('success', 'Customer verified. Their account has been created.');
     }
 
-    public function reject(Request $request, $id)
+    // Move a sign-up to the Spam page
+    public function spam(Request $request, $id)
     {
         $accountRequest = AccountRequest::findOrFail($id);
 
@@ -75,19 +76,57 @@ class AccountRequestController extends Controller
             return back()->with('error', 'This registration was already reviewed.');
         }
 
-        $data = $request->validate([
-            'reject_reason' => 'nullable|string|max:500',
-        ]);
-
         $accountRequest->update([
-            'status' => 'Rejected',
-            'reject_reason' => $data['reject_reason'] ?? null,
+            'status' => 'Spam',
             'reviewed_by' => $request->user()->id,
             'reviewed_at' => now(),
         ]);
 
-        ActivityLog::record('account_rejected', "Rejected registration of {$accountRequest->name} ({$accountRequest->email})");
+        ActivityLog::record('account_spam', "Moved registration of {$accountRequest->name} ({$accountRequest->username}) to spam");
 
-        return back()->with('success', 'Registration rejected.');
+        return back()->with('success', 'Moved to spam.');
+    }
+
+    // The Spam page
+    public function spamIndex()
+    {
+        $spam = AccountRequest::with('reviewer')
+            ->whereIn('status', ['Spam', 'Rejected'])
+            ->latest('reviewed_at')
+            ->get();
+
+        return view('requests.spam', compact('spam'));
+    }
+
+    // Put a spam sign-up back in the verification list
+    public function restore($id)
+    {
+        $accountRequest = AccountRequest::findOrFail($id);
+
+        if (! in_array($accountRequest->status, ['Spam', 'Rejected'])) {
+            return back();
+        }
+
+        $accountRequest->update(['status' => 'Pending', 'reviewed_by' => null, 'reviewed_at' => null]);
+
+        ActivityLog::record('account_restored', "Restored registration of {$accountRequest->name} ({$accountRequest->username}) from spam");
+
+        return back()->with('success', 'Moved back to verification.');
+    }
+
+    // Delete a spam sign-up for good
+    public function destroy($id)
+    {
+        $accountRequest = AccountRequest::findOrFail($id);
+
+        if (! in_array($accountRequest->status, ['Spam', 'Rejected'])) {
+            return back();
+        }
+
+        $accountRequest->delete();
+
+        ActivityLog::record('account_deleted', "Deleted spam registration of {$accountRequest->name} ({$accountRequest->username})");
+
+        return back()->with('success', 'Deleted.');
     }
 }

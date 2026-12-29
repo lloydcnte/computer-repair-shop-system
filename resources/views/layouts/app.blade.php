@@ -533,6 +533,11 @@
                 Archive
             </a>
 
+            <a href="{{ route('spam.index') }}"
+               class="nav-link {{ request()->routeIs('spam.index') ? 'active' : '' }}">
+                Spam
+            </a>
+
             <a href="{{ route('history.index') }}"
                class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}">
                 Repair History

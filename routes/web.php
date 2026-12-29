@@ -32,7 +32,7 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 
 // Back from a customer's account to the staff account
-Route::post('/impersonate/leave', [CustomerController::class, 'leaveImpersonation'])->middleware('auth')->name('impersonate.leave');
+Route::post('/impersonate/leave', [UserController::class, 'leaveImpersonation'])->middleware('auth')->name('impersonate.leave');
 
 // Logout staff
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -40,6 +40,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     // Dashboard (temporary placeholder)
 // Admin portal (admin only): user management
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::post('users/{user}/impersonate', [UserController::class, 'impersonate'])->name('admin.users.impersonate');
     Route::patch('users/{user}/salary', [UserController::class, 'updateSalary'])->name('admin.users.salary');
     Route::patch('users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('admin.users.reset');
     Route::get('activity', [ActivityLogController::class, 'index'])->name('admin.activity');
@@ -114,8 +115,6 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     Route::get('/customers', [CustomerController::class, 'index'])
         ->name('customers.index');
-
-    Route::post('/customers/{id}/impersonate', [CustomerController::class, 'impersonate'])->name('customers.impersonate');
 
     Route::get('/customers/{id}/edit', [CustomerController::class, 'edit'])
     ->name('customers.edit');

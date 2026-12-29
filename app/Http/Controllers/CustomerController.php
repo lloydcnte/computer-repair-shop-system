@@ -31,48 +31,6 @@ class CustomerController extends Controller
 
     // Show the Add Customer form
     // Save a new customer
-    // Staff opens the customer's own account to see what the customer sees
-    public function impersonate(Request $request, $id)
-    {
-        $customer = Customer::findOrFail($id);
-
-        $user = \App\Models\User::where('role', 'customer')
-            ->whereRaw('LOWER(email) = ?', [strtolower((string) $customer->email)])
-            ->first();
-
-        if (! $user) {
-            return back()->with('success', 'This customer has no account to open.');
-        }
-
-        if (! $user->is_active) {
-            return back()->with('success', 'This customer account is deactivated.');
-        }
-
-        $staff = $request->user();
-
-        ActivityLog::record('impersonate_start', "Opened the account of {$customer->first_name} {$customer->last_name}");
-
-        $request->session()->put('impersonator_id', $staff->id);
-        \Illuminate\Support\Facades\Auth::login($user);
-
-        return redirect()->route('my-repairs');
-    }
-
-    // Back to the staff's own account
-    public function leaveImpersonation(Request $request)
-    {
-        $staffId = $request->session()->pull('impersonator_id');
-        $staff = $staffId ? \App\Models\User::find($staffId) : null;
-
-        if (! $staff || ! in_array($staff->role, ['admin', 'staff']) || ! $staff->is_active) {
-            return redirect()->route('my-repairs');
-        }
-
-        \Illuminate\Support\Facades\Auth::login($staff);
-
-        return redirect()->route('customers.index');
-    }
-
     // Show the Edit Customer form
     public function edit($id)
     {

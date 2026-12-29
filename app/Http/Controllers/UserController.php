@@ -18,11 +18,15 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        // The admin page only manages staff and repairmen
-        $query = User::query()->whereIn('role', self::CREATABLE)->orderBy('name');
+        // The admin page manages staff and repairmen. The Customers tab only lists customer accounts to open.
+        $query = User::query()->orderBy('name');
 
-        if ($request->filled('role') && in_array($request->role, self::CREATABLE, true)) {
+        if ($request->role === 'customer') {
+            $query->where('role', 'customer');
+        } elseif ($request->filled('role') && in_array($request->role, self::CREATABLE, true)) {
             $query->where('role', $request->role);
+        } else {
+            $query->whereIn('role', self::CREATABLE);
         }
 
         if ($request->filled('search')) {
@@ -44,6 +48,42 @@ class UserController extends Controller
             'payroll' => User::whereIn('role', self::CREATABLE)->where('is_active', true)->sum('salary'),
             'roles' => self::ROLES,
         ]);
+    }
+
+    // Manager opens a staff, repairman or customer account to see what they see
+    public function impersonate(Request $request, User $user)
+    {
+        abort_unless(in_array($user->role, ['staff', 'repairman', 'customer'], true), 404);
+
+        if (! $user->is_active) {
+            return back()->with('error', 'This account is deactivated.');
+        }
+
+        ActivityLog::record('impersonate_start', "Opened the account of {$user->name} ({$user->username})");
+
+        $request->session()->put('impersonator_id', $request->user()->id);
+        \Illuminate\Support\Facades\Auth::login($user);
+
+        return redirect()->route(match ($user->role) {
+            'staff' => 'dashboard',
+            'repairman' => 'repairman.jobs',
+            default => 'my-repairs',
+        });
+    }
+
+    // Back to the manager's own account
+    public function leaveImpersonation(Request $request)
+    {
+        $managerId = $request->session()->pull('impersonator_id');
+        $manager = $managerId ? User::find($managerId) : null;
+
+        if (! $manager || $manager->role !== 'admin' || ! $manager->is_active) {
+            return redirect('/');
+        }
+
+        \Illuminate\Support\Facades\Auth::login($manager);
+
+        return redirect()->route('admin.users.index');
     }
 
     public function create()

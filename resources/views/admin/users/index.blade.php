@@ -55,10 +55,10 @@
         <div class="error-message">{{ session('error') }}</div>
     @endif
 
-    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to Edit, Deactivate, Reset Password or Delete.</p>
+    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to open their account, Edit, Deactivate, Reset Password or Delete.</p>
 
     @php
-        $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen'];
+        $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
         $salaryTab = request('tab') === 'salary';
         $current = request('role', '');
     @endphp
@@ -166,6 +166,14 @@
                         <td data-label="Created" style="padding: 10px; color: #737373;">{{ $u->created_at?->format('M d, Y') }}</td>
                         <td class="row-actions" style="display: none;">
                             <div style="display: inline-flex; gap: 8px; align-items: center;">
+                                @if ($u->is_active)
+                                    <form method="POST" action="{{ route('admin.users.impersonate', $u->id) }}" style="margin:0;">
+                                        @csrf
+                                        <button type="submit">Open account</button>
+                                    </form>
+                                @endif
+
+                                @if ($u->role !== 'customer')
                                 <a href="{{ route('admin.users.edit', $u->id) }}"
                                    style="display:inline-flex;align-items:center;justify-content:center;width:65px;height:34px;background:#262626;color:#fff;font-size:14px;border-radius:5px;text-decoration:none;">
                                     Edit
@@ -201,6 +209,7 @@
                                             Delete
                                         </button>
                                     </form>
+                                @endif
                                 @endif
                             </div>
                         </td>

@@ -43,6 +43,12 @@ class CustomerController extends Controller
     {
         $customer = Customer::findOrFail($id);
 
+        foreach (['first_name', 'last_name'] as $field) {
+            if ($request->filled($field)) {
+                $request->merge([$field => mb_convert_case(trim((string) $request->input($field)), MB_CASE_TITLE, 'UTF-8')]);
+            }
+        }
+
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',

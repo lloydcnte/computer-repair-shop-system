@@ -85,6 +85,12 @@ class AuthController extends Controller
     {
         $request->merge(['username' => strtolower(trim((string) $request->input('username')))]);
 
+        foreach (['first_name', 'last_name'] as $field) {
+            if ($request->filled($field)) {
+                $request->merge([$field => mb_convert_case(trim((string) $request->input($field)), MB_CASE_TITLE, 'UTF-8')]);
+            }
+        }
+
         $data = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',

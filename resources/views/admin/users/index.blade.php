@@ -55,7 +55,7 @@
         <div class="error-message">{{ session('error') }}</div>
     @endif
 
-    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to open their account, Edit, Deactivate, Reset Password or Delete.</p>
+    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to open their account, Edit, Deactivate, Reset Password or Delete. Customers can be opened or deleted.</p>
 
     @php
         $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
@@ -212,6 +212,15 @@
                                         </button>
                                     </form>
                                 @endif
+                                @endif
+
+                                @if ($u->role === 'customer')
+                                    <form method="POST" action="{{ route('admin.users.destroy', $u->id) }}" style="margin:0;"
+                                          onsubmit="return confirm('Delete this customer account? All their repairs and requests will be deleted too. This cannot be undone.');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit">Delete</button>
+                                    </form>
                                 @endif
                             </div>
                         </td>

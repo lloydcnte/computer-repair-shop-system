@@ -103,7 +103,7 @@
         var fileInput = document.getElementById('pm-avatar');
         var saveBtn = document.getElementById('pm-save');
         var toast = document.getElementById('pm-toast');
-        var url = @json(route('repairman.profile.update'));
+        var url = @json(route('profile.update'));
 
         // What is currently saved (used by Cancel)
         var saved = {

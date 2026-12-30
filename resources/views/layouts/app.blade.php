@@ -463,7 +463,7 @@
                 <div class="user-dropdown">
                     <div class="user-dropdown-name">{{ Auth::user()->name }}</div>
                     <div class="user-dropdown-role">{{ Auth::user()->roleLabel() }}</div>
-                    @if (Auth::user()->role === 'repairman')
+                    @if (in_array(Auth::user()->role, ['staff', 'repairman']))
                         <button type="button" class="logout-button" data-open-profile
                                 style="margin-bottom: 8px; background: #fff; color: #262626; border: 1px solid #d4d4d4;">My Profile</button>
                     @endif
@@ -574,7 +574,7 @@
         @yield('content')
     </main>
 
-    @if (Auth::user()->role === 'repairman')
+    @if (in_array(Auth::user()->role, ['staff', 'repairman']))
         @include('partials.profile-modal')
     @endif
 

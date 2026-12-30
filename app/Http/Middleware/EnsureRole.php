@@ -27,7 +27,7 @@ class EnsureRole
             $request->session()->regenerateToken();
 
             return redirect()->route('login')
-                ->withErrors(['email' => 'Your account has been deactivated. Please contact the admin.']);
+                ->withErrors(['username' => 'Your account has been deactivated. Please contact the admin.']);
         }
 
         if (! in_array($user->role, $roles, true)) {

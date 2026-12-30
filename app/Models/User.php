@@ -23,6 +23,12 @@ class User extends Authenticatable
         return $role === 'admin' ? 'Manager' : ucfirst((string) $role);
     }
 
+    // Public URL of the profile picture (null when none was uploaded)
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? asset('avatars/' . $this->avatar) : null;
+    }
+
     public function roleLabel(): string
     {
         return static::labelFor($this->role);

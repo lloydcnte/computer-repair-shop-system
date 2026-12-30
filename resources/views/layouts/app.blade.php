@@ -453,12 +453,20 @@
 
         <div class="header-right">
             <details class="user-menu">
-                <summary class="user-avatar" title="{{ Auth::user()->name }}">
-                    {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
+                <summary class="user-avatar" title="{{ Auth::user()->name }}" style="overflow: hidden;">
+                    @if (Auth::user()->avatarUrl())
+                        <img src="{{ Auth::user()->avatarUrl() }}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">
+                    @else
+                        {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
+                    @endif
                 </summary>
                 <div class="user-dropdown">
                     <div class="user-dropdown-name">{{ Auth::user()->name }}</div>
                     <div class="user-dropdown-role">{{ Auth::user()->roleLabel() }}</div>
+                    @if (Auth::user()->role === 'repairman')
+                        <button type="button" class="logout-button" data-open-profile
+                                style="margin-bottom: 8px; background: #fff; color: #262626; border: 1px solid #d4d4d4;">My Profile</button>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="logout-button">Logout</button>
@@ -565,6 +573,10 @@
     <main class="main-container">
         @yield('content')
     </main>
+
+    @if (Auth::user()->role === 'repairman')
+        @include('partials.profile-modal')
+    @endif
 
     <footer class="app-footer">
         PCService &copy; {{ date('Y') }} | Computer Repair Shop Management System

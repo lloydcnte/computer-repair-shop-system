@@ -55,6 +55,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
 // Repairman portal (repairman only)
 Route::middleware(['auth', 'role:repairman'])->group(function () {
     Route::get('/repairman', [RepairmanController::class, 'index'])->name('repairman.jobs');
+    Route::post('/repairman/profile', [RepairmanController::class, 'updateProfile'])->name('repairman.profile.update');
     Route::put('/repairman/repairs/{id}/status', [RepairmanController::class, 'updateStatus'])->name('repairman.status');
     Route::post('/repairman/repairs/{id}/materials', [RepairmanController::class, 'addMaterial'])->name('repairman.materials.add');
     Route::delete('/repairman/repairs/{id}/materials/{partId}', [RepairmanController::class, 'removeMaterial'])->name('repairman.materials.remove');

@@ -140,4 +140,62 @@ class RepairmanController extends Controller
 
         return back()->with('open_repair', $repair->id)->with('success', 'Service fee removed.');
     }
+
+    // The repairman edits his own profile from the My Profile modal
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $request->merge([
+            'username' => strtolower(trim((string) $request->input('username'))),
+            'name' => trim((string) $request->input('name')),
+        ]);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9_.-]+$/', \Illuminate\Validation\Rule::unique('users', 'username')->ignore($user->id)],
+            'phone' => ['required', 'regex:/^\d{11}$/'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'phone.regex' => 'Contact number must be exactly 11 digits.',
+            'username.regex' => 'Username may only contain letters, numbers, dots, dashes and underscores.',
+            'avatar.image' => 'The profile picture must be an image.',
+            'avatar.max' => 'The profile picture must not be larger than 2 MB.',
+        ]);
+
+        if ($request->hasFile('avatar')) {
+            $dir = public_path('avatars');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+
+            $file = $request->file('avatar');
+            $filename = $user->id . '-' . time() . '.' . $file->extension();
+            $file->move($dir, $filename);
+
+            if ($user->avatar && is_file($dir . '/' . $user->avatar)) {
+                @unlink($dir . '/' . $user->avatar);
+            }
+
+            $user->avatar = $filename;
+        }
+
+        $user->name = $data['name'];
+        $user->username = $data['username'];
+        $user->phone = $data['phone'];
+        $user->save();
+
+        \App\Models\ActivityLog::record('profile_updated', 'Updated own profile');
+
+        return response()->json([
+            'message' => 'Profile updated successfully.',
+            'user' => [
+                'name' => $user->name,
+                'username' => $user->username,
+                'phone' => $user->phone,
+                'avatar_url' => $user->avatarUrl(),
+                'initial' => strtoupper(mb_substr($user->name, 0, 1)),
+            ],
+        ]);
+    }
 }

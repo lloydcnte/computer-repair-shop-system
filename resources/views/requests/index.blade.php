@@ -101,8 +101,6 @@
 
                 <form method="POST" action="{{ route('requests.reject', $req->id) }}" style="display: flex; gap: 8px; flex-wrap: wrap;">
                     @csrf
-                    <input type="text" name="reject_reason" maxlength="500" placeholder="Reason (optional)"
-                           style="height: 38px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 7px; font-size: 13px;">
                     <button type="submit" class="logout-button" style="height: 38px;">Reject</button>
                 </form>
             </div>

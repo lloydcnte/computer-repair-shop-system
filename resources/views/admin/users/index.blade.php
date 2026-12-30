@@ -90,7 +90,7 @@
                 <tbody>
                     @forelse ($salaryUsers as $u)
                         <tr style="border-bottom: 1px solid #f5f5f5;">
-                            <td data-label="Name" style="padding: 10px;">{{ $u->name }}</td>
+                            <td data-label="Name" style="padding: 10px;"><span style="display: inline-flex; align-items: center; gap: 10px;">@include('partials.user-avatar')<span>{{ $u->name }}</span></span></td>
                             <td data-label="Role" style="padding: 10px;">{{ $u->roleLabel() }}</td>
                             <td data-label="Monthly Salary" style="padding: 10px;">
                                 <form method="POST" action="{{ route('admin.users.salary', $u->id) }}" style="display: flex; gap: 8px; margin: 0;">
@@ -140,8 +140,10 @@
                     @endphp
                     <tr style="border-bottom: 1px solid #f5f5f5;">
                         <td data-label="Name" style="padding: 10px;">
-                            {{ $u->name }}
-                            @if ($u->id === Auth::id()) <span style="color:#a3a3a3;">(you)</span> @endif
+                            <span style="display: inline-flex; align-items: center; gap: 10px;">
+                                @include('partials.user-avatar')
+                                <span>{{ $u->name }}@if ($u->id === Auth::id()) <span style="color:#a3a3a3;">(you)</span> @endif</span>
+                            </span>
                         </td>
                         <td data-label="Username" style="padding: 10px;">{{ $u->username }}</td>
                         <td data-label="Role" style="padding: 10px;">

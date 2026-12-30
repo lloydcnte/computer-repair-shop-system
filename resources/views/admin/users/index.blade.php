@@ -5,7 +5,6 @@
 @push('styles')
 <style>
     @media (max-width: 700px) {
-        td.name-col { text-align: right !important; }
         .table-scroll > table.stack { min-width: 0; }
         table.stack thead { display: none; }
         table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
@@ -83,7 +82,7 @@
             <table class="stack" style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <thead>
                     <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
-                        <th class="name-col" style="padding: 10px; text-align: center;">Name</th>
+                        <th class="name-col" style="padding: 10px; text-align: left;">Name</th>
                         <th style="padding: 10px;">Role</th>
                         <th style="padding: 10px;">Monthly Salary (&#8369;)</th>
                     </tr>
@@ -91,7 +90,7 @@
                 <tbody>
                     @forelse ($salaryUsers as $u)
                         <tr style="border-bottom: 1px solid #f5f5f5;">
-                            <td data-label="Name" class="name-col" style="padding: 10px; text-align: center;"><span style="display: inline-flex; align-items: center; gap: 10px;">@include('partials.user-avatar')<span>{{ $u->name }}</span></span></td>
+                            <td data-label="Name" class="name-col" style="padding: 10px; text-align: left;"><span style="display: flex; align-items: center; gap: 12px;">@include('partials.user-avatar')<span>{{ $u->name }}</span></span></td>
                             <td data-label="Role" style="padding: 10px;">{{ $u->roleLabel() }}</td>
                             <td data-label="Monthly Salary" style="padding: 10px;">
                                 <form method="POST" action="{{ route('admin.users.salary', $u->id) }}" style="display: flex; gap: 8px; margin: 0;">
@@ -126,7 +125,7 @@
         <table class="stack" style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
                 <tr style="text-align: left; color: #737373; border-bottom: 1px solid #e5e5e5;">
-                    <th class="name-col" style="padding: 10px; text-align: center;">Name</th>
+                    <th class="name-col" style="padding: 10px; text-align: left;">Name</th>
                     <th style="padding: 10px;">Username</th>
                     <th style="padding: 10px;">Role</th>
                     <th style="padding: 10px;">Status</th>
@@ -140,8 +139,8 @@
                         $colors = ['admin' => '#7c3aed', 'staff' => '#262626', 'repairman' => '#404040', 'customer' => '#059669'];
                     @endphp
                     <tr style="border-bottom: 1px solid #f5f5f5;">
-                        <td data-label="Name" class="name-col" style="padding: 10px; text-align: center;">
-                            <span style="display: inline-flex; align-items: center; gap: 10px;">
+                        <td data-label="Name" class="name-col" style="padding: 10px; text-align: left;">
+                            <span style="display: flex; align-items: center; gap: 12px;">
                                 @include('partials.user-avatar')
                                 <span>{{ $u->name }}@if ($u->id === Auth::id()) <span style="color:#a3a3a3;">(you)</span> @endif</span>
                             </span>

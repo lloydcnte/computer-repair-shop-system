@@ -101,6 +101,7 @@
             @endif
         </div>
 
+        @if ($repair->status === 'Completed' || $repair->services->isNotEmpty())
         <div class="mat">
             <h4>Service fee</h4>
 
@@ -141,6 +142,7 @@
             </form>
             @endif
         </div>
+        @endif
 
         @php
             $materialsTotal = $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price);

@@ -224,6 +224,16 @@
                 padding: 32px 24px;
             }
         }
+
+        .back-home {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; box-sizing: border-box; height: 46px; margin-top: 20px;
+            border: 1px solid #d4d4d4; border-radius: 10px;
+            background: transparent; color: #404040;
+            font-size: 15px; font-weight: 600; text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .back-home:hover, .back-home:focus-visible { background: #f5f5f5; border-color: #a3a3a3; outline: none; }
     </style>
     @include("partials.theme")
 </head>
@@ -308,8 +318,12 @@
             <p class="switch-link">Don't have an account? <a href="{{ url('/register') }}">Create account</a></p>
         @endif
 
+        <a href="{{ url('/') }}" class="back-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to home
+        </a>
+
         <div class="footer">
-            <a href="{{ url('/') }}" style="color:#737373;text-decoration:none;">&larr; Back to home</a><br><br>
             PCService &copy; {{ date('Y') }} | Authorized Staff Only
         </div>
 

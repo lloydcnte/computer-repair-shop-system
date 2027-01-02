@@ -33,7 +33,7 @@
             <label>Role</label>
             <select name="role" required {{ $user && $user->id === Auth::id() ? 'disabled' : '' }}>
                 @foreach ($roles as $r)
-                    <option value="{{ $r }}" {{ old('role', $user->role ?? 'staff') == $r ? 'selected' : '' }}>{{ $r === 'staff' ? 'Front Desk (handles customers)' : \App\Models\User::labelFor($r) }}</option>
+                    <option value="{{ $r }}" {{ old('role', $user->role ?? 'staff') == $r ? 'selected' : '' }}>{{ $r === 'staff' ? 'Front Desk' : \App\Models\User::labelFor($r) }}</option>
                 @endforeach
             </select>
             {{-- disabled selects are not submitted, so send the current role for yourself --}}

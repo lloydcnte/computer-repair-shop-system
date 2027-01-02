@@ -39,28 +39,34 @@ class RepairmanController extends Controller
 
         $data = $request->validate([
             'status' => 'required|in:Pending,In Progress,Completed,Cancelled',
-            'parts_eta' => 'nullable|date|after_or_equal:today',
+            'parts_eta' => 'nullable|required_with:parts_eta_end|date',
+            'parts_eta_end' => 'nullable|date|after_or_equal:parts_eta',
         ], [
-            'parts_eta.after_or_equal' => 'The estimated arrival date cannot be in the past.',
+            'parts_eta.required_with' => 'Choose the first date of the range.',
+            'parts_eta_end.after_or_equal' => 'The last date must be the same as or after the first date.',
         ]);
 
         // A finished or cancelled repair is no longer waiting for a part
-        $newEta = in_array($data['status'], ['Completed', 'Cancelled'], true) ? null : ($data['parts_eta'] ?? null);
-        $oldEta = $repair->parts_eta?->format('Y-m-d');
-        $newEtaText = $newEta ? \Illuminate\Support\Carbon::parse($newEta)->format('Y-m-d') : null;
+        $finished = in_array($data['status'], ['Completed', 'Cancelled'], true);
+        $newFrom = $finished ? null : ($data['parts_eta'] ?? null);
+        $newTo = $newFrom ? ($data['parts_eta_end'] ?? null) : null;
 
-        if ($data['status'] === $repair->status && $newEtaText === $oldEta) {
+        $oldText = $repair->partsEtaText();
+        $probe = new Repair(['parts_eta' => $newFrom, 'parts_eta_end' => $newTo]);
+        $newText = $probe->partsEtaText();
+
+        if ($data['status'] === $repair->status && $newText === $oldText) {
             return back()->with('open_repair', $repair->id)->with('success', 'No changes made.');
         }
 
         $note = null;
-        if ($newEtaText && $newEtaText !== $oldEta) {
-            $note = 'Waiting for replacement part. Estimated arrival: ' . \Illuminate\Support\Carbon::parse($newEta)->format('M d, Y');
-        } elseif ($oldEta && ! $newEtaText) {
+        if ($newText && $newText !== $oldText) {
+            $note = 'Waiting for replacement part. Estimated arrival: ' . $newText;
+        } elseif ($oldText && ! $newText) {
             $note = 'No longer waiting for a replacement part';
         }
 
-        $repair->update(['parts_eta' => $newEta]);
+        $repair->update(['parts_eta' => $newFrom, 'parts_eta_end' => $newTo]);
         $repair->recordStatus($data['status'], $request->user(), $note);
 
         \App\Models\ActivityLog::record('repair_status', "Repair {$repair->id} set to {$data['status']}");

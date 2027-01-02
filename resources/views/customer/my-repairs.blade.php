@@ -138,7 +138,7 @@
         @if ($repair->service_type)<p class="repair-problem" style="margin-bottom:0;"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
         <p class="repair-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
         @if ($repair->parts_eta)
-            <p class="repair-problem"><strong>Waiting for replacement part.</strong> Estimated arrival: {{ $repair->parts_eta->format('M d, Y') }}</p>
+            <p class="repair-problem"><strong>Waiting for replacement part.</strong> Estimated arrival: {{ $repair->partsEtaText() }}</p>
         @endif
 
         @if ($stage > 0)

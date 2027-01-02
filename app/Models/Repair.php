@@ -20,13 +20,40 @@ class Repair extends Model
         'picked_up_at',
         'archived_at',
         'parts_eta',
+        'parts_eta_end',
     ];
 
     protected $casts = [
         'picked_up_at' => 'datetime',
         'archived_at' => 'datetime',
         'parts_eta' => 'date',
+        'parts_eta_end' => 'date',
     ];
+
+    // "Jan 10, 2027" or "Jan 10 - 15, 2027" or "Jan 28 - Feb 2, 2027"
+    public function partsEtaText(): ?string
+    {
+        $from = $this->parts_eta;
+        $to = $this->parts_eta_end;
+
+        if (! $from) {
+            return null;
+        }
+
+        if (! $to || $to->isSameDay($from)) {
+            return $from->format('M d, Y');
+        }
+
+        if ($from->year !== $to->year) {
+            return $from->format('M d, Y') . ' - ' . $to->format('M d, Y');
+        }
+
+        if ($from->month !== $to->month) {
+            return $from->format('M d') . ' - ' . $to->format('M d, Y');
+        }
+
+        return $from->format('M d') . ' - ' . $to->format('d, Y');
+    }
 
     public function customer(): BelongsTo
     {

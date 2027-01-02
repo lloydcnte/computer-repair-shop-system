@@ -23,7 +23,7 @@
             @endif
             <div><span>Problem</span><p>{{ $repair->problem_description }}</p></div>
             @if ($repair->parts_eta)
-                <div><span>Waiting for replacement part</span><p>Estimated arrival {{ $repair->parts_eta->format('M d, Y') }}</p></div>
+                <div><span>Waiting for replacement part</span><p>Estimated arrival {{ $repair->partsEtaText() }}</p></div>
             @endif
         </div>
 
@@ -37,10 +37,15 @@
                 @endforeach
             </select>
 
-            <label class="eta-field">
-                <span>Waiting for replacement part</span>
-                <input type="date" name="parts_eta" value="{{ $repair->parts_eta?->format('Y-m-d') }}" min="{{ now()->timezone(config('app.timezone'))->format('Y-m-d') }}" title="Estimated arrival date of the part. Leave empty if not waiting.">
-            </label>
+            @php $today = now()->timezone(config('app.timezone'))->format('Y-m-d'); @endphp
+            <div class="eta-field">
+                <span>Waiting for replacement part &middot; estimated arrival (from - to)</span>
+                <div class="eta-range">
+                    <input type="date" name="parts_eta" value="{{ $repair->parts_eta?->format('Y-m-d') }}" min="{{ $today }}" title="First possible arrival date">
+                    <em>to</em>
+                    <input type="date" name="parts_eta_end" value="{{ $repair->parts_eta_end?->format('Y-m-d') }}" min="{{ $today }}" title="Last possible arrival date (optional)">
+                </div>
+            </div>
 
             <button type="submit">Update Status</button>
         </form>

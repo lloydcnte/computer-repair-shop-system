@@ -29,9 +29,11 @@
 
     .status-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
     .status-form select, .status-form input[type=text] { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 15px; background: #fff; }
-    .eta-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
+    .eta-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 300px; }
     .eta-field span { font-size: 12px; font-weight: 600; color: #525252; }
-    .eta-field input { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 15px; background: #fff; }
+    .eta-range { display: flex; align-items: center; gap: 8px; }
+    .eta-range em { font-style: normal; font-size: 14px; color: #737373; }
+    .eta-field input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 15px; background: #fff; }
     .status-form { align-items: flex-end; }
     .status-form button { height: 46px; padding: 0 22px; border: none; border-radius: 8px; background: #262626; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
     .status-form button:hover { background: #000000; }
@@ -80,6 +82,12 @@
 @endif
 
 @error('status')
+    <div class="error-message">{{ $message }}</div>
+@enderror
+@error('parts_eta')
+    <div class="error-message">{{ $message }}</div>
+@enderror
+@error('parts_eta_end')
     <div class="error-message">{{ $message }}</div>
 @enderror
 

@@ -124,6 +124,16 @@ class Repair extends Model
         return $this->hasOne(Billing::class);
     }
 
+    // True when the bill has been fully paid
+    public function isPaid(): bool
+    {
+        $total = $this->services->sum('cost')
+            + $this->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+        $paid = $this->billing->amount_paid ?? 0;
+
+        return $total > 0 && $paid >= $total;
+    }
+
     // Completed repairs that still have an unpaid balance (ready for pickup, to pay).
     public static function awaitingPayment()
     {

@@ -10,23 +10,24 @@ class RepairmanController extends Controller
     // List of repair jobs the repairman can update
     public function index(Request $request)
     {
-        $query = Repair::with(['customer', 'parts.addedBy', 'services'])
+        // Fully paid repairs are done and disappear from the repairman's list
+        $all = Repair::with(['customer', 'parts.addedBy', 'services', 'billing'])
             ->where('repairman_id', $request->user()->id)
             // First come, first served: unfinished jobs first, oldest first
             ->orderByRaw("CASE WHEN status IN ('Completed', 'Cancelled') THEN 1 ELSE 0 END")
-            ->oldest('id');
-
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
+            ->oldest('id')
+            ->get()
+            ->reject(fn ($r) => $r->isPaid())
+            ->values();
 
         // Number of jobs per status for the filter tabs
-        $counts = Repair::where('repairman_id', $request->user()->id)
-            ->selectRaw('status, COUNT(*) as total')
-            ->groupBy('status')
-            ->pluck('total', 'status');
+        $counts = $all->countBy('status');
 
-        return view('repairman.jobs', ['repairs' => $query->get(), 'counts' => $counts]);
+        $repairs = $request->filled('status')
+            ? $all->where('status', $request->status)->values()
+            : $all;
+
+        return view('repairman.jobs', ['repairs' => $repairs, 'counts' => $counts]);
     }
 
     // Update the status of a repair. Recorded in the history automatically.

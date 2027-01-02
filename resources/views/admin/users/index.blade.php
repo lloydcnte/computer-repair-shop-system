@@ -55,7 +55,7 @@
         <div class="error-message">{{ session('error') }}</div>
     @endif
 
-    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to open their account, Edit, Deactivate, Reset Password or Delete. Customers can be opened or deleted.</p>
+    <p style="margin: 0 0 14px; font-size: 13px; color: #737373;">Right-click a user (or press and hold on a phone) to open their account, Edit, Reset Password or Delete. Customers can be opened or deleted.</p>
 
     @php
         $tabs = ['' => 'All', 'staff' => 'Staff', 'repairman' => 'Repairmen', 'customer' => 'Customers'];
@@ -182,6 +182,7 @@
                                 </a>
 
                                 @if ($u->id !== Auth::id())
+                                    @unless ($u->is_active)
                                     <form method="POST" action="{{ route('admin.users.toggle', $u->id) }}" style="margin:0;"
                                           onsubmit="return confirm('{{ $u->is_active ? 'Deactivate this account? The user will no longer be able to log in.' : 'Activate this account?' }}');">
                                         @csrf
@@ -191,6 +192,7 @@
                                             {{ $u->is_active ? 'Deactivate' : 'Activate' }}
                                         </button>
                                     </form>
+                                    @endunless
 
                                     <form method="POST" action="{{ route('admin.users.reset', $u->id) }}" style="margin:0;"
                                           onsubmit="return confirm('Reset the password of this user? A temporary password will be generated.');">

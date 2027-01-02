@@ -94,7 +94,6 @@
         <div class="brand-icon">PC</div>
         <h1>PCService</h1>
         <p class="subtitle">Computer Repair Shop Management System</p>
-        <p class="prompt">Select your role to continue</p>
 
         <div class="roles">
             <a class="role-card" href="{{ url('/login?role=admin') }}">

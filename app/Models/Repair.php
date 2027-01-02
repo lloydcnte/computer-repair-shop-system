@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Repair extends Model
 {
     protected $fillable = [
+        'code',
         'customer_id',
         'repairman_id',
         'device_type',
@@ -22,6 +23,25 @@ class Repair extends Model
         'parts_eta',
         'parts_eta_end',
     ];
+
+    // Every repair gets a random, unique 6-digit ID (never starts with 0)
+    public static function newCode(): string
+    {
+        do {
+            $code = (string) random_int(100000, 999999);
+        } while (static::where('code', $code)->exists());
+
+        return $code;
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Repair $repair) {
+            if (! $repair->code) {
+                $repair->code = static::newCode();
+            }
+        });
+    }
 
     protected $casts = [
         'picked_up_at' => 'datetime',

@@ -106,7 +106,7 @@ class BillingController extends Controller
             'payment_date' => now()->toDateString(),
         ]);
 
-        \App\Models\ActivityLog::record('payment_recorded', "Marked repair #{$billing->repair_id} as paid (₱".number_format($total, 2).')');
+        \App\Models\ActivityLog::record('payment_recorded', "Marked repair {$repair->code} as paid (₱".number_format($total, 2).')');
 
         return redirect()->route('billings.index')
             ->with('success', 'Marked as paid.');

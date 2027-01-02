@@ -142,7 +142,7 @@ class RepairRequestController extends Controller
             'note' => ($previous ? 'Reassigned' : 'Assigned') . " to repairman {$repairman->name}",
         ]);
 
-        \App\Models\ActivityLog::record('repairman_assigned', "Assigned repair #{$repair->id} to {$repairman->name}");
+        \App\Models\ActivityLog::record('repairman_assigned', "Assigned repair {$repair->code} to {$repairman->name}");
 
         return back();
     }

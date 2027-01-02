@@ -96,7 +96,7 @@
             <tbody>
                 @forelse ($repairs as $repair)
                     <tr>
-                        <td>{{ $repair->id }}</td>
+                        <td>{{ $repair->code }}</td>
 
                         <td>
                             {{ $repair->customer->first_name }}

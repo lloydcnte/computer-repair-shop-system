@@ -32,9 +32,7 @@ class BillingController extends Controller
                     $customerName = $repair->customer->first_name . ' '
                         . $repair->customer->last_name;
 
-                    $matchesSearch =
-                        stripos($customerName, $search) !== false ||
-                        stripos($repair->device_type, $search) !== false;
+                    $matchesSearch = stripos($customerName, $search) !== false;
 
                     if (!$matchesSearch) {
                         return false;

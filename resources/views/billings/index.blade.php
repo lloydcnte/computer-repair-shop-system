@@ -23,14 +23,14 @@
 
         <div style="flex:1;min-width:200px;">
             <label for="search" style="display:block;margin-bottom:6px;">
-                Search Customer or Device
+                Search Customer
             </label>
 
             <input type="text"
                    id="search"
                    name="search"
                    value="{{ request('search') }}"
-                   placeholder="Enter customer name or device..."
+                   placeholder="Enter customer name..."
                    style="width:100%;padding:10px;border:1px solid #d4d4d4;border-radius:6px;box-sizing:border-box;">
         </div>
 

@@ -26,4 +26,20 @@
         label();
         document.body.appendChild(b);
     });
+
+    // First and last names: the first letter of each word is a capital letter as you type
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[name="first_name"], input[name="last_name"]').forEach(function (input) {
+            function fix() {
+                var start = input.selectionStart, end = input.selectionEnd;
+                var fixed = input.value.replace(/(^|[\s-])([a-zñ])/g, function (m, a, b) { return a + b.toUpperCase(); });
+                if (fixed !== input.value) {
+                    input.value = fixed;
+                    try { input.setSelectionRange(start, end); } catch (e) {}
+                }
+            }
+            input.addEventListener('input', fix);
+            fix();
+        });
+    });
 </script>

@@ -11,6 +11,22 @@
         </div>
     </div>
 
+    @if ($toPay->isNotEmpty())
+        <a href="{{ route('billings.index') }}" class="topay-alert">
+            <span class="topay-dot"></span>
+            <span>
+                <strong>{{ $toPay->count() }} {{ Str::plural('device', $toPay->count()) }} ready for pickup, waiting for payment</strong>
+                <small>
+                    @foreach ($toPay->take(3) as $r)
+                        {{ $r->device_type }} ({{ $r->customer->first_name ?? '' }} {{ $r->customer->last_name ?? '' }}) · ₱{{ number_format($r->balance_due, 2) }}@if (!$loop->last); @endif
+                    @endforeach
+                    @if ($toPay->count() > 3) and {{ $toPay->count() - 3 }} more @endif
+                </small>
+            </span>
+            <span class="action-arrow">›</span>
+        </a>
+    @endif
+
     {{-- Statistics --}}
     <div class="dashboard-stats">
 
@@ -266,6 +282,11 @@
         background: #16a34a;
     }
 
+    .topay-alert { display:flex; align-items:center; gap:14px; padding:16px 20px; margin-bottom:20px; border:1px solid #16a34a; border-radius:12px; text-decoration:none; color:inherit; }
+    .topay-alert strong { display:block; font-size:16px; }
+    .topay-alert small { display:block; margin-top:4px; font-size:14px; opacity:.75; }
+    .topay-alert .action-arrow { margin-left:auto; }
+    .topay-dot { width:12px; height:12px; border-radius:50%; background:#16a34a; flex:none; }
     .quick-action {
         display: flex;
         align-items: center;

@@ -236,6 +236,7 @@
         .danger-button:hover { background: #fef2f2; }
 
         /* Flat status badges */
+        .nav-count { display:inline-block; min-width:20px; padding:1px 6px; margin-left:6px; border-radius:999px; background:#16a34a; color:#fff; font-size:12px; font-weight:700; text-align:center; }
         .badge {
             display: inline-block;
             padding: 3px 10px;
@@ -529,6 +530,10 @@
             <a href="{{ route('billings.index') }}"
                class="nav-link {{ request()->routeIs('billings.*') ? 'active' : '' }}">
                 Billing & Payments
+                @php $toPayCount = \App\Models\Repair::awaitingPayment()->count(); @endphp
+                @if ($toPayCount > 0)
+                    <span class="nav-count">{{ $toPayCount }}</span>
+                @endif
             </a>
 
             <a href="{{ route('reports.index') }}"

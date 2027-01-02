@@ -108,7 +108,10 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
         $totalRevenue = \App\Models\Billing::sum('amount_paid');
 
+        $toPay = \App\Models\Repair::awaitingPayment();
+
         return view('dashboard', compact(
+            'toPay',
             'totalCustomers',
             'totalRepairs',
             'pendingRepairs',

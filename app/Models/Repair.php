@@ -103,4 +103,20 @@ class Repair extends Model
     {
         return $this->hasOne(Billing::class);
     }
+
+    // Completed repairs that still have an unpaid balance (ready for pickup, to pay).
+    public static function awaitingPayment()
+    {
+        return static::with(['customer', 'services', 'parts', 'billing'])
+            ->where('status', 'Completed')
+            ->get()
+            ->filter(function ($r) {
+                $total = $r->services->sum('cost')
+                    + $r->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+                $paid = $r->billing->amount_paid ?? 0;
+                $r->balance_due = $total - $paid;
+                return $total > 0 && $paid < $total;
+            })
+            ->values();
+    }
 }

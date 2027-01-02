@@ -21,6 +21,16 @@
     .badge.completed { background: #dcfce7; color: #15803d; }
     .badge.cancelled { background: #fee2e2; color: #b91c1c; }
 
+    .receipt { max-width: 460px; margin: 0 auto 20px; padding: 24px 26px; border: 1px dashed #737373; border-radius: 6px; font-family: "Courier New", monospace; font-size: 15px; }
+    .rc-head { text-align: center; margin-bottom: 16px; }
+    .rc-head strong { display: block; font-size: 20px; }
+    .rc-head span { display: block; font-size: 13px; color: #737373; }
+    .rc-head .rc-paid { display: inline-block; margin-top: 10px; padding: 2px 14px; border: 2px solid #15803d; color: #15803d; font-weight: 700; letter-spacing: 2px; font-size: 14px; }
+    .rc-row { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+    .rc-row span:last-child { text-align: right; }
+    .rc-line { border-top: 1px dashed #737373; margin: 10px 0; }
+    .rc-total { font-weight: 700; font-size: 17px; }
+    .rc-foot { text-align: center; margin-top: 16px; color: #737373; font-size: 13px; }
     .steps { display: flex; margin-top: 20px; }
     .step { flex: 1; text-align: center; position: relative; font-size: 14px; color: #a3a3a3; font-weight: 600; }
     .step .dot { width: 18px; height: 18px; margin: 0 auto 6px; border-radius: 50%; background: #e5e5e5; position: relative; z-index: 1; }
@@ -128,6 +138,36 @@
         $badge = ['Pending' => 'pending', 'In Progress' => 'progress', 'Completed' => 'completed', 'Cancelled' => 'cancelled'][$repair->status] ?? 'pending';
     @endphp
 
+    @if ($history)
+    @php
+        $rParts = $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+        $rTotal = $rParts + $repair->services->sum('cost');
+    @endphp
+    <div class="receipt">
+        <div class="rc-head">
+            <strong>PCService</strong>
+            <span>Computer Repair Management</span>
+            <span class="rc-paid">PAID</span>
+        </div>
+        <div class="rc-row"><span>Repair ID</span><span>{{ $repair->code }}</span></div>
+        <div class="rc-row"><span>Device</span><span>{{ $repair->brand }} {{ $repair->model }} ({{ $repair->device_type }})</span></div>
+        @if ($repair->service_type)<div class="rc-row"><span>Service</span><span>{{ $repair->service_type }}</span></div>@endif
+        <div class="rc-row"><span>Received</span><span>{{ \Illuminate\Support\Carbon::parse($repair->date_received)->format('M d, Y') }}</span></div>
+        @if ($repair->repairman)<div class="rc-row"><span>Repairman</span><span>{{ $repair->repairman->name }}</span></div>@endif
+        <div class="rc-line"></div>
+        @foreach ($repair->parts as $part)
+            <div class="rc-row"><span>{{ $part->part_name }}@if ($part->brand) ({{ $part->brand }})@endif &times; {{ $part->quantity }}</span><span>₱{{ number_format($part->quantity * $part->unit_price, 2) }}</span></div>
+        @endforeach
+        @foreach ($repair->services as $service)
+            <div class="rc-row"><span>{{ $service->service_name }}</span><span>₱{{ number_format($service->cost, 2) }}</span></div>
+        @endforeach
+        <div class="rc-line"></div>
+        <div class="rc-row rc-total"><span>Total</span><span>₱{{ number_format($rTotal, 2) }}</span></div>
+        <div class="rc-row"><span>Amount paid</span><span>₱{{ number_format($repair->billing->amount_paid ?? 0, 2) }}</span></div>
+        @if ($repair->billing?->payment_date)<div class="rc-row"><span>Date paid</span><span>{{ \Illuminate\Support\Carbon::parse($repair->billing->payment_date)->format('M d, Y') }}</span></div>@endif
+        <div class="rc-foot">Thank you!</div>
+    </div>
+    @else
     <div class="repair-card">
         <div class="repair-top">
             <div>
@@ -220,6 +260,7 @@
             </div>
         @endif
     </div>
+    @endif
 @empty
     <div class="empty">
         {{ $history ? 'No paid repairs yet.' : 'You have no repairs yet.' }}

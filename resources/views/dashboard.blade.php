@@ -4,22 +4,6 @@
 
 @section('content')
 
-    @if ($toPay->isNotEmpty())
-        <a href="{{ route('billings.index') }}" class="topay-alert">
-            <span class="topay-dot"></span>
-            <span>
-                <strong>{{ $toPay->count() }} {{ Str::plural('device', $toPay->count()) }} ready for pickup, waiting for payment</strong>
-                <small>
-                    @foreach ($toPay->take(3) as $r)
-                        {{ $r->device_type }} ({{ $r->customer->first_name ?? '' }} {{ $r->customer->last_name ?? '' }}) · ₱{{ number_format($r->balance_due, 2) }}@if (!$loop->last); @endif
-                    @endforeach
-                    @if ($toPay->count() > 3) and {{ $toPay->count() - 3 }} more @endif
-                </small>
-            </span>
-            <span class="action-arrow">›</span>
-        </a>
-    @endif
-
     {{-- Statistics --}}
     <div class="dashboard-stats">
 

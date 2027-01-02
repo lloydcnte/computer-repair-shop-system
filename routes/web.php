@@ -12,8 +12,6 @@ use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\RepairRequestController;
 use App\Http\Controllers\RepairController;
-use App\Http\Controllers\ServiceController;
-use App\Http\Controllers\PartController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\ReportController;
 
@@ -145,22 +143,15 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::delete('/repairs/{id}', [RepairController::class, 'destroy'])->name('repairs.destroy');
 
     // Service routes
-    Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
-    Route::get('/services/{id}/edit', [ServiceController::class, 'edit'])->name('services.edit');
-    Route::put('/services/{id}', [ServiceController::class, 'update'])->name('services.update');
-    Route::delete('/services/{id}', [ServiceController::class, 'destroy'])->name('services.destroy');
 
     // Part routes
-    Route::get('/parts', [PartController::class, 'index'])->name('parts.index');
-    Route::get('/parts/{id}/edit', [PartController::class, 'edit'])->name('parts.edit');
-    Route::put('/parts/{id}', [PartController::class, 'update'])->name('parts.update');
-    Route::delete('/parts/{id}', [PartController::class, 'destroy'])->name('parts.destroy');
 
     // Billing routes
     Route::get('/billings', [BillingController::class, 'index'])->name('billings.index');
     Route::get('/billings/create/{repairId}', [BillingController::class, 'create'])->name('billings.create');
     Route::get('/billings/{id}/edit', [BillingController::class, 'edit'])->name('billings.edit');
     Route::put('/billings/{id}', [BillingController::class, 'update'])->name('billings.update');
+    Route::put('/billings/{id}/fee', [BillingController::class, 'updateFee'])->name('billings.fee');
 
     Route::get('/reports', [ReportController::class, 'index'])
     ->name('reports.index');

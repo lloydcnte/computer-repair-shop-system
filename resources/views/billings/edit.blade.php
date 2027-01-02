@@ -41,6 +41,21 @@
 
     </div>
 
+    @if (session('success'))<div class="success-message">{{ session('success') }}</div>@endif
+    @if (session('error'))<div class="error-message">{{ session('error') }}</div>@endif
+
+    @if (! $isPaid)
+    <form action="{{ route('billings.fee', $billing->id) }}" method="POST" novalidate style="margin-bottom:20px;">
+        @csrf
+        @method('PUT')
+        <label style="display:block;font-weight:600;margin-bottom:6px;">Service fee (₱)</label>
+        <div style="display:flex;gap:10px;">
+            <input type="number" name="cost" step="0.01" min="0" required value="{{ old('cost', $repair->services->first()->cost ?? '') }}" style="flex:1;padding:10px;border:1px solid #d4d4d4;border-radius:6px;">
+            <button type="submit" class="secondary-button pc-button">Save Fee</button>
+        </div>
+    </form>
+    @endif
+
     <form action="{{ route('billings.update', $billing->id) }}" method="POST" novalidate>
         @csrf
         @method('PUT')

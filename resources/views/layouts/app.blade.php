@@ -521,16 +521,6 @@
                 Repairs
             </a>
 
-            <a href="{{ route('services.index') }}"
-               class="nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}">
-                Services
-            </a>
-
-            <a href="{{ route('parts.index') }}"
-               class="nav-link {{ request()->routeIs('parts.*') ? 'active' : '' }}">
-                Parts
-            </a>
-
             <a href="{{ route('billings.index') }}"
                class="nav-link {{ request()->routeIs('billings.*') ? 'active' : '' }}">
                 Billing & Payments

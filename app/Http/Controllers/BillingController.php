@@ -79,6 +79,37 @@ class BillingController extends Controller
         return view('billings.edit', compact('billing', 'repair', 'total'));
     }
 
+    // Staff corrects the service fee of an unpaid repair
+    public function updateFee(Request $request, $id)
+    {
+        $billing = Billing::findOrFail($id);
+        $repair = Repair::with(['services', 'parts'])->findOrFail($billing->repair_id);
+
+        $total = $repair->services->sum('cost')
+            + $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+
+        if ($total > 0 && $billing->amount_paid >= $total) {
+            return back()->with('error', 'This bill is already paid, so the service fee can no longer be changed.');
+        }
+
+        $data = $request->validate(['cost' => 'required|numeric|min:0']);
+
+        $service = $repair->services->first();
+        if ($service) {
+            $service->update(['cost' => $data['cost']]);
+        } else {
+            $repair->services()->create([
+                'added_by' => $request->user()->id,
+                'service_name' => 'Service fee',
+                'cost' => $data['cost'],
+            ]);
+        }
+
+        \App\Models\ActivityLog::record('fee_updated', "Repair {$repair->code}: service fee set to ₱".number_format($data['cost'], 2));
+
+        return back()->with('success', 'Service fee updated.');
+    }
+
     public function update(Request $request, $id)
     {
         $billing = Billing::findOrFail($id);

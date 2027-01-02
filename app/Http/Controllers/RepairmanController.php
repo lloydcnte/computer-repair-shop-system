@@ -20,7 +20,13 @@ class RepairmanController extends Controller
             $query->where('status', $request->status);
         }
 
-        return view('repairman.jobs', ['repairs' => $query->get()]);
+        // Number of jobs per status for the filter tabs
+        $counts = Repair::where('repairman_id', $request->user()->id)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('repairman.jobs', ['repairs' => $query->get(), 'counts' => $counts]);
     }
 
     // Update the status of a repair. Recorded in the history automatically.

@@ -17,8 +17,12 @@
             <span class="badge {{ $badge }}">{{ $repair->status }}</span>
         </div>
 
-        @if ($repair->service_type)<p class="job-problem"><strong>Service:</strong> {{ $repair->service_type }}</p>@endif
-        <p class="job-problem"><strong>Problem:</strong> {{ $repair->problem_description }}</p>
+        <div class="job-info">
+            @if ($repair->service_type)
+                <div><span>Service</span><p>{{ $repair->service_type }}</p></div>
+            @endif
+            <div><span>Problem</span><p>{{ $repair->problem_description }}</p></div>
+        </div>
 
         <form class="status-form" method="POST" action="{{ route('repairman.status', $repair->id) }}">
             @csrf
@@ -39,7 +43,7 @@
             <h4>Materials used</h4>
 
             @if ($repair->status === 'Completed' && $repair->parts->isEmpty())
-                <p style="margin:0;font-size:12px;color:#a3a3a3;">No materials were used.</p>
+                <p class="mat-note">No materials were used.</p>
             @endif
 
             @if ($repair->parts->isNotEmpty())
@@ -125,7 +129,16 @@
                 <button type="submit">+ Add Service Fee</button>
             </form>
             @elseif ($repair->status !== 'Completed')
-                <p style="margin:0;font-size:12px;color:#a3a3a3;">You can add the service fee once this repair is marked Completed.</p>
+                <p class="mat-note">You can add the service fee once this repair is marked Completed.</p>
             @endif
+        </div>
+
+        @php
+            $materialsTotal = $repair->parts->sum(fn ($p) => $p->quantity * $p->unit_price);
+            $feeTotal = $repair->services->sum('cost');
+        @endphp
+        <div class="job-total">
+            <span>Materials ₱{{ number_format($materialsTotal, 2) }} + Service fee ₱{{ number_format($feeTotal, 2) }}</span>
+            <span>Total <strong>₱{{ number_format($materialsTotal + $feeTotal, 2) }}</strong></span>
         </div>
 </div>

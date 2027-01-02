@@ -19,11 +19,13 @@ class Repair extends Model
         'date_received',
         'picked_up_at',
         'archived_at',
+        'parts_eta',
     ];
 
     protected $casts = [
         'picked_up_at' => 'datetime',
         'archived_at' => 'datetime',
+        'parts_eta' => 'date',
     ];
 
     public function customer(): BelongsTo

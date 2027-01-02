@@ -39,14 +39,29 @@ class RepairmanController extends Controller
 
         $data = $request->validate([
             'status' => 'required|in:Pending,In Progress,Completed,Cancelled',
-            'note' => 'nullable|string|max:500',
+            'parts_eta' => 'nullable|date|after_or_equal:today',
+        ], [
+            'parts_eta.after_or_equal' => 'The estimated arrival date cannot be in the past.',
         ]);
 
-        if ($data['status'] === $repair->status && empty($data['note'])) {
+        // A finished or cancelled repair is no longer waiting for a part
+        $newEta = in_array($data['status'], ['Completed', 'Cancelled'], true) ? null : ($data['parts_eta'] ?? null);
+        $oldEta = $repair->parts_eta?->format('Y-m-d');
+        $newEtaText = $newEta ? \Illuminate\Support\Carbon::parse($newEta)->format('Y-m-d') : null;
+
+        if ($data['status'] === $repair->status && $newEtaText === $oldEta) {
             return back()->with('open_repair', $repair->id)->with('success', 'No changes made.');
         }
 
-        $repair->recordStatus($data['status'], $request->user(), $data['note'] ?? null);
+        $note = null;
+        if ($newEtaText && $newEtaText !== $oldEta) {
+            $note = 'Waiting for replacement part. Estimated arrival: ' . \Illuminate\Support\Carbon::parse($newEta)->format('M d, Y');
+        } elseif ($oldEta && ! $newEtaText) {
+            $note = 'No longer waiting for a replacement part';
+        }
+
+        $repair->update(['parts_eta' => $newEta]);
+        $repair->recordStatus($data['status'], $request->user(), $note);
 
         \App\Models\ActivityLog::record('repair_status', "Repair {$repair->id} set to {$data['status']}");
 

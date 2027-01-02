@@ -114,6 +114,9 @@
 
                         <td>
                             {{ $repair->status }}
+                            @if ($repair->parts_eta)
+                                <div style="font-size: 13px; color: #737373; margin-top: 4px;">Waiting for part &middot; {{ $repair->parts_eta->format('M d') }}</div>
+                            @endif
                             @if ($repair->picked_up_at)
                                 <div style="font-size: 14px; color: #15803d; margin-top: 4px; white-space: nowrap;">&#10003; Picked up {{ $repair->picked_up_at->format('M d, Y') }}</div>
                             @elseif ($repair->status === 'Completed')

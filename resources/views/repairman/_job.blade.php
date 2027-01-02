@@ -22,6 +22,9 @@
                 <div><span>Service</span><p>{{ $repair->service_type }}</p></div>
             @endif
             <div><span>Problem</span><p>{{ $repair->problem_description }}</p></div>
+            @if ($repair->parts_eta)
+                <div><span>Waiting for replacement part</span><p>Estimated arrival {{ $repair->parts_eta->format('M d, Y') }}</p></div>
+            @endif
         </div>
 
         <form class="status-form" method="POST" action="{{ route('repairman.status', $repair->id) }}">
@@ -34,7 +37,10 @@
                 @endforeach
             </select>
 
-            <input type="text" name="note" maxlength="500" placeholder="Note (optional), e.g. waiting for replacement part">
+            <label class="eta-field">
+                <span>Waiting for replacement part</span>
+                <input type="date" name="parts_eta" value="{{ $repair->parts_eta?->format('Y-m-d') }}" min="{{ now()->timezone(config('app.timezone'))->format('Y-m-d') }}" title="Estimated arrival date of the part. Leave empty if not waiting.">
+            </label>
 
             <button type="submit">Update Status</button>
         </form>

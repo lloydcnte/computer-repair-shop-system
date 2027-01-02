@@ -29,7 +29,10 @@
 
     .status-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
     .status-form select, .status-form input[type=text] { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 15px; background: #fff; }
-    .status-form input[type=text] { flex: 1; min-width: 180px; }
+    .eta-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
+    .eta-field span { font-size: 12px; font-weight: 600; color: #525252; }
+    .eta-field input { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 15px; background: #fff; }
+    .status-form { align-items: flex-end; }
     .status-form button { height: 46px; padding: 0 22px; border: none; border-radius: 8px; background: #262626; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
     .status-form button:hover { background: #000000; }
 
@@ -54,7 +57,7 @@
     @media (max-width: 700px) {
         .job-card { padding: 18px; }
         .job-title { font-size: 18px; }
-        .status-form select, .status-form button { width: 100%; }
+        .status-form select, .status-form button, .eta-field { width: 100%; }
         .mat-form input, .mat-form button { width: 100% !important; flex: none !important; }
         .mat { overflow-x: auto; }
     }

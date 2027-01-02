@@ -149,7 +149,7 @@
             $feeTotal = $repair->services->sum('cost');
         @endphp
         <div class="job-total">
-            <span>Materials ₱{{ number_format($materialsTotal, 2) }} + Service fee ₱{{ number_format($feeTotal, 2) }}</span>
+            <span>Materials ₱{{ number_format($materialsTotal, 2) }}@if ($repair->status === 'Completed' || $repair->services->isNotEmpty()) + Service fee ₱{{ number_format($feeTotal, 2) }}@endif</span>
             <span>Total <strong>₱{{ number_format($materialsTotal + $feeTotal, 2) }}</strong></span>
         </div>
 </div>

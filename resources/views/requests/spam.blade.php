@@ -30,7 +30,7 @@
         <tbody>
             @forelse ($archivedRepairs as $repair)
                 <tr>
-                    <td>{{ $repair->code }}</td>
+                    <td style="white-space: nowrap;">{{ $repair->code }}</td>
                     <td>{{ $repair->customer?->first_name }} {{ $repair->customer?->last_name }}</td>
                     <td>{{ $repair->brand }} {{ $repair->model }}</td>
                     <td>{{ $repair->problem_description }}</td>

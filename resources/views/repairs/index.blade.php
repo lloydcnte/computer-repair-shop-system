@@ -83,7 +83,7 @@
 
             <thead>
                 <tr>
-                    <th style="width: 4%;">ID</th>
+                    <th style="width: 90px;">ID</th>
                     <th style="width: 12%;">Customer</th>
                     <th style="width: 9%;">Device</th>
                     <th style="width: 12%;">Brand / Model</th>
@@ -96,7 +96,7 @@
             <tbody>
                 @forelse ($repairs as $repair)
                     <tr>
-                        <td>{{ $repair->code }}</td>
+                        <td style="white-space: nowrap;">{{ $repair->code }}</td>
 
                         <td>
                             {{ $repair->customer->first_name }}

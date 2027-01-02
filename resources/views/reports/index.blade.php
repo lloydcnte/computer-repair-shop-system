@@ -164,7 +164,7 @@
 
                 <thead>
                     <tr style="background:#e5e5e5;">
-                        <th style="width:8%;padding:12px;text-align:left;">ID</th>
+                        <th style="width:90px;padding:12px;text-align:left;white-space:nowrap;">ID</th>
                         <th style="width:25%;padding:12px;text-align:left;">Customer</th>
                         <th style="width:22%;padding:12px;text-align:left;">Device</th>
                         <th style="width:25%;padding:12px;text-align:left;">Date Received</th>
@@ -176,7 +176,7 @@
                     @forelse($repairs as $repair)
                         <tr style="border-bottom:1px solid #ddd;">
 
-                            <td style="padding:12px;">
+                            <td style="padding:12px;white-space:nowrap;">
                                 {{ $repair->code }}
                             </td>
 

@@ -109,7 +109,7 @@
                         </td>
 
                         <td style="overflow-wrap:anywhere;">
-                            @endif
+                            {{ $service->repair?->service_type ?: $service->service_name }}
                         </td>
 
                         <td style="overflow-wrap:anywhere;">

@@ -45,7 +45,6 @@
 
                 <option value="">All Payment Statuses</option>
                 <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending payment</option>
-                <option value="Partially Paid" {{ request('status') == 'Partially Paid' ? 'selected' : '' }}>Partially Paid</option>
                 <option value="Paid" {{ request('status') == 'Paid' ? 'selected' : '' }}>Paid</option>
 
             </select>

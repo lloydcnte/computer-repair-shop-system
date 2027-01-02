@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Repair History')
+@section('title', 'History')
 
 @section('content')
 
 <div class="page-heading">
-    <h1>Repair History</h1>
+    <h1>History</h1>
     <p>Every status update made on a repair, recorded automatically.</p>
 </div>
 

@@ -102,7 +102,7 @@
 @section('content')
 
 <div class="page-heading">
-    <h1>{{ $history ? 'Repair History' : 'My Repairs' }}</h1>
+    <h1>{{ $history ? 'History' : 'My Repairs' }}</h1>
     <p>{{ $history ? 'Your repairs that are completed and fully paid.' : 'Track the status of your devices: Pending, In Progress or Repair complete.' }}</p>
 </div>
 

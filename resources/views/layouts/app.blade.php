@@ -488,7 +488,7 @@
             </a>
             <a href="{{ route('my-repairs.history') }}"
                class="nav-link {{ request()->routeIs('my-repairs.history') ? 'active' : '' }}">
-                Repair History
+                History
             </a>
             @elseif (Auth::user()->role === 'admin')
             <a href="{{ route('admin.users.index') }}"
@@ -542,7 +542,7 @@
 
             <a href="{{ route('history.index') }}"
                class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}">
-                Repair History
+                History
             </a>
 
             @php

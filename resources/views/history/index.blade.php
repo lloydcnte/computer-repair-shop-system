@@ -6,10 +6,8 @@
 
 <div class="page-heading">
     <h1>History</h1>
-    <p>Every status update made on a repair, recorded automatically.</p>
 </div>
 
-<p style="margin: 0 0 10px; font-size: 13px; color: #737373;">Right-click an entry (or press and hold on a phone) to Archive or Delete it.</p>
 
 <div class="card list-page">
 

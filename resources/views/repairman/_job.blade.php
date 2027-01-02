@@ -139,8 +139,6 @@
                 <input type="number" name="cost" step="0.01" min="0" placeholder="Service fee amount (₱)" required style="width:220px;">
                 <button type="submit">+ Add Service Fee</button>
             </form>
-            @elseif ($repair->status !== 'Completed')
-                <p class="mat-note">You can add the service fee once this repair is marked Completed.</p>
             @endif
         </div>
 

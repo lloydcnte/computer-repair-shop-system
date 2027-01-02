@@ -109,7 +109,7 @@
                         </td>
 
                         <td style="overflow-wrap:anywhere;">
-                            {{ $service->service_name }}
+                            {{ $service->repair?->service_type ?: $service->service_name }}
                             @if ($service->addedBy)
                                 <div style="font-size:11px;color:#737373;">by {{ $service->addedBy->name }}</div>
                             @endif

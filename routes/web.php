@@ -141,7 +141,6 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/repairs/{id}/edit', [RepairController::class, 'edit'])->name('repairs.edit');
     Route::put('/repairs/{id}', [RepairController::class, 'update'])->name('repairs.update');
     Route::post('/repairs/{id}/archive', [RepairController::class, 'archive'])->name('repairs.archive');
-    Route::post('/repairs/{id}/pickup', [RepairController::class, 'pickup'])->name('repairs.pickup');
     Route::delete('/repairs/{id}', [RepairController::class, 'destroy'])->name('repairs.destroy');
 
     // Service routes

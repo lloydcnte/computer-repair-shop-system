@@ -14,12 +14,12 @@ class RepairRequestController extends Controller
 {
     public function index()
     {
-        $pending = RepairRequest::with('customer')
+        $pending = RepairRequest::with(['customer', 'repair'])
             ->where('status', 'Pending')
             ->oldest()
             ->get();
 
-        $reviewed = RepairRequest::with(['customer', 'reviewer'])
+        $reviewed = RepairRequest::with(['customer', 'reviewer', 'repair'])
             ->where('status', 'Rejected')
             ->latest('reviewed_at')
             ->limit(50)

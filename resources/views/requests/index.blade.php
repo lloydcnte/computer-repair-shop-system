@@ -124,7 +124,7 @@
             <span style="color:#a3a3a3;">
                 by {{ $req->reviewer?->name ?? 'Unknown' }}
                 @if ($req->reviewed_at) on {{ $req->reviewed_at->timezone(config('app.timezone'))->format('M d, Y h:i A') }} @endif
-                @if ($req->repair_id) &middot; Repair {{ $req->repair_id }} @endif
+                @if ($req->repair_id) &middot; Repair {{ $req->repair?->code ?? $req->repair_id }} @endif
                 @if ($req->repair?->repairman) &middot; Repairman: {{ $req->repair->repairman->name }} @endif
             </span>
             @if ($req->reject_reason)

@@ -99,7 +99,7 @@
         <tbody>
             @forelse ($archivedHistory as $h)
                 <tr>
-                    <td>{{ $h->repair_id }}. {{ $h->repair?->brand }} {{ $h->repair?->model }}</td>
+                    <td>{{ $h->repair?->code ?? $h->repair_id }}. {{ $h->repair?->brand }} {{ $h->repair?->model }}</td>
                     <td>{{ $h->repair?->customer?->first_name }} {{ $h->repair?->customer?->last_name }}</td>
                     <td>{{ $h->from_status ? $h->from_status . ' → ' : '' }}{{ $h->to_status }}</td>
                     <td>{{ $h->archived_at->timezone(config('app.timezone'))->format('M d, Y') }}</td>

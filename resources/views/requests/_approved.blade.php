@@ -7,7 +7,7 @@
         <div style="padding: 16px 0; border-top: 1px solid #f5f5f5;">
             <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                 <div>
-                    <strong>Repair {{ $req->repair_id }} &middot; {{ $req->brand }} {{ $req->model }}</strong>
+                    <strong>Repair {{ $req->repair?->code ?? $req->repair_id }} &middot; {{ $req->brand }} {{ $req->model }}</strong>
                     <span style="color:#a3a3a3;">({{ $req->device_type }})</span>
                 </div>
                 <span style="height: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{ $assigned ? '#dcfce7' : '#f5f5f5' }}; color: {{ $assigned ? '#15803d' : '#525252' }};">

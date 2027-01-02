@@ -44,7 +44,6 @@
             <div class="section-heading">
                 <div>
                     <h2>Repair Status Overview</h2>
-                    <p>Monitor the progress of your repair jobs.</p>
                 </div>
             </div>
 

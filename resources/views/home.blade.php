@@ -19,39 +19,39 @@
             background: #f5f5f5;
         }
 
-        .wrapper { width: 100%; max-width: 920px; text-align: center; }
+        .wrapper { width: 100%; max-width: 1180px; text-align: center; }
 
         .brand-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 22px;
             display: flex;
             justify-content: center;
             align-items: center;
             background: #262626;
             color: #fff;
-            border-radius: 14px;
-            font-size: 23px;
+            border-radius: 20px;
+            font-size: 34px;
             font-weight: bold;
             letter-spacing: -1px;
         }
 
-        h1 { margin: 0; color: #171717; font-size: 32px; letter-spacing: -0.8px; }
-        .subtitle { margin: 10px 0 8px; color: #737373; font-size: 15px; }
+        h1 { margin: 0; color: #171717; font-size: 46px; letter-spacing: -1px; }
+        .subtitle { margin: 12px 0 48px; color: #737373; font-size: 20px; }
         .prompt { margin: 0 0 36px; color: #404040; font-size: 14px; font-weight: 600; }
 
         .roles {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 28px;
         }
 
         .role-card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
-            padding: 34px 16px;
+            gap: 22px;
+            padding: 52px 20px;
             background: #fff;
             border: 1px solid #e5e5e5;
             border-radius: 14px;
@@ -67,8 +67,8 @@
         }
 
         .role-icon {
-            width: 76px;
-            height: 76px;
+            width: 112px;
+            height: 112px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -77,13 +77,13 @@
             color: #262626;
         }
 
-        .role-icon svg { width: 38px; height: 38px; }
-        .role-name { font-size: 17px; font-weight: 700; }
+        .role-icon svg { width: 56px; height: 56px; }
+        .role-name { font-size: 23px; font-weight: 700; }
         .role-desc { margin-top: -8px; color: #737373; font-size: 12px; }
 
-        .footer { margin-top: 40px; color: #a3a3a3; font-size: 12px; }
+        .footer { margin-top: 56px; color: #a3a3a3; font-size: 14px; }
 
-        @media (max-width: 800px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); gap: 18px; } h1 { font-size: 36px; } .role-card { padding: 38px 16px; } }
         @media (max-width: 420px) { .roles { grid-template-columns: 1fr; } }
     </style>
     @include("partials.theme")

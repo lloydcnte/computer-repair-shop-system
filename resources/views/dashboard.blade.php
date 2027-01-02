@@ -4,13 +4,6 @@
 
 @section('content')
 
-    <div class="page-heading">
-        <div>
-            <h1>Welcome back, {{ Auth::user()->name }}!</h1>
-            <p>Here's an overview of your computer repair shop.</p>
-        </div>
-    </div>
-
     @if ($toPay->isNotEmpty())
         <a href="{{ route('billings.index') }}" class="topay-alert">
             <span class="topay-dot"></span>

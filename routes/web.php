@@ -68,6 +68,7 @@ Route::middleware(['auth', 'role:repairman'])->group(function () {
 // Customer portal (customers only)
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/my-repairs', [CustomerPortalController::class, 'index'])->name('my-repairs');
+    Route::get('/my-repairs/history', [CustomerPortalController::class, 'history'])->name('my-repairs.history');
     Route::get('/my-repairs/details', [CustomerPortalController::class, 'profile'])->name('my-repairs.profile');
     Route::post('/my-repairs/details', [CustomerPortalController::class, 'saveProfile'])->name('my-repairs.profile.save');
     Route::get('/my-repairs/request', [CustomerPortalController::class, 'requestForm'])->name('my-repairs.request');

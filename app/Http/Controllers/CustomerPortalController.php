@@ -11,7 +11,13 @@ class CustomerPortalController extends Controller
 {
     // Brands (the last one lets the customer type their own)
     // Customer view: only their own repairs, matched by account email
-    public function index(Request $request)
+    // Repair history: repairs that are already fully paid
+    public function history(Request $request)
+    {
+        return $this->index($request, true);
+    }
+
+    public function index(Request $request, bool $history = false)
     {
         $email = strtolower($request->user()->email);
 
@@ -21,6 +27,9 @@ class CustomerPortalController extends Controller
             ->latest('date_received')
             ->latest('id')
             ->get();
+
+        // Fully paid repairs move from My Repairs to Repair History
+        $repairs = $repairs->filter(fn ($r) => $history ? $r->isPaid() : ! $r->isPaid())->values();
 
         $customer = $this->customerFor($request);
 
@@ -32,6 +41,7 @@ class CustomerPortalController extends Controller
             'customer' => $customer,
             'requests' => $requests,
             'repairs' => $repairs,
+            'history' => $history,
             'counts' => [
                 'Pending' => $repairs->where('status', 'Pending')->count(),
                 'In Progress' => $repairs->where('status', 'In Progress')->count(),

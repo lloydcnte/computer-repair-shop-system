@@ -486,6 +486,10 @@
                class="nav-link {{ request()->routeIs('my-repairs') ? 'active' : '' }}">
                 My Repairs
             </a>
+            <a href="{{ route('my-repairs.history') }}"
+               class="nav-link {{ request()->routeIs('my-repairs.history') ? 'active' : '' }}">
+                Repair History
+            </a>
             @elseif (Auth::user()->role === 'admin')
             <a href="{{ route('admin.users.index') }}"
                class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">

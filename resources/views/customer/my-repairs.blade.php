@@ -92,8 +92,8 @@
 @section('content')
 
 <div class="page-heading">
-    <h1>My Repairs</h1>
-    <p>Track the status of your devices: Pending, In Progress or Repair complete.</p>
+    <h1>{{ $history ? 'Repair History' : 'My Repairs' }}</h1>
+    <p>{{ $history ? 'Your repairs that are completed and fully paid.' : 'Track the status of your devices: Pending, In Progress or Repair complete.' }}</p>
 </div>
 
 @if (session('success'))
@@ -103,6 +103,7 @@
     <div class="error-message">{{ session('error') }}</div>
 @endif
 
+@if (! $history)
 <a href="{{ route('my-repairs.request') }}" class="quick-action" style="margin-bottom: 24px;">
     <span class="action-icon">+</span>
     <span>
@@ -116,6 +117,7 @@
     <div class="box"><div class="num">{{ $counts['In Progress'] }}</div><div class="lbl">In Progress</div></div>
     <div class="box"><div class="num">{{ $counts['Completed'] }}</div><div class="lbl">Repair complete</div></div>
 </div>
+@endif
 
 @forelse ($repairs as $repair)
     @php
@@ -220,11 +222,11 @@
     </div>
 @empty
     <div class="empty">
-        You have no repairs yet.
+        {{ $history ? 'No paid repairs yet.' : 'You have no repairs yet.' }}
     </div>
 @endforelse
 
-@php $openRequests = $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair)); @endphp
+@php $openRequests = $history ? collect() : $requests->filter(fn ($r) => ! ($r->status === 'Approved' && $r->repair)); @endphp
 @if ($openRequests->isNotEmpty())
     <h3 class="section-title">My Repair Requests</h3>
 

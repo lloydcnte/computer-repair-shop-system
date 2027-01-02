@@ -6,7 +6,7 @@
 
 <div class="page-heading" style="text-align: center;">
     <h1>{{ $user ? 'Edit User' : 'Add New User' }}</h1>
-    <p>{{ $user ? 'Update the account details. Leave the password blank to keep it.' : 'Create a new account and choose its role.' }}</p>
+    <p>{{ $user ? 'Update the account details. Leave the password blank to keep it.' : 'Create a new account. Choose Front Desk or Repairman.' }}</p>
 </div>
 
 <div class="card form-card">
@@ -33,7 +33,7 @@
             <label>Role</label>
             <select name="role" required {{ $user && $user->id === Auth::id() ? 'disabled' : '' }}>
                 @foreach ($roles as $r)
-                    <option value="{{ $r }}" {{ old('role', $user->role ?? 'staff') == $r ? 'selected' : '' }}>{{ \App\Models\User::labelFor($r) }}</option>
+                    <option value="{{ $r }}" {{ old('role', $user->role ?? 'staff') == $r ? 'selected' : '' }}>{{ $r === 'staff' ? 'Front Desk (handles customers)' : \App\Models\User::labelFor($r) }}</option>
                 @endforeach
             </select>
             {{-- disabled selects are not submitted, so send the current role for yourself --}}

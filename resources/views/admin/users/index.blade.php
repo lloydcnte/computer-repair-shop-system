@@ -28,7 +28,7 @@
     <div>
         <h1>User Management</h1>
     </div>
-    <a href="{{ route('admin.users.create') }}" class="primary-button pc-button">+ Add Staff / Repairman</a>
+    <a href="{{ route('admin.users.create') }}" class="primary-button pc-button">+ Add Staff</a>
 </div>
 
 @if ($inactive > 0)
